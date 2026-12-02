@@ -36,6 +36,8 @@ class Handler(BaseHTTPRequestHandler):
 
 def make_server(port=0):return LocalServer(("127.0.0.1",port),Handler)
 def desktop():
+    from .donor.tk_runtime import configure
+    configure()
     import tkinter as tk
     from tkinter import ttk
     import webbrowser
@@ -51,7 +53,8 @@ def desktop():
     ttk.Label(panel,text="Your local match centre is running.").pack(anchor="w",pady=6)
     ttk.Button(panel,text="Open fixtures",command=lambda:webbrowser.open(url)).pack(anchor="w")
     def stop():
-        server.shutdown();server.server_close();receipt.unlink(missing_ok=True);app.destroy()
+        from .agents import stop_owned
+        server.shutdown();server.server_close();stop_owned();receipt.unlink(missing_ok=True);app.destroy()
     ttk.Button(panel,text="Close match centre",command=stop).pack(anchor="w",pady=4)
     app.protocol("WM_DELETE_WINDOW",stop)
     if not os.getenv("DHFL_SUPPRESS_BROWSER"):app.after(150,lambda:webbrowser.open(url))

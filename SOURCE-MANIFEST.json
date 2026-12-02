@@ -55,7 +55,8 @@
       "application/living/football_providers/footballdata.py": "3fdebce29f3514637b8919a74824a3aacb2a85796e695f331c4337ed4d3b1ea9",
       "application/living/football_providers/highlightly.py": "dcb6b35b12715654748d834fdc981b157f15488efc381e4cf0632ca5ff40e28f",
       "application/living/football_providers/openligadb.py": "68b0f08880147513aa42321b940e782e7f2c6c8260505ab00f8c31469eec8a64",
-      "application/living/football_providers/thesportsdb.py": "65eac7f690aa9d285cb49b7f17a520e878be1f95e424a3baa32193bff1be5876"
+      "application/living/football_providers/thesportsdb.py": "65eac7f690aa9d285cb49b7f17a520e878be1f95e424a3baa32193bff1be5876",
+      "application/living/tk_runtime.py": "86d8c9d53e27bbd7fa8594d276ed9de586820b77f5757573149ceb7c3cb8e13c"
     }
   },
   "selected": "DRAGONHYDRA-OMNI",
@@ -73,7 +74,13 @@
       "android/build.py (adapted)"
     ],
     "windows": [
-      "installer/installer.py (adapted)"
+      "installer/installer.py (adapted)",
+      "application/living/tk_runtime.py"
     ]
+  },
+  "statistical_reference": {
+    "file": "DRAGONHYDRA-ODDS-MIRROR/research/extracted/15-martineastwood__penaltyblog/penaltyblog/models/football_probability_grid.py",
+    "use": "Low-score adjustment reference; independent compact fit on OMNI Poisson probabilities.",
+    "sha256": "734c5f76ac9b91ac268fd71b42a6e9e0e480eeb42b152e0f68a270ba2c272cdd"
   }
 }

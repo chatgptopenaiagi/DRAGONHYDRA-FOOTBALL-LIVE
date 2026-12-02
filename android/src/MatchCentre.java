@@ -24,7 +24,9 @@ public final class MatchCentre extends Activity {
         while((n=s.read(chunk))!=-1){if(b.size()+n>max)throw new IOException("Size limit");b.write(chunk,0,n);}return b.toString("UTF-8");
     }
     @Override public void onCreate(Bundle saved){
-        super.onCreate(saved);setTitle("Football Live");view=new WebView(this);setContentView(view);
+        super.onCreate(saved);setTitle("Football Live");view=new WebView(this);
+        FrameLayout frame=new FrameLayout(this);frame.setBackgroundColor(0xff113e36);frame.addView(view);setContentView(frame);
+        frame.setOnApplyWindowInsetsListener((v,insets)->{v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets.consumeSystemWindowInsets();});frame.requestApplyInsets();
         WebSettings w=view.getSettings();w.setJavaScriptEnabled(true);w.setAllowFileAccess(false);w.setAllowContentAccess(false);w.setDomStorageEnabled(false);w.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
         view.addJavascriptInterface(new Bridge(),"Mobile");
         view.setWebViewClient(new WebViewClient(){
@@ -80,6 +82,7 @@ public final class MatchCentre extends Activity {
         MobileFeed.update(this,state,req.optString("fixture",""));save();return new JSONObject().put("state","COMPLETE");
     }
     public final class Bridge{
+        @JavascriptInterface public void configure(){runOnUiThread(()->onOptionsItemSelected(null));}
         @JavascriptInterface public void request(String id,String json){if(!id.matches("r[a-z0-9]{1,22}")||json.length()>8192)return;
             queue.execute(()->{JSONObject res;try{res=perform(new JSONObject(json));}catch(Exception e){res=new JSONObject();try{res.put("error","Football source temporarily unavailable");}catch(Exception ignored){}}
                 final String output=res.toString();runOnUiThread(()->{if(!isFinishing()&&!isDestroyed())view.evaluateJavascript("window["+JSONObject.quote(id)+"]("+output+")",null);});});

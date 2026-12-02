@@ -5,6 +5,17 @@ from urllib.parse import urlsplit
 from urllib.request import Request,urlopen
 from .common import *
 from .donor.contracts import atomic_json
+import atexit,threading
+_owned=set()
+_guard=threading.Lock()
+def stop_owned():
+    with _guard:children=list(_owned)
+    for child in children:
+        if child.poll() is None:
+            child.terminate()
+            try:child.wait(6)
+            except subprocess.TimeoutExpired:child.kill();child.wait()
+atexit.register(stop_owned)
 
 def endpoint(value):
     u=urlsplit(value)
@@ -44,6 +55,7 @@ def inference(cfg,role):
     with socket.socket() as s:s.bind(("127.0.0.1",0));port=s.getsockname()[1]
     model="qwen-"+size;base=f"http://127.0.0.1:{port}/v1"
     proc=subprocess.Popen([exe,"--model",path,"--host","127.0.0.1","--port",str(port),"--alias",model,"-c","3072","-ngl","0","-t","6"],stdin=subprocess.DEVNULL,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+    with _guard:_owned.add(proc)
     try:
         deadline=time.monotonic()+150
         while time.monotonic()<deadline and proc.poll() is None:
@@ -54,6 +66,7 @@ def inference(cfg,role):
         else:raise RuntimeError("MODEL STARTUP UNAVAILABLE")
         yield base,model
     finally:
+        with _guard:_owned.discard(proc)
         if proc.poll() is None:
             proc.terminate()
             try:proc.wait(8)

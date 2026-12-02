@@ -105,7 +105,7 @@ def parse(p,body):
             if x["Div"] not in {"E0","E1","E2","E3","SC0"} or not x["Time"]:continue
             c,n,k=DIVS[x["Div"]];dt=datetime.strptime(x["Date"]+" "+x["Time"],"%d/%m/%Y %H:%M").replace(tzinfo=ZoneInfo("Europe/London"))
             odds=[]
-            for pref,book in [("B365","Bet365"),("BW","bwin"),("PP","Paddy Power"),("BFD","Betfair")]:
+            for pref,book in [("B365","Bet365"),("BW","bwin"),("PP","Paddy Power"),("BFD","Betfred")]:
                 if all(x.get(pref+v) for v in "HDA"):odds.append([book,[float(x[pref+v]) for v in "HDA"]])
             yield row("|".join([x["Div"],x["Date"],x["HomeTeam"],x["AwayTeam"]]),x["HomeTeam"],x["AwayTeam"],dt,c,n,k,dt.year-(dt.month<7),"FIXTURE LISTED",None,odds)
         return

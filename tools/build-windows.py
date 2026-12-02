@@ -4,9 +4,13 @@ ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/"dist";WORK=ROOT/".work/window
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def freeze(name,entry,extra):
-    subprocess.run([sys.executable,"-m","PyInstaller","--noconfirm","--onefile","--windowed","--name",name,"--distpath",str(WORK/name/"dist"),"--workpath",str(WORK/name/"build"),"--specpath",str(WORK/name),"--paths",str(ROOT/"src"),*extra,str(entry)],check=True)
+    subprocess.run([sys.executable,"-m","PyInstaller","--clean","--noconfirm","--onefile","--windowed","--icon",str(ROOT/"windows/football.ico"),"--name",name,"--distpath",str(WORK/name/"dist"),"--workpath",str(WORK/name/"build"),"--specpath",str(WORK/name),"--paths",str(ROOT/"src"),*extra,str(entry)],check=True)
     return WORK/name/"dist"/(name+".exe")
 def main():
+    from dragonhydra_football_live.donor.tk_runtime import configure
+    configure()
+    from tkinter import Tcl
+    Tcl().eval("info patchlevel")
     OUT.mkdir(exist_ok=True);WORK.mkdir(parents=True,exist_ok=True)
     exe=freeze(NAME,ROOT/"windows/launcher.py",["--collect-all","dragonhydra_football_live","--collect-data","tzdata"])
     assets=WORK/"installer_payload";assets.mkdir(exist_ok=True)
