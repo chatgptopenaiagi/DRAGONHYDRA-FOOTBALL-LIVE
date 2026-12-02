@@ -5,7 +5,7 @@ from dragonhydra_football_live.common import BASE,DEFAULTS
 from dragonhydra_football_live.providers import DIVS,SLUGS,SLOTS
 from dragonhydra_football_live.models import ALIASES
 s=snapshot();public={"espn","openliga","uk","sportsdb"}
-s.update(settings=dict(DEFAULTS,timezone="UTC",qwen_endpoint="http://127.0.0.1:8080/v1"),commit="packaged snapshot",tasks=[],storage_bytes=0,validations=0,ai={"status":"Desktop connection optional","endpoint":"","models":[],"codex":False,"api_auth":"API_AUTH_REQUIRED"})
+s.update(refreshing=False,settings=dict(DEFAULTS,timezone="UTC",qwen_endpoint="http://127.0.0.1:8080/v1"),commit="packaged snapshot",tasks=[],storage_bytes=0,validations=0,ai={"status":"Desktop connection optional","endpoint":"","models":[],"codex":False,"api_auth":"API_AUTH_REQUIRED"})
 s["snapshot_at"]=s["last_refresh"]
 for f in s["fixtures"]:
     f["cached"]=True

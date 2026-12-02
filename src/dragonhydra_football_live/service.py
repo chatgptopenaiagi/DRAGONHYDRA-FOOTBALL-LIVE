@@ -30,6 +30,7 @@ def snapshot():
         cfg=settings(db);sources=source_status(db)
         fixtures={v["id"]:v for view in ["month","week","live"] for v in read_fixtures(db,view)}
         tasks=[dict(r) for r in db.execute("SELECT id,actor,fixture,state,reason,finished_at FROM tasks ORDER BY created_at DESC LIMIT 12")]
+        refreshing=bool(db.execute("SELECT 1 FROM leases WHERE name=? AND expires>?",("acquisition",datetime.now(UTC).timestamp())).fetchone())
         validations=db.execute("SELECT count(*) FROM validations").fetchone()[0]
         models=[(v["id"],fingerprint(v["model"]),json.dumps(v["model"])) for v in fixtures.values() if not v.get("cached") and v["model"]["state"]=="AVAILABLE"]
         db.executemany("INSERT INTO forecasts VALUES(?,?,?) ON CONFLICT(fixture) DO UPDATE SET snapshot=excluded.snapshot,payload=excluded.payload WHERE snapshot!=excluded.snapshot",models)
@@ -38,7 +39,7 @@ def snapshot():
         if seed.exists():
             for v in json.loads(seed.read_text(encoding="utf8"))["fixtures"]:
                 v["freshness"]="STALE";v["cached"]=True;fixtures[v["id"]]=v
-    return dict(version=VERSION,commit=(BASE/"data/build.json").read_text().strip().strip('"') if (BASE/"data/build.json").exists() else "development",generated=now(),last_refresh=max((s["last_success"] for s in sources if s.get("last_success")),default=None),settings=cfg,providers=sources,fixtures=list(fixtures.values()),ai=health(cfg),tasks=tasks,validations=validations,storage_bytes=(home()/"football.sqlite3").stat().st_size)
+    return dict(refreshing=refreshing,version=VERSION,commit=(BASE/"data/build.json").read_text().strip().strip('"') if (BASE/"data/build.json").exists() else "development",generated=now(),last_refresh=max((s["last_success"] for s in sources if s.get("last_success")),default=None),settings=cfg,providers=sources,fixtures=list(fixtures.values()),ai=health(cfg),tasks=tasks,validations=validations,storage_bytes=(home()/"football.sqlite3").stat().st_size)
 def action(data):
     op=data.get("op")
     if op=="settings":return save_settings(data["values"])
