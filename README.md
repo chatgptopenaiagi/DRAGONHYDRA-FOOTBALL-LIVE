@@ -15,3 +15,5 @@ Public sources work without an account. Other providers accept operator-configur
 
 [Release downloads](https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases) · [Sources](docs/SOURCES.md) · [Odds](docs/ODDS-ENGINE.md) · [AI](docs/AI-AGENTS.md) · [Acceptance](docs/TESTING.md) · [Limitations](docs/KNOWN-LIMITATIONS.md)
 
+
+[Beta acceptance report](docs/BETA-ACCEPTANCE.md) · [Public download verification](DELIVERY-RECEIPT.json) · [Android match view](docs/screenshots/android-match.png)

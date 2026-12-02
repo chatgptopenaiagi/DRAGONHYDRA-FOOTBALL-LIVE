@@ -4,7 +4,7 @@
   "implementation_branch": "feature/initial-football-live-platform",
   "release_target": "v0.1.0-beta.1",
   "build_source_commit": "4f9b1b12d3c69f30e6bf6f2979f67dcba2d17ea4",
-  "checkpoint": "Built distributions and acceptance receipts complete",
+  "checkpoint": "Released and anonymously verified",
   "coverage": "TEST-REPORT.json",
   "providers": "PROVIDER-MANIFEST.json",
   "packages": "PACKAGE-MANIFEST.json",
@@ -27,5 +27,10 @@
     "seven external accounts need keys",
     "ambiguous team IDs are quarantined"
   ],
-  "next_action": "Check DELIVERY-RECEIPT.json for publication and anonymous download verification. For a future build refresh only the targeted fixture or provider and review identity conflicts."
+  "next_action": "Open Today and choose a fixture. For the next engineering revision review the eight quarantined TEAM_ID_CONFLICT observations against independent provider identity evidence.",
+  "current_branch": "main",
+  "current_release": "v0.1.0-beta.1",
+  "release_commit": "f9511b6d550a3ecd0fe40ae4e69af91277d17786",
+  "delivery": "DELIVERY-RECEIPT.json",
+  "engineering_report": "docs/BETA-ACCEPTANCE.md"
 }
