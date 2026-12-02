@@ -1,0 +1,46 @@
+{
+  "id": "dhfl-beta1",
+  "template": "sqlite-cli",
+  "name": "DRAGONHYDRA FOOTBALL LIVE",
+  "purpose": "Current football fixtures, validated evidence, model and market odds.",
+  "version": "0.1.0b1",
+  "users": [
+    "Football fans"
+  ],
+  "technology": [
+    "Python",
+    "Java",
+    "HTML"
+  ],
+  "data": [
+    "SQLite"
+  ],
+  "offline": true,
+  "cloud": false,
+  "publication": "GitHub prerelease",
+  "functionality": [
+    "Current fixture acquisition",
+    "Fixture reconciliation",
+    "Forecasts",
+    "AI handoff"
+  ],
+  "testing": [
+    "Live acquisition",
+    "Clean wheel install",
+    "Desktop startup",
+    "Android launch",
+    "XAMPP"
+  ],
+  "packaging": [
+    "WHL",
+    "ZIP",
+    "APK",
+    "EXE"
+  ],
+  "platforms": [
+    "Windows",
+    "Python",
+    "Android",
+    "Web"
+  ]
+}

@@ -1,0 +1,5 @@
+recursive-include src/dragonhydra_football_live/web *
+recursive-include src/dragonhydra_football_live/data *.json
+include src/dragonhydra_football_live/schema.sql
+recursive-include tests *.py
+

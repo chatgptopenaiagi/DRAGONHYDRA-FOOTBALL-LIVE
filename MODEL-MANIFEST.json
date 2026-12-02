@@ -1,0 +1,91 @@
+{
+  "version": "0.1.0b1",
+  "engines": [
+    "league frequency",
+    "Elo K20",
+    "venue-adjusted independent Poisson",
+    "regularized Poisson GLM",
+    "Dixon-Coles low-score adjustment",
+    "equal-weight ensemble",
+    "on-demand Monte Carlo"
+  ],
+  "training": {
+    "eng.1": {
+      "source": "https://football-data.co.uk/mmz4281/2627/E0.csv",
+      "sha256": "2d43c5eaa6a398f74c050463d3f87ebb5527ac1f6f1c675af3a2e8c5da7df058",
+      "cutoff": "2026-11-29",
+      "matches": 120,
+      "fitted_at": "2026-12-02T14:44:47.161782+00:00"
+    },
+    "eng.2": {
+      "source": "https://football-data.co.uk/mmz4281/2627/E1.csv",
+      "sha256": "644bcecd79bf6ca7ec051f862dbc24f43e5e2c26cde6755b1303328e34bdb3f2",
+      "cutoff": "2026-11-29",
+      "matches": 216,
+      "fitted_at": "2026-12-02T14:44:49.198424+00:00"
+    },
+    "eng.3": {
+      "source": "https://football-data.co.uk/mmz4281/2627/E2.csv",
+      "sha256": "419f352fd3ef1eb3bebaf8df3858b40dc7a33e76da7e480f30bd0e69960edbd6",
+      "cutoff": "2026-11-28",
+      "matches": 191,
+      "fitted_at": "2026-12-02T14:44:51.248163+00:00"
+    },
+    "eng.4": {
+      "source": "https://football-data.co.uk/mmz4281/2627/E3.csv",
+      "sha256": "21250256c8f8e0532b0d26ebf2041d4999e7401bd6ef818b7ee7e04a2f3bb430",
+      "cutoff": "2026-11-28",
+      "matches": 200,
+      "fitted_at": "2026-12-02T14:44:53.346330+00:00"
+    },
+    "esp.1": {
+      "source": "https://football-data.co.uk/mmz4281/2627/SP1.csv",
+      "sha256": "1f980d19845c12d34b1cd96ff69f417373c34fca216e4a407e35b4a85eed3c55",
+      "cutoff": "2026-11-30",
+      "matches": 139,
+      "fitted_at": "2026-12-02T14:44:59.183130+00:00"
+    },
+    "fra.1": {
+      "source": "https://football-data.co.uk/mmz4281/2627/F1.csv",
+      "sha256": "a7c43bb18d77933e77cdb38b248626908ae1080212dd85d09a8123eb6364f0e7",
+      "cutoff": "2026-11-29",
+      "matches": 108,
+      "fitted_at": "2026-12-02T14:45:03.050826+00:00"
+    },
+    "ger.1": {
+      "source": "https://football-data.co.uk/mmz4281/2627/D1.csv",
+      "sha256": "d60cd350e9fede6878951e710f14ee9bb6c26f3e8958e90dfdc63ad7254ea348",
+      "cutoff": "2026-11-29",
+      "matches": 99,
+      "fitted_at": "2026-12-02T14:44:57.165262+00:00"
+    },
+    "ita.1": {
+      "source": "https://football-data.co.uk/mmz4281/2627/I1.csv",
+      "sha256": "e996b9bf57361aadbbabe7d173202f713e20d549808664cb81d18a88af1f416c",
+      "cutoff": "2026-11-30",
+      "matches": 130,
+      "fitted_at": "2026-12-02T14:45:01.126627+00:00"
+    },
+    "ned.1": {
+      "source": "https://football-data.co.uk/mmz4281/2627/N1.csv",
+      "sha256": "e9a6a95696b3c92a7348086e9e4817a93dbdba4cee59a72762b6e24545b0cf6c",
+      "cutoff": "2026-11-29",
+      "matches": 126,
+      "fitted_at": "2026-12-02T14:45:05.020203+00:00"
+    },
+    "por.1": {
+      "source": "https://football-data.co.uk/mmz4281/2627/P1.csv",
+      "sha256": "b0398ccc49c413e9513f0083853cf086d0320d744a23a82c0706a9226cff8c5c",
+      "cutoff": "2026-11-30",
+      "matches": 107,
+      "fitted_at": "2026-12-02T14:45:06.940608+00:00"
+    },
+    "sco.1": {
+      "source": "https://football-data.co.uk/mmz4281/2627/SC0.csv",
+      "sha256": "382e338a3d9ef633c7be0c8200f0daab4ab2595bf6097244531a391a8b2d9ebe",
+      "cutoff": "2026-11-29",
+      "matches": 89,
+      "fitted_at": "2026-12-02T14:44:55.260417+00:00"
+    }
+  }
+}

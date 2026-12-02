@@ -1,0 +1,6 @@
+Require local
+Options -Indexes
+<Files "local-config.php">
+Require all denied
+</Files>
+

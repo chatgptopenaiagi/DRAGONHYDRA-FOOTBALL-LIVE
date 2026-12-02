@@ -1,0 +1,174 @@
+[
+  {
+    "id": "espn",
+    "name": "ESPN Scoreboard",
+    "docs": "https://www.espn.com/soccer/scoreboard",
+    "credential_env": null,
+    "kind": "API",
+    "capabilities": [
+      "fixtures",
+      "scores",
+      "odds"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "public"
+  },
+  {
+    "id": "uk",
+    "name": "Football-Data.co.uk",
+    "docs": "https://football-data.co.uk/matches.php",
+    "credential_env": null,
+    "kind": "public-page-and-csv",
+    "capabilities": [
+      "fixtures",
+      "odds"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "public"
+  },
+  {
+    "id": "openliga",
+    "name": "OpenLigaDB",
+    "docs": "https://api.openligadb.de/index.html",
+    "credential_env": null,
+    "kind": "API",
+    "capabilities": [
+      "competitions",
+      "fixtures",
+      "results",
+      "teams",
+      "standings"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "public"
+  },
+  {
+    "id": "sportsdb",
+    "name": "TheSportsDB",
+    "docs": "https://www.thesportsdb.com/documentation",
+    "credential_env": null,
+    "kind": "API",
+    "capabilities": [
+      "teams",
+      "competitions",
+      "fixtures",
+      "results",
+      "standings"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "public"
+  },
+  {
+    "id": "apifootball",
+    "name": "APIfootball.com",
+    "docs": "https://apifootball.com/documentation/",
+    "credential_env": "DHFL_APIFOOTBALL_KEY",
+    "kind": "API",
+    "capabilities": [
+      "competitions",
+      "fixtures",
+      "results",
+      "standings",
+      "teams",
+      "odds"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "external credential"
+  },
+  {
+    "id": "apisports",
+    "name": "API-Football (API-Sports)",
+    "docs": "https://www.api-football.com/documentation-v3",
+    "credential_env": "DHFL_APISPORTS_KEY",
+    "kind": "API",
+    "capabilities": [
+      "competitions",
+      "fixtures",
+      "results",
+      "standings",
+      "teams",
+      "odds"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "external credential"
+  },
+  {
+    "id": "highlightly",
+    "name": "Highlightly",
+    "docs": "https://highlightly.net/football-api/documentation/",
+    "credential_env": "DHFL_HIGHLIGHTLY_KEY",
+    "kind": "API",
+    "capabilities": [
+      "competitions",
+      "fixtures",
+      "results",
+      "standings"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "external credential"
+  },
+  {
+    "id": "footballdata",
+    "name": "football-data.org",
+    "docs": "https://docs.football-data.org/general/v4/index.html",
+    "credential_env": "DHFL_FOOTBALLDATA_KEY",
+    "kind": "API",
+    "capabilities": [
+      "competitions",
+      "fixtures",
+      "results",
+      "standings",
+      "teams"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "external credential"
+  },
+  {
+    "id": "sportmonks",
+    "name": "Sportmonks",
+    "docs": "https://docs.sportmonks.com/v3/tutorials-and-guides/tutorials/livescores-and-fixtures/fixtures",
+    "credential_env": "DHFL_SPORTMONKS_KEY",
+    "kind": "API",
+    "capabilities": [
+      "fixtures"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "external credential"
+  },
+  {
+    "id": "allsports",
+    "name": "AllSportsAPI",
+    "docs": "https://allsportsapi.com/soccer-football-api",
+    "credential_env": "DHFL_ALLSPORTS_KEY",
+    "kind": "API",
+    "capabilities": [
+      "fixtures"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "external credential"
+  },
+  {
+    "id": "theodds",
+    "name": "The Odds API",
+    "docs": "https://the-odds-api.com/liveapi/guides/v4/",
+    "credential_env": "DHFL_THEODDS_KEY",
+    "kind": "API",
+    "capabilities": [
+      "fixtures",
+      "odds"
+    ],
+    "active_head": "fixtures",
+    "parser_version": "dhfl/2",
+    "configuration": "external credential"
+  }
+]

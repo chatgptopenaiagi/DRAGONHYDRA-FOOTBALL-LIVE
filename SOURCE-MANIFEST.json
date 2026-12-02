@@ -1,0 +1,79 @@
+{
+  "donor": "DRAGONHYDRA-CORE-NEXT-LAB",
+  "lanes": {
+    "DRAGONHYDRA-OMNI": {
+      "head": "e0a31ba3ab50bdb051c3a93be843d8a3c6e472e4",
+      "branch": "feature/autonomous-missions-010",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "GENESIS-6.2-COGNITIVE-LOGISTICS/source": {
+      "head": "ce24647d2333f129f7509dc39bfb5bc2888b5ad2",
+      "branch": "research/genesis62-cognitive-logistics-20261107",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "GENESIS-6.1-FUTURE-RELEVANCE/source": {
+      "head": "67c531462e90bc79c653b74066101dfa5a1e4125",
+      "branch": "research/genesis61-future-relevance-20261106",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "GENESIS-6-REALTIME-INTELLIGENCE/source": {
+      "head": "4f17ccde30a9598f05ac200464d2e45e44885db1",
+      "branch": "research/genesis6-realtime-20261106",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "evolution-20261126/source": {
+      "head": "0594876a2ebd6944b7a44ae54f7603d3790e93cd",
+      "branch": "release/next-generation-0.3.0-beta.1",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "release-source/dev8-release-draft-20261106": {
+      "head": "db8414ff6a08bd0c85310564771475e71d00e8a4",
+      "branch": "fix/core-next-release-draft-lookup-20261106",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "distribution-007/source": {
+      "head": "8b7c403a8b4fe1989d9078f6e64747bd67a31eb6",
+      "branch": "distribution/android-wheel-007",
+      "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "fingerprints": {
+      "application/living/season_models.py": "c3c1595da6330afdb4a3760a2550c2ab1790386972d295f674ab9565d9b1f5db",
+      "application/living/mission_stats.py": "1bbc6c256afa41ba33d689c46bb5ffb4ba448694708d525e2d9199c6c78ba319",
+      "application/living/football_contracts.py": "07a0e001a39eedbe6b5004a3e5531826c54dc139a104e69a54e3c4777bb31148",
+      "application/living/scoreboards.py": "ca77465d721aff9c31462794050d7447ea0714a799a79089caad495a1a7efac8",
+      "application/living/normalization.py": "58031f3008dc849694f9ed877fd50af2865fed83f357d487b41a9d367a630be1",
+      "application/living/contracts.py": "e249d011d44d5e09615dab867ad9a913100f458b3e606fa98c81a887c2b52652",
+      "application/living/market_analysis.py": "cef9a925ce561a18787837b132322e968c4c175b67fb1615595961775a38f0c0",
+      "application/living/acquisition.py": "33b2877da4455cf8481df4782b6acd18c9334f70a8bda018d319b119f5dd60d5",
+      "application/living/codex_bridge.py": "f0726ed0c6f3bafe29e1cc20968d5b44b1c4fbf8c8be331d23549abb6ce56bb9",
+      "android/build.py": "4e392383c600cee053b1b87d3b04fead0eaf2a033da66df84eb5b9fa9c93bf17",
+      "installer/installer.py": "b991dc1c370305db199ac134607cd3c8d8e54e5ab1defad6dd1b63cb41c72e17",
+      "application/living/football_providers/__init__.py": "313adcb35e950954fe646986b526c12061d95cc00ac022c5dbc41c0c69a21fd5",
+      "application/living/football_providers/apifootball.py": "0f74dd8e782556ccfc095229ce45ad62d2bd14b1d0f2aba3bf71a828dbbec78f",
+      "application/living/football_providers/apisports.py": "2f5614838f6a6c21425a23a12132f2fd0a5d120c5754ccbfab8b0c94ad7a7008",
+      "application/living/football_providers/base.py": "f7dd2b7dfceb27492cb96004bb004af2fd927e8f8f7a0904b6601286d2f8739e",
+      "application/living/football_providers/footballdata.py": "3fdebce29f3514637b8919a74824a3aacb2a85796e695f331c4337ed4d3b1ea9",
+      "application/living/football_providers/highlightly.py": "dcb6b35b12715654748d834fdc981b157f15488efc381e4cf0632ca5ff40e28f",
+      "application/living/football_providers/openligadb.py": "68b0f08880147513aa42321b940e782e7f2c6c8260505ab00f8c31469eec8a64",
+      "application/living/football_providers/thesportsdb.py": "65eac7f690aa9d285cb49b7f17a520e878be1f95e424a3baa32193bff1be5876"
+    }
+  },
+  "selected": "DRAGONHYDRA-OMNI",
+  "product_dependencies": {
+    "providers": [
+      "football_providers",
+      "football_contracts",
+      "scoreboards (adapted)"
+    ],
+    "forecasts": [
+      "season_models",
+      "mission_stats"
+    ],
+    "android": [
+      "android/build.py (adapted)"
+    ],
+    "windows": [
+      "installer/installer.py (adapted)"
+    ]
+  }
+}

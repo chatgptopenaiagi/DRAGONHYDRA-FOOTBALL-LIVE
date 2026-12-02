@@ -1,0 +1,929 @@
+{
+  "DRAGONHYDRA-OMNI": {
+    "acquisition": [
+      "application/intelligence/acquisition.py",
+      "application/intelligence/providers.py",
+      "application/living/acquisition.py",
+      "application/living/connectors.py",
+      "application/living/football_providers/__init__.py",
+      "application/living/football_providers/apifootball.py",
+      "application/living/football_providers/apisports.py",
+      "application/living/football_providers/base.py",
+      "application/living/football_providers/footballdata.py",
+      "application/living/football_providers/highlightly.py",
+      "application/living/football_providers/openligadb.py",
+      "application/living/football_providers/thesportsdb.py"
+    ],
+    "validation": [
+      "application/dragonhydra/kernel/contracts.py",
+      "application/intelligence/odds_contract.py",
+      "application/living/contracts.py",
+      "application/living/football_contracts.py",
+      "docs/mission-004/MODULE-CONTRACTS.md",
+      "docs/mission-005/SECURITY-AND-CONTRACTS.md",
+      "docs/mission-006/PROVIDER-CONTRACTS.json"
+    ],
+    "identity": [
+      "application/living/normalization.py"
+    ],
+    "temporal": [],
+    "models": [
+      "CHANGELOG.md",
+      "application/living/analytics.py",
+      "application/living/mission_stats.py",
+      "application/living/season_models.py"
+    ],
+    "market": [
+      "android/src/Market.java",
+      "application/dragonhydra/market_signals.py",
+      "application/dragonhydra_intelligence/odds.py",
+      "application/intelligence/odds_contract.py",
+      "application/living/market_analysis.py",
+      "application/living/market_history.py",
+      "application/living/web/markets.css",
+      "application/living/web/markets.js"
+    ],
+    "database": [
+      "application/intelligence/schema.sql",
+      "application/intelligence/storage.py",
+      "application/living/datastore.py",
+      "application/living/postgres_backup.py",
+      "application/living/postgres_control.py",
+      "application/living/postgres_mcp.py",
+      "application/living/postgres_migration.py",
+      "application/living/postgres_schema.py",
+      "application/living/postgres_store.py",
+      "application/living/storage.py",
+      "docs/mission-006/POSTGRESQL.md",
+      "tests/mission006_postgres_browser.py"
+    ],
+    "interfaces": [
+      "android/assets/index.html",
+      "android/src/MainActivity.java",
+      "application/intelligence/server.py",
+      "application/living/server.py",
+      "application/living/web/index.html",
+      "docs/mission-004/JOOMLA-BRIDGE.md",
+      "tools/omni_joomla.py"
+    ],
+    "packaging": [
+      "android/build.py",
+      "installer/installer.py",
+      "tools/build_windows.py"
+    ],
+    "tests": [
+      "tests/test_beginner.py",
+      "tests/test_mission004.py",
+      "tests/test_mission005.py",
+      "tests/test_mission006.py",
+      "tests/test_mission006_cockpit.py",
+      "tests/test_mission006_sql_readonly.py",
+      "tests/test_missions.py",
+      "tests/test_next_generation.py",
+      "tests/test_omni.py"
+    ],
+    "AI": [
+      "application/living/codex_bridge.py"
+    ],
+    "config": [
+      "pyproject.toml"
+    ]
+  },
+  "GENESIS-6.2-COGNITIVE-LOGISTICS/source": {
+    "acquisition": [
+      "android/dragonhydra_mobile/assets/provider-manifest.json",
+      "docs/CONNECTORS.md",
+      "docs/genesis3/PROVIDERS.md",
+      "scripts/build_connector_server.py",
+      "server/joomla/com_dragonhydra/admin/services/provider.php",
+      "src/dragonhydra/connectors/__init__.py",
+      "src/dragonhydra/connectors/core.py",
+      "src/dragonhydra/connectors/football.py",
+      "src/dragonhydra/connectors/multisport.py",
+      "src/dragonhydra/connectors/research.py",
+      "src/dragonhydra/connectors/service.py",
+      "src/dragonhydra/connectors/statsbomb_context.py"
+    ],
+    "validation": [
+      "docs/architecture/MODULE-CONTRACTS.md",
+      "docs/handover/LINUX-A4-REFRESH-CONTRACT.md",
+      "docs/handover/commands/linux-a6/retained-package-contract-smoke.py",
+      "docs/handover/verified-reports/LINUX-A6-PACKAGE3-CONTRACT-VERIFICATION.json",
+      "docs/realtime/EVENT-CONTRACTS.md",
+      "docs/realtime/OPENAI-TOOL-CONTRACTS.md",
+      "packaging/linux-native/test_build_contract.py",
+      "packaging/release/artifact-contract.json",
+      "src/dragonhydra/api_contracts.py",
+      "src/dragonhydra/cognitive_logistics/contracts.py",
+      "src/dragonhydra/kernel/contracts.py",
+      "tests/installation/acl_recovery_contract.py"
+    ],
+    "identity": [
+      "docs/architecture/RECONCILED-ARCHITECTURE.md",
+      "docs/handover/ACTIVE-RECONCILIATION.md",
+      "docs/reconciliation/ARCHITECTURAL-DIVERGENCES.md",
+      "docs/reconciliation/CONFLICT-LEDGER.json",
+      "docs/reconciliation/DEV7-WINDOWS-ACL-INCIDENT-20261105.md",
+      "docs/reconciliation/DEV8-RELEASE-DRAFT-LOOKUP-20261106.md",
+      "docs/reconciliation/DEV8-RETAINED-REINSTALL-SID-INCIDENT-20261106.md",
+      "docs/reconciliation/DEV8-SQL-PROVISIONING-INCIDENT-20261106.md",
+      "docs/reconciliation/FILE-CONFLICT-MATRIX.md",
+      "docs/reconciliation/FORECAST-PRESERVATION-INCIDENT-20261103.md",
+      "docs/reconciliation/RECONCILIATION-DECISIONS.md",
+      "docs/reconciliation/RECOVERED-WORK.md"
+    ],
+    "temporal": [
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ORIGINAL-WORKFLOW-CLOCKS.json"
+    ],
+    "models": [
+      "CHANGELOG.md",
+      "android/dragonhydra_mobile/lib/simulation.dart",
+      "client/desktop/src-tauri/icons/StoreLogo.png",
+      "docs/GENESIS6-DEVELOPMENT-PACKAGE.md",
+      "docs/GENESIS61-DEVELOPMENT-PACKAGE.md",
+      "docs/GENESIS62-DEVELOPMENT-PACKAGE.md",
+      "docs/logistics/ANALYTICS.md",
+      "docs/logistics/FORECAST-DECISIONS.md",
+      "docs/realtime/UNCERTAINTY-MODEL.md",
+      "docs/reconciliation/FORECAST-PRESERVATION-INCIDENT-20261103.md",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ACCEPTANCE-MATRIX.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ARTIFACT-PRESERVATION.json"
+    ],
+    "market": [
+      "examples/synthetic-market.json",
+      "src/dragonhydra/market_signals.py",
+      "src/dragonhydra/market_store.py",
+      "src/dragonhydra/resources/examples/synthetic-market.json",
+      "tests/fixtures/connectors/football/api-football-odds.json",
+      "tests/fixtures/connectors/football/odds-api.json",
+      "tests/test_market_signals.py",
+      "tests/test_market_store.py"
+    ],
+    "database": [
+      "client/desktop/src-tauri/gen/schemas/acl-manifests.json",
+      "client/desktop/src-tauri/gen/schemas/capabilities.json",
+      "client/desktop/src-tauri/gen/schemas/desktop-schema.json",
+      "client/desktop/src-tauri/gen/schemas/windows-schema.json",
+      "client/desktop/src-tauri/icons/StoreLogo.png",
+      "config/research-storage.example.json",
+      "docs/handover/RESTORE-INSTRUCTIONS.md",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CANONICAL-SCHEMA-REFERENCE.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/SQLITE-LOGICAL-DIFF.json",
+      "src/dragonhydra/connectors/store.py",
+      "src/dragonhydra/estimate_store.py",
+      "src/dragonhydra/market_store.py"
+    ],
+    "interfaces": [
+      "JOOMLA-FRONTEND-REPORT.md",
+      "JOOMLA-RECOVERY-REPORT.md",
+      "android/dragonhydra_mobile/android/app/src/main/kotlin/ai/dragonhydra/dragonhydra_mobile/MainActivity.kt",
+      "client/desktop/web/index.html",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ACCEPTANCE-MATRIX.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ANONYMOUS.png",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ARTIFACT-MANIFEST.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BACKUP-MANIFEST.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BROWSER-CONTINUATION.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BROWSER-DATA-VERIFICATION.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-CREDENTIAL-PURPOSE.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-CREDENTIAL-VERIFICATION.json"
+    ],
+    "packaging": [
+      "android/dragonhydra_mobile/android/build.gradle.kts",
+      "docs/handover/verified-reports/DESKTOP-EXTERNAL-LINKS-CLIENT-INSTALLER-20261101.json",
+      "packaging/windows/workstation/CoreNext-InstallerChecks.ps1",
+      "packaging/windows/workstation/installer.nsi"
+    ],
+    "tests": [
+      "deployment/public-access/tests/test_gateway.py",
+      "tests/test_android_production.py",
+      "tests/test_cli.py",
+      "tests/test_cognition_adaptation.py",
+      "tests/test_cognition_commands.py",
+      "tests/test_cognition_evaluation.py",
+      "tests/test_cognition_memory.py",
+      "tests/test_cognition_models.py",
+      "tests/test_cognition_research.py",
+      "tests/test_connector_provenance.py",
+      "tests/test_connectors_football.py",
+      "tests/test_connectors_multisport.py"
+    ],
+    "AI": [
+      "RESUME-CODEX.md",
+      "docs/handover/NEXT-CODEX-INSTRUCTIONS.md",
+      "docs/handover/verified-reports/QWEN-SOURCE-API-SUMMARY.json",
+      "packaging/linux-native/build_local_ai.py",
+      "packaging/linux-native/configure_local_ai.py",
+      "packaging/linux-native/package_local_ai.py",
+      "scripts/Resume-Codex.ps1",
+      "scripts/probe_local_ai.py",
+      "src/dragonhydra/local_ai.py",
+      "src/dragonhydra/local_ai_context.py",
+      "src/dragonhydra/local_ai_service.py",
+      "src/dragonhydra/local_ai_settings.py"
+    ],
+    "config": [
+      "android/dragonhydra_mobile/android/app/src/main/res/xml/network_security_config.xml",
+      "config/research-storage.example.json",
+      "config/runtime/server-python314.lock.txt",
+      "config/runtime/sqlserver-python314-windows.lock.txt",
+      "packaging/linux-native/configure_local_ai.py",
+      "packaging/windows/workstation/Configure-CoreNextSqlResearch.ps1",
+      "pyproject.toml",
+      "server/joomla/com_dragonhydra/admin/config.xml",
+      "tests/installation/test_linux_optional_ai_configuration.py"
+    ]
+  },
+  "GENESIS-6.1-FUTURE-RELEVANCE/source": {
+    "acquisition": [
+      "android/dragonhydra_mobile/assets/provider-manifest.json",
+      "docs/CONNECTORS.md",
+      "docs/genesis3/PROVIDERS.md",
+      "scripts/build_connector_server.py",
+      "server/joomla/com_dragonhydra/admin/services/provider.php",
+      "src/dragonhydra/connectors/__init__.py",
+      "src/dragonhydra/connectors/core.py",
+      "src/dragonhydra/connectors/football.py",
+      "src/dragonhydra/connectors/multisport.py",
+      "src/dragonhydra/connectors/research.py",
+      "src/dragonhydra/connectors/service.py",
+      "src/dragonhydra/connectors/statsbomb_context.py"
+    ],
+    "validation": [
+      "docs/architecture/MODULE-CONTRACTS.md",
+      "docs/handover/LINUX-A4-REFRESH-CONTRACT.md",
+      "docs/handover/commands/linux-a6/retained-package-contract-smoke.py",
+      "docs/handover/verified-reports/LINUX-A6-PACKAGE3-CONTRACT-VERIFICATION.json",
+      "docs/realtime/EVENT-CONTRACTS.md",
+      "docs/realtime/OPENAI-TOOL-CONTRACTS.md",
+      "packaging/linux-native/test_build_contract.py",
+      "packaging/release/artifact-contract.json",
+      "src/dragonhydra/api_contracts.py",
+      "src/dragonhydra/kernel/contracts.py",
+      "tests/installation/acl_recovery_contract.py",
+      "tests/installation/forecast_continuation/continuation_contract.py"
+    ],
+    "identity": [
+      "docs/architecture/RECONCILED-ARCHITECTURE.md",
+      "docs/handover/ACTIVE-RECONCILIATION.md",
+      "docs/reconciliation/ARCHITECTURAL-DIVERGENCES.md",
+      "docs/reconciliation/CONFLICT-LEDGER.json",
+      "docs/reconciliation/DEV7-WINDOWS-ACL-INCIDENT-20261105.md",
+      "docs/reconciliation/DEV8-RELEASE-DRAFT-LOOKUP-20261106.md",
+      "docs/reconciliation/DEV8-RETAINED-REINSTALL-SID-INCIDENT-20261106.md",
+      "docs/reconciliation/DEV8-SQL-PROVISIONING-INCIDENT-20261106.md",
+      "docs/reconciliation/FILE-CONFLICT-MATRIX.md",
+      "docs/reconciliation/FORECAST-PRESERVATION-INCIDENT-20261103.md",
+      "docs/reconciliation/RECONCILIATION-DECISIONS.md",
+      "docs/reconciliation/RECOVERED-WORK.md"
+    ],
+    "temporal": [
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ORIGINAL-WORKFLOW-CLOCKS.json"
+    ],
+    "models": [
+      "CHANGELOG.md",
+      "android/dragonhydra_mobile/lib/simulation.dart",
+      "client/desktop/src-tauri/icons/StoreLogo.png",
+      "docs/GENESIS6-DEVELOPMENT-PACKAGE.md",
+      "docs/GENESIS61-DEVELOPMENT-PACKAGE.md",
+      "docs/realtime/UNCERTAINTY-MODEL.md",
+      "docs/reconciliation/FORECAST-PRESERVATION-INCIDENT-20261103.md",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ACCEPTANCE-MATRIX.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ARTIFACT-PRESERVATION.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/BACKUP-ELEVATION-REQUEST.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CANONICAL-SCHEMA-REFERENCE.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CODE-BINDINGS.json"
+    ],
+    "market": [
+      "examples/synthetic-market.json",
+      "src/dragonhydra/market_signals.py",
+      "src/dragonhydra/market_store.py",
+      "src/dragonhydra/resources/examples/synthetic-market.json",
+      "tests/fixtures/connectors/football/api-football-odds.json",
+      "tests/fixtures/connectors/football/odds-api.json",
+      "tests/test_market_signals.py",
+      "tests/test_market_store.py"
+    ],
+    "database": [
+      "client/desktop/src-tauri/gen/schemas/acl-manifests.json",
+      "client/desktop/src-tauri/gen/schemas/capabilities.json",
+      "client/desktop/src-tauri/gen/schemas/desktop-schema.json",
+      "client/desktop/src-tauri/gen/schemas/windows-schema.json",
+      "client/desktop/src-tauri/icons/StoreLogo.png",
+      "config/research-storage.example.json",
+      "docs/handover/RESTORE-INSTRUCTIONS.md",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CANONICAL-SCHEMA-REFERENCE.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/SQLITE-LOGICAL-DIFF.json",
+      "src/dragonhydra/connectors/store.py",
+      "src/dragonhydra/estimate_store.py",
+      "src/dragonhydra/market_store.py"
+    ],
+    "interfaces": [
+      "JOOMLA-FRONTEND-REPORT.md",
+      "JOOMLA-RECOVERY-REPORT.md",
+      "android/dragonhydra_mobile/android/app/src/main/kotlin/ai/dragonhydra/dragonhydra_mobile/MainActivity.kt",
+      "client/desktop/web/index.html",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ACCEPTANCE-MATRIX.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ANONYMOUS.png",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ARTIFACT-MANIFEST.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BACKUP-MANIFEST.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BROWSER-CONTINUATION.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BROWSER-DATA-VERIFICATION.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-CREDENTIAL-PURPOSE.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-CREDENTIAL-VERIFICATION.json"
+    ],
+    "packaging": [
+      "android/dragonhydra_mobile/android/build.gradle.kts",
+      "docs/handover/verified-reports/DESKTOP-EXTERNAL-LINKS-CLIENT-INSTALLER-20261101.json",
+      "packaging/windows/workstation/CoreNext-InstallerChecks.ps1",
+      "packaging/windows/workstation/installer.nsi"
+    ],
+    "tests": [
+      "deployment/public-access/tests/test_gateway.py",
+      "tests/test_android_production.py",
+      "tests/test_cli.py",
+      "tests/test_cognition_adaptation.py",
+      "tests/test_cognition_commands.py",
+      "tests/test_cognition_evaluation.py",
+      "tests/test_cognition_memory.py",
+      "tests/test_cognition_models.py",
+      "tests/test_cognition_research.py",
+      "tests/test_connector_provenance.py",
+      "tests/test_connectors_football.py",
+      "tests/test_connectors_multisport.py"
+    ],
+    "AI": [
+      "RESUME-CODEX.md",
+      "docs/handover/NEXT-CODEX-INSTRUCTIONS.md",
+      "docs/handover/verified-reports/QWEN-SOURCE-API-SUMMARY.json",
+      "packaging/linux-native/build_local_ai.py",
+      "packaging/linux-native/configure_local_ai.py",
+      "packaging/linux-native/package_local_ai.py",
+      "scripts/Resume-Codex.ps1",
+      "scripts/probe_local_ai.py",
+      "src/dragonhydra/local_ai.py",
+      "src/dragonhydra/local_ai_context.py",
+      "src/dragonhydra/local_ai_service.py",
+      "src/dragonhydra/local_ai_settings.py"
+    ],
+    "config": [
+      "android/dragonhydra_mobile/android/app/src/main/res/xml/network_security_config.xml",
+      "config/research-storage.example.json",
+      "config/runtime/server-python314.lock.txt",
+      "config/runtime/sqlserver-python314-windows.lock.txt",
+      "packaging/linux-native/configure_local_ai.py",
+      "packaging/windows/workstation/Configure-CoreNextSqlResearch.ps1",
+      "pyproject.toml",
+      "server/joomla/com_dragonhydra/admin/config.xml",
+      "tests/installation/test_linux_optional_ai_configuration.py"
+    ]
+  },
+  "GENESIS-6-REALTIME-INTELLIGENCE/source": {
+    "acquisition": [
+      "android/dragonhydra_mobile/assets/provider-manifest.json",
+      "docs/CONNECTORS.md",
+      "docs/genesis3/PROVIDERS.md",
+      "scripts/build_connector_server.py",
+      "server/joomla/com_dragonhydra/admin/services/provider.php",
+      "src/dragonhydra/connectors/__init__.py",
+      "src/dragonhydra/connectors/core.py",
+      "src/dragonhydra/connectors/football.py",
+      "src/dragonhydra/connectors/multisport.py",
+      "src/dragonhydra/connectors/research.py",
+      "src/dragonhydra/connectors/service.py",
+      "src/dragonhydra/connectors/statsbomb_context.py"
+    ],
+    "validation": [
+      "docs/architecture/MODULE-CONTRACTS.md",
+      "docs/handover/LINUX-A4-REFRESH-CONTRACT.md",
+      "docs/handover/commands/linux-a6/retained-package-contract-smoke.py",
+      "docs/handover/verified-reports/LINUX-A6-PACKAGE3-CONTRACT-VERIFICATION.json",
+      "docs/realtime/EVENT-CONTRACTS.md",
+      "docs/realtime/OPENAI-TOOL-CONTRACTS.md",
+      "packaging/linux-native/test_build_contract.py",
+      "packaging/release/artifact-contract.json",
+      "src/dragonhydra/api_contracts.py",
+      "src/dragonhydra/kernel/contracts.py",
+      "tests/installation/acl_recovery_contract.py",
+      "tests/installation/forecast_continuation/continuation_contract.py"
+    ],
+    "identity": [
+      "docs/architecture/RECONCILED-ARCHITECTURE.md",
+      "docs/handover/ACTIVE-RECONCILIATION.md",
+      "docs/reconciliation/ARCHITECTURAL-DIVERGENCES.md",
+      "docs/reconciliation/CONFLICT-LEDGER.json",
+      "docs/reconciliation/DEV7-WINDOWS-ACL-INCIDENT-20261105.md",
+      "docs/reconciliation/DEV8-RELEASE-DRAFT-LOOKUP-20261106.md",
+      "docs/reconciliation/DEV8-RETAINED-REINSTALL-SID-INCIDENT-20261106.md",
+      "docs/reconciliation/DEV8-SQL-PROVISIONING-INCIDENT-20261106.md",
+      "docs/reconciliation/FILE-CONFLICT-MATRIX.md",
+      "docs/reconciliation/FORECAST-PRESERVATION-INCIDENT-20261103.md",
+      "docs/reconciliation/RECONCILIATION-DECISIONS.md",
+      "docs/reconciliation/RECOVERED-WORK.md"
+    ],
+    "temporal": [
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ORIGINAL-WORKFLOW-CLOCKS.json"
+    ],
+    "models": [
+      "CHANGELOG.md",
+      "android/dragonhydra_mobile/lib/simulation.dart",
+      "client/desktop/src-tauri/icons/StoreLogo.png",
+      "docs/GENESIS6-DEVELOPMENT-PACKAGE.md",
+      "docs/realtime/UNCERTAINTY-MODEL.md",
+      "docs/reconciliation/FORECAST-PRESERVATION-INCIDENT-20261103.md",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ACCEPTANCE-MATRIX.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ARTIFACT-PRESERVATION.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/BACKUP-ELEVATION-REQUEST.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CANONICAL-SCHEMA-REFERENCE.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CODE-BINDINGS.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CONTINUATION-GUARD-TESTS.json"
+    ],
+    "market": [
+      "examples/synthetic-market.json",
+      "src/dragonhydra/market_signals.py",
+      "src/dragonhydra/market_store.py",
+      "src/dragonhydra/resources/examples/synthetic-market.json",
+      "tests/fixtures/connectors/football/api-football-odds.json",
+      "tests/fixtures/connectors/football/odds-api.json",
+      "tests/test_market_signals.py",
+      "tests/test_market_store.py"
+    ],
+    "database": [
+      "client/desktop/src-tauri/gen/schemas/acl-manifests.json",
+      "client/desktop/src-tauri/gen/schemas/capabilities.json",
+      "client/desktop/src-tauri/gen/schemas/desktop-schema.json",
+      "client/desktop/src-tauri/gen/schemas/windows-schema.json",
+      "client/desktop/src-tauri/icons/StoreLogo.png",
+      "config/research-storage.example.json",
+      "docs/handover/RESTORE-INSTRUCTIONS.md",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CANONICAL-SCHEMA-REFERENCE.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/SQLITE-LOGICAL-DIFF.json",
+      "src/dragonhydra/connectors/store.py",
+      "src/dragonhydra/estimate_store.py",
+      "src/dragonhydra/market_store.py"
+    ],
+    "interfaces": [
+      "JOOMLA-FRONTEND-REPORT.md",
+      "JOOMLA-RECOVERY-REPORT.md",
+      "android/dragonhydra_mobile/android/app/src/main/kotlin/ai/dragonhydra/dragonhydra_mobile/MainActivity.kt",
+      "client/desktop/web/index.html",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ACCEPTANCE-MATRIX.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ANONYMOUS.png",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ARTIFACT-MANIFEST.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BACKUP-MANIFEST.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BROWSER-CONTINUATION.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BROWSER-DATA-VERIFICATION.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-CREDENTIAL-PURPOSE.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-CREDENTIAL-VERIFICATION.json"
+    ],
+    "packaging": [
+      "android/dragonhydra_mobile/android/build.gradle.kts",
+      "docs/handover/verified-reports/DESKTOP-EXTERNAL-LINKS-CLIENT-INSTALLER-20261101.json",
+      "packaging/windows/workstation/CoreNext-InstallerChecks.ps1",
+      "packaging/windows/workstation/installer.nsi"
+    ],
+    "tests": [
+      "deployment/public-access/tests/test_gateway.py",
+      "tests/test_android_production.py",
+      "tests/test_cli.py",
+      "tests/test_cognition_adaptation.py",
+      "tests/test_cognition_commands.py",
+      "tests/test_cognition_evaluation.py",
+      "tests/test_cognition_memory.py",
+      "tests/test_cognition_models.py",
+      "tests/test_cognition_research.py",
+      "tests/test_connector_provenance.py",
+      "tests/test_connectors_football.py",
+      "tests/test_connectors_multisport.py"
+    ],
+    "AI": [
+      "RESUME-CODEX.md",
+      "docs/handover/NEXT-CODEX-INSTRUCTIONS.md",
+      "docs/handover/verified-reports/QWEN-SOURCE-API-SUMMARY.json",
+      "packaging/linux-native/build_local_ai.py",
+      "packaging/linux-native/configure_local_ai.py",
+      "packaging/linux-native/package_local_ai.py",
+      "scripts/Resume-Codex.ps1",
+      "scripts/probe_local_ai.py",
+      "src/dragonhydra/local_ai.py",
+      "src/dragonhydra/local_ai_context.py",
+      "src/dragonhydra/local_ai_service.py",
+      "src/dragonhydra/local_ai_settings.py"
+    ],
+    "config": [
+      "android/dragonhydra_mobile/android/app/src/main/res/xml/network_security_config.xml",
+      "config/research-storage.example.json",
+      "config/runtime/server-python314.lock.txt",
+      "config/runtime/sqlserver-python314-windows.lock.txt",
+      "packaging/linux-native/configure_local_ai.py",
+      "packaging/windows/workstation/Configure-CoreNextSqlResearch.ps1",
+      "pyproject.toml",
+      "server/joomla/com_dragonhydra/admin/config.xml",
+      "tests/installation/test_linux_optional_ai_configuration.py"
+    ]
+  },
+  "evolution-20261126/source": {
+    "acquisition": [
+      "application/intelligence/acquisition.py",
+      "application/intelligence/providers.py",
+      "application/living/acquisition.py",
+      "application/living/connectors.py",
+      "application/living/football_providers/__init__.py",
+      "application/living/football_providers/apifootball.py",
+      "application/living/football_providers/apisports.py",
+      "application/living/football_providers/base.py",
+      "application/living/football_providers/footballdata.py",
+      "application/living/football_providers/highlightly.py",
+      "application/living/football_providers/openligadb.py",
+      "application/living/football_providers/thesportsdb.py"
+    ],
+    "validation": [
+      "application/dragonhydra/kernel/contracts.py",
+      "application/intelligence/odds_contract.py",
+      "application/living/contracts.py",
+      "application/living/football_contracts.py",
+      "docs/mission-004/MODULE-CONTRACTS.md",
+      "docs/mission-005/SECURITY-AND-CONTRACTS.md",
+      "docs/mission-006/PROVIDER-CONTRACTS.json"
+    ],
+    "identity": [
+      "application/living/normalization.py"
+    ],
+    "temporal": [],
+    "models": [
+      "CHANGELOG.md",
+      "application/living/analytics.py"
+    ],
+    "market": [
+      "application/dragonhydra/market_signals.py",
+      "application/intelligence/odds_contract.py",
+      "application/living/market_analysis.py",
+      "application/living/market_history.py",
+      "application/living/web/markets.css",
+      "application/living/web/markets.js"
+    ],
+    "database": [
+      "application/intelligence/schema.sql",
+      "application/intelligence/storage.py",
+      "application/living/datastore.py",
+      "application/living/postgres_backup.py",
+      "application/living/postgres_control.py",
+      "application/living/postgres_mcp.py",
+      "application/living/postgres_migration.py",
+      "application/living/postgres_schema.py",
+      "application/living/postgres_store.py",
+      "application/living/storage.py",
+      "docs/mission-006/POSTGRESQL.md",
+      "tests/mission006_postgres_browser.py"
+    ],
+    "interfaces": [
+      "application/intelligence/server.py",
+      "application/living/server.py",
+      "application/living/web/index.html",
+      "docs/mission-004/JOOMLA-BRIDGE.md"
+    ],
+    "packaging": [
+      "installer/installer.py",
+      "tools/build_windows.py"
+    ],
+    "tests": [
+      "tests/test_beginner.py",
+      "tests/test_mission004.py",
+      "tests/test_mission005.py",
+      "tests/test_mission006.py",
+      "tests/test_mission006_cockpit.py",
+      "tests/test_mission006_sql_readonly.py",
+      "tests/test_next_generation.py"
+    ],
+    "AI": [
+      "application/living/codex_bridge.py"
+    ],
+    "config": []
+  },
+  "DRAGONHYDRA-ODDS-MIRROR": {
+    "acquisition": [
+      "application\\mirror\\providers.py"
+    ],
+    "validation": [
+      "application\\dragonhydra\\kernel\\contracts.py"
+    ],
+    "identity": [],
+    "temporal": [],
+    "models": [],
+    "market": [
+      "application\\dragonhydra\\market_signals.py"
+    ],
+    "database": [
+      "application\\mirror\\store.py"
+    ],
+    "interfaces": [
+      "application\\mirror\\server.py"
+    ],
+    "packaging": [],
+    "tests": [
+      "tests\\test_application.py",
+      "tests\\test_research.py"
+    ],
+    "AI": [],
+    "config": []
+  },
+  "DRAGONHYDRA-SCRAPP-INTELLIGENCE": {
+    "acquisition": [
+      "application\\intelligence\\acquisition.py",
+      "application\\intelligence\\providers.py",
+      "application\\living\\acquisition.py",
+      "application\\living\\connectors.py",
+      "application\\living\\provider_manager.py",
+      "application\\living\\provider_transport.py",
+      "application\\living\\football_providers\\apifootball.py",
+      "application\\living\\football_providers\\apisports.py",
+      "application\\living\\football_providers\\base.py",
+      "application\\living\\football_providers\\footballdata.py",
+      "application\\living\\football_providers\\highlightly.py",
+      "application\\living\\football_providers\\openligadb.py"
+    ],
+    "validation": [
+      "application\\intelligence\\odds_contract.py",
+      "application\\living\\contracts.py",
+      "application\\living\\football_contracts.py",
+      "application\\dragonhydra\\kernel\\contracts.py",
+      "tests\\test_toolchain_contracts.py"
+    ],
+    "identity": [
+      "application\\living\\normalization.py"
+    ],
+    "temporal": [],
+    "models": [
+      "application\\living\\analytics.py"
+    ],
+    "market": [
+      "application\\dragonhydra\\market_signals.py",
+      "application\\intelligence\\odds_contract.py",
+      "tests\\odds_bridge_acceptance.py"
+    ],
+    "database": [
+      "application\\intelligence\\storage.py",
+      "application\\living\\datastore.py",
+      "application\\living\\postgres_backup.py",
+      "application\\living\\postgres_control.py",
+      "application\\living\\postgres_mcp.py",
+      "application\\living\\postgres_migration.py",
+      "application\\living\\postgres_schema.py",
+      "application\\living\\postgres_store.py",
+      "application\\living\\storage.py",
+      "tests\\backup_restore_acceptance.py",
+      "tests\\mission006_postgres_browser.py",
+      "tests\\mission006_postgres_final_package.py"
+    ],
+    "interfaces": [
+      "application\\intelligence\\server.py",
+      "application\\living\\server.py"
+    ],
+    "packaging": [
+      "tests\\mission004_installer_resume.py"
+    ],
+    "tests": [
+      "tests\\test_beginner.py",
+      "tests\\test_intelligence.py",
+      "tests\\test_mission004.py",
+      "tests\\test_mission005.py",
+      "tests\\test_mission006.py",
+      "tests\\test_mission006_cockpit.py",
+      "tests\\test_mission006_sql_readonly.py",
+      "tests\\test_research.py",
+      "tests\\test_toolchain_contracts.py"
+    ],
+    "AI": [
+      "application\\living\\codex_bridge.py"
+    ],
+    "config": []
+  },
+  "release-source/dev8-release-draft-20261106": {
+    "acquisition": [
+      "android/dragonhydra_mobile/assets/provider-manifest.json",
+      "docs/CONNECTORS.md",
+      "docs/genesis3/PROVIDERS.md",
+      "scripts/build_connector_server.py",
+      "server/joomla/com_dragonhydra/admin/services/provider.php",
+      "src/dragonhydra/connectors/__init__.py",
+      "src/dragonhydra/connectors/core.py",
+      "src/dragonhydra/connectors/football.py",
+      "src/dragonhydra/connectors/multisport.py",
+      "src/dragonhydra/connectors/research.py",
+      "src/dragonhydra/connectors/service.py",
+      "src/dragonhydra/connectors/statsbomb_context.py"
+    ],
+    "validation": [
+      "docs/architecture/MODULE-CONTRACTS.md",
+      "docs/handover/LINUX-A4-REFRESH-CONTRACT.md",
+      "docs/handover/commands/linux-a6/retained-package-contract-smoke.py",
+      "docs/handover/verified-reports/LINUX-A6-PACKAGE3-CONTRACT-VERIFICATION.json",
+      "packaging/linux-native/test_build_contract.py",
+      "packaging/release/artifact-contract.json",
+      "src/dragonhydra/api_contracts.py",
+      "src/dragonhydra/kernel/contracts.py",
+      "tests/installation/acl_recovery_contract.py",
+      "tests/installation/forecast_continuation/continuation_contract.py",
+      "tests/installation/joomla_frontend_menu_contract.py",
+      "tests/test_core_next_version_contract.py"
+    ],
+    "identity": [
+      "docs/architecture/RECONCILED-ARCHITECTURE.md",
+      "docs/handover/ACTIVE-RECONCILIATION.md",
+      "docs/reconciliation/ARCHITECTURAL-DIVERGENCES.md",
+      "docs/reconciliation/CONFLICT-LEDGER.json",
+      "docs/reconciliation/DEV7-WINDOWS-ACL-INCIDENT-20261105.md",
+      "docs/reconciliation/DEV8-RELEASE-DRAFT-LOOKUP-20261106.md",
+      "docs/reconciliation/DEV8-RETAINED-REINSTALL-SID-INCIDENT-20261106.md",
+      "docs/reconciliation/DEV8-SQL-PROVISIONING-INCIDENT-20261106.md",
+      "docs/reconciliation/FILE-CONFLICT-MATRIX.md",
+      "docs/reconciliation/FORECAST-PRESERVATION-INCIDENT-20261103.md",
+      "docs/reconciliation/RECONCILIATION-DECISIONS.md",
+      "docs/reconciliation/RECOVERED-WORK.md"
+    ],
+    "temporal": [
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ORIGINAL-WORKFLOW-CLOCKS.json"
+    ],
+    "models": [
+      "CHANGELOG.md",
+      "android/dragonhydra_mobile/lib/simulation.dart",
+      "client/desktop/src-tauri/icons/StoreLogo.png",
+      "docs/reconciliation/FORECAST-PRESERVATION-INCIDENT-20261103.md",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ACCEPTANCE-MATRIX.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/ARTIFACT-PRESERVATION.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/BACKUP-ELEVATION-REQUEST.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CANONICAL-SCHEMA-REFERENCE.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CODE-BINDINGS.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CONTINUATION-GUARD-TESTS.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CONTINUATION-POWERSHELL-GUARDS.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/COORDINATOR-ATTESTATION.json"
+    ],
+    "market": [
+      "examples/synthetic-market.json",
+      "src/dragonhydra/market_signals.py",
+      "src/dragonhydra/market_store.py",
+      "src/dragonhydra/resources/examples/synthetic-market.json",
+      "tests/fixtures/connectors/football/api-football-odds.json",
+      "tests/fixtures/connectors/football/odds-api.json",
+      "tests/test_market_signals.py",
+      "tests/test_market_store.py"
+    ],
+    "database": [
+      "client/desktop/src-tauri/gen/schemas/acl-manifests.json",
+      "client/desktop/src-tauri/gen/schemas/capabilities.json",
+      "client/desktop/src-tauri/gen/schemas/desktop-schema.json",
+      "client/desktop/src-tauri/gen/schemas/windows-schema.json",
+      "client/desktop/src-tauri/icons/StoreLogo.png",
+      "config/research-storage.example.json",
+      "docs/handover/RESTORE-INSTRUCTIONS.md",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/CANONICAL-SCHEMA-REFERENCE.json",
+      "docs/reconciliation/evidence/forecast-preservation-20261103/SQLITE-LOGICAL-DIFF.json",
+      "src/dragonhydra/connectors/store.py",
+      "src/dragonhydra/estimate_store.py",
+      "src/dragonhydra/market_store.py"
+    ],
+    "interfaces": [
+      "JOOMLA-FRONTEND-REPORT.md",
+      "JOOMLA-RECOVERY-REPORT.md",
+      "android/dragonhydra_mobile/android/app/src/main/kotlin/ai/dragonhydra/dragonhydra_mobile/MainActivity.kt",
+      "client/desktop/web/index.html",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ACCEPTANCE-MATRIX.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ANONYMOUS.png",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-ARTIFACT-MANIFEST.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BACKUP-MANIFEST.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BROWSER-CONTINUATION.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-BROWSER-DATA-VERIFICATION.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-CREDENTIAL-PURPOSE.json",
+      "docs/handover/verified-reports/JOOMLA-FRONTEND-CREDENTIAL-VERIFICATION.json"
+    ],
+    "packaging": [
+      "android/dragonhydra_mobile/android/build.gradle.kts",
+      "docs/handover/verified-reports/DESKTOP-EXTERNAL-LINKS-CLIENT-INSTALLER-20261101.json",
+      "packaging/windows/workstation/CoreNext-InstallerChecks.ps1",
+      "packaging/windows/workstation/installer.nsi"
+    ],
+    "tests": [
+      "deployment/public-access/tests/test_gateway.py",
+      "tests/test_android_production.py",
+      "tests/test_cli.py",
+      "tests/test_cognition_adaptation.py",
+      "tests/test_cognition_commands.py",
+      "tests/test_cognition_evaluation.py",
+      "tests/test_cognition_memory.py",
+      "tests/test_cognition_models.py",
+      "tests/test_cognition_research.py",
+      "tests/test_connector_provenance.py",
+      "tests/test_connectors_football.py",
+      "tests/test_connectors_multisport.py"
+    ],
+    "AI": [
+      "RESUME-CODEX.md",
+      "docs/handover/NEXT-CODEX-INSTRUCTIONS.md",
+      "docs/handover/verified-reports/QWEN-SOURCE-API-SUMMARY.json",
+      "packaging/linux-native/build_local_ai.py",
+      "packaging/linux-native/configure_local_ai.py",
+      "packaging/linux-native/package_local_ai.py",
+      "scripts/Resume-Codex.ps1",
+      "scripts/probe_local_ai.py",
+      "src/dragonhydra/local_ai.py",
+      "src/dragonhydra/local_ai_context.py",
+      "src/dragonhydra/local_ai_service.py",
+      "src/dragonhydra/local_ai_settings.py"
+    ],
+    "config": [
+      "android/dragonhydra_mobile/android/app/src/main/res/xml/network_security_config.xml",
+      "config/research-storage.example.json",
+      "config/runtime/server-python314.lock.txt",
+      "config/runtime/sqlserver-python314-windows.lock.txt",
+      "packaging/linux-native/configure_local_ai.py",
+      "packaging/windows/workstation/Configure-CoreNextSqlResearch.ps1",
+      "pyproject.toml",
+      "server/joomla/com_dragonhydra/admin/config.xml",
+      "tests/installation/test_linux_optional_ai_configuration.py"
+    ]
+  },
+  "distribution-007/source": {
+    "acquisition": [
+      "application/intelligence/acquisition.py",
+      "application/intelligence/providers.py",
+      "application/living/acquisition.py",
+      "application/living/connectors.py",
+      "application/living/football_providers/__init__.py",
+      "application/living/football_providers/apifootball.py",
+      "application/living/football_providers/apisports.py",
+      "application/living/football_providers/base.py",
+      "application/living/football_providers/footballdata.py",
+      "application/living/football_providers/highlightly.py",
+      "application/living/football_providers/openligadb.py",
+      "application/living/football_providers/thesportsdb.py"
+    ],
+    "validation": [
+      "application/dragonhydra/kernel/contracts.py",
+      "application/intelligence/odds_contract.py",
+      "application/living/contracts.py",
+      "application/living/football_contracts.py",
+      "docs/mission-004/MODULE-CONTRACTS.md",
+      "docs/mission-005/SECURITY-AND-CONTRACTS.md",
+      "docs/mission-006/PROVIDER-CONTRACTS.json"
+    ],
+    "identity": [
+      "application/living/normalization.py"
+    ],
+    "temporal": [],
+    "models": [
+      "CHANGELOG.md",
+      "application/living/analytics.py"
+    ],
+    "market": [
+      "android/src/Market.java",
+      "application/dragonhydra/market_signals.py",
+      "application/dragonhydra_intelligence/odds.py",
+      "application/intelligence/odds_contract.py",
+      "application/living/market_analysis.py",
+      "application/living/market_history.py",
+      "application/living/web/markets.css",
+      "application/living/web/markets.js"
+    ],
+    "database": [
+      "application/intelligence/schema.sql",
+      "application/intelligence/storage.py",
+      "application/living/datastore.py",
+      "application/living/postgres_backup.py",
+      "application/living/postgres_control.py",
+      "application/living/postgres_mcp.py",
+      "application/living/postgres_migration.py",
+      "application/living/postgres_schema.py",
+      "application/living/postgres_store.py",
+      "application/living/storage.py",
+      "docs/mission-006/POSTGRESQL.md",
+      "tests/mission006_postgres_browser.py"
+    ],
+    "interfaces": [
+      "android/assets/index.html",
+      "android/src/MainActivity.java",
+      "application/intelligence/server.py",
+      "application/living/server.py",
+      "application/living/web/index.html",
+      "docs/mission-004/JOOMLA-BRIDGE.md"
+    ],
+    "packaging": [
+      "android/build.py",
+      "installer/installer.py",
+      "tools/build_windows.py"
+    ],
+    "tests": [
+      "tests/test_beginner.py",
+      "tests/test_mission004.py",
+      "tests/test_mission005.py",
+      "tests/test_mission006.py",
+      "tests/test_mission006_cockpit.py",
+      "tests/test_mission006_sql_readonly.py",
+      "tests/test_next_generation.py"
+    ],
+    "AI": [
+      "application/living/codex_bridge.py"
+    ],
+    "config": [
+      "pyproject.toml"
+    ]
+  }
+}
