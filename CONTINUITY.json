@@ -1,0 +1,31 @@
+{
+  "product": "DRAGONHYDRA FOOTBALL LIVE",
+  "root": ".",
+  "implementation_branch": "feature/initial-football-live-platform",
+  "release_target": "v0.1.0-beta.1",
+  "build_source_commit": "4f9b1b12d3c69f30e6bf6f2979f67dcba2d17ea4",
+  "checkpoint": "Built distributions and acceptance receipts complete",
+  "coverage": "TEST-REPORT.json",
+  "providers": "PROVIDER-MANIFEST.json",
+  "packages": "PACKAGE-MANIFEST.json",
+  "source": "SOURCE-MANIFEST.json",
+  "release": "RELEASE-MANIFEST.json",
+  "verified": [
+    "football-only acquisition",
+    "fixture provenance and comparison",
+    "forecast and observed odds",
+    "local Qwen 30B",
+    "Codex handoff",
+    "Windows installer and portable",
+    "Android emulator",
+    "clean wheel and offline install",
+    "XAMPP"
+  ],
+  "limitations": [
+    "4B weights unavailable in checked locations",
+    "physical phone and paired TLS path unverified",
+    "seven external accounts need keys",
+    "ambiguous team IDs are quarantined"
+  ],
+  "next_action": "Check DELIVERY-RECEIPT.json for publication and anonymous download verification. For a future build refresh only the targeted fixture or provider and review identity conflicts."
+}

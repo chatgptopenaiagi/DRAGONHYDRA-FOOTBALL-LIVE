@@ -1,0 +1,23 @@
+{
+  "product": "DRAGONHYDRA FOOTBALL LIVE",
+  "tag": "v0.1.0-beta.1",
+  "channel": "prerelease",
+  "build_source_commit": "4f9b1b12d3c69f30e6bf6f2979f67dcba2d17ea4",
+  "package_manifest_sha256": "adf5447c5ea7048ce590d1d0f599a5a08f06043c0f893671fcd0137c591f4357",
+  "test_report_sha256": "158ab10f63fc1321eca1f62b5ba8f6c7009cab6c84345a03cd59d2d495869190",
+  "build_report_sha256": "fc6969faddf32110f59a4aedd10a5819ed0d2c9a4188dadc749159113711cad9",
+  "release_assets": [
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.1-android-complete.apk",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.1-complete-offline-pack.zip",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.1-python-offline.zip",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.1-windows-x64-portable.zip",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.1-windows-x64-setup.exe",
+    "dragonhydra_football_live-0.1.0b1-py3-none-any.whl",
+    "dragonhydra_football_live-0.1.0b1.tar.gz",
+    "PACKAGE-MANIFEST.json",
+    "TEST-REPORT.json",
+    "BUILD-REPORT.json",
+    "RELEASE-MANIFEST.json",
+    "SHA256SUMS.txt"
+  ]
+}

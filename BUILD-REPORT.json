@@ -1,0 +1,30 @@
+{
+  "release": "v0.1.0-beta.1",
+  "build_source_commit": "4f9b1b12d3c69f30e6bf6f2979f67dcba2d17ea4",
+  "verified_at": "2026-12-02T15:22:00.128007+00:00",
+  "platform": "Windows x64",
+  "python": "3.13.0",
+  "builder_versions": {
+    "build": "1.6.1",
+    "PyInstaller": "6.22.3",
+    "setuptools": "84.2.1",
+    "tzdata": "2026.6",
+    "tzlocal": "5.4.5"
+  },
+  "android": {
+    "application_id": "org.dragonhydra.footballlive",
+    "min_sdk": 26,
+    "target_sdk": 35,
+    "compile_sdk": 36,
+    "architecture": "universal Java/Dex",
+    "v2": true,
+    "v3": true,
+    "signature": "development (Android Debug)"
+  },
+  "windows": {
+    "packaging": "PyInstaller desktop and per-user setup",
+    "signature": "unsigned",
+    "tcl_data_included": true
+  },
+  "runtime_model_weights_bundled": false
+}

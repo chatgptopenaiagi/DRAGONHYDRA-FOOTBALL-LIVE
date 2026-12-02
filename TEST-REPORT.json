@@ -1,0 +1,311 @@
+{
+  "status": "PASS within listed scope",
+  "verified_at": "2026-12-02T15:22:00.128007+00:00",
+  "build_source_commit": "4f9b1b12d3c69f30e6bf6f2979f67dcba2d17ea4",
+  "unit_tests": [
+    "test_codex_snapshot_binding_and_import",
+    "test_html_parser_and_betfred",
+    "test_mixed_sportsdb_payload",
+    "test_month_boundaries_and_live_score",
+    "test_server_rejects_external_actions",
+    "test_slots_and_future_queries",
+    "test_acquisition_failure_redaction",
+    "test_agent_dedupe_and_block",
+    "test_ambiguous_and_invalid_scores",
+    "test_bin_timezones",
+    "test_odds_models",
+    "test_other_sports_and_malformed_html",
+    "test_quote_snapshots",
+    "test_reconcile_and_revision_sources",
+    "test_unavailable_ai"
+  ],
+  "github_ci": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/actions/runs/46912135186",
+  "ci_python": [
+    "3.11",
+    "3.13"
+  ],
+  "live_acceptance": {
+    "acquisition_hours": "real captures; cumulative observations include the donor-supported Bundesliga season feed",
+    "ai": {
+      "api_auth": "API_AUTH_REQUIRED",
+      "codex": true,
+      "codex_enabled": false,
+      "last_success": "2026-12-02T15:11:47.814782Z",
+      "latency_ms": 513,
+      "models": [],
+      "on_demand": {
+        "30B": true,
+        "4B": false
+      },
+      "ram": "UNKNOWN",
+      "status": "ON DEMAND",
+      "vram": "UNKNOWN"
+    },
+    "ai_result": 1,
+    "all_fixture_ids": 1928,
+    "all_market_snapshots": 761,
+    "all_team_ids": 1583,
+    "captures": 37,
+    "codex_handoff": "VERIFIED",
+    "competitions": 96,
+    "countries": [
+      "Argentina",
+      "Australia",
+      "Austria",
+      "Belgium",
+      "Bolivia",
+      "Brazil",
+      "Chile",
+      "Colombia",
+      "Costa Rica",
+      "Denmark",
+      "Ecuador",
+      "El Salvador",
+      "England",
+      "France",
+      "Germany",
+      "Greece",
+      "Guatemala",
+      "Honduras",
+      "India",
+      "Italy",
+      "Japan",
+      "Mexico",
+      "Netherlands",
+      "Norway",
+      "Paraguay",
+      "Peru",
+      "Portugal",
+      "Saudi Arabia",
+      "Scotland",
+      "South Africa",
+      "Spain",
+      "Sweden",
+      "Turkey",
+      "United States",
+      "Uruguay",
+      "Venezuela"
+    ],
+    "date": "2026-12-02T15:15:41.306213+00:00",
+    "ever_reported_live": 0,
+    "example": {
+      "away": "Crystal Palace",
+      "bookmakers": [
+        "DraftKings",
+        "Bet365",
+        "Betfred",
+        "Paddy Power",
+        "bwin"
+      ],
+      "competition": "English Premier League",
+      "engines": [
+        "frequency",
+        "elo",
+        "poisson",
+        "poisson_glm",
+        "dixon_coles"
+      ],
+      "event_at": "2026-12-02T19:30:00Z",
+      "home": "Chelsea",
+      "observed_at": "2026-12-02T15:15:38Z",
+      "status": "SCHEDULED"
+    },
+    "fk_errors": 0,
+    "forecasts": 500,
+    "integrity": "ok",
+    "live": 0,
+    "month": 1648,
+    "multi_source": 18,
+    "priced": 441,
+    "quarantine": {
+      "TEAM_ID_CONFLICT": 8
+    },
+    "sources": [
+      {
+        "error": null,
+        "fixtures": 79,
+        "last_success": "2026-12-02T15:15:40.826145Z",
+        "name": "ESPN Scoreboard",
+        "provider": "espn",
+        "state": "VERIFIED"
+      },
+      {
+        "error": null,
+        "fixtures": 39,
+        "last_success": "2026-12-02T14:33:53.628309Z",
+        "name": "Football-Data.co.uk",
+        "provider": "uk",
+        "state": "VERIFIED"
+      },
+      {
+        "error": null,
+        "fixtures": 298,
+        "last_success": "2026-12-02T14:33:56.571047Z",
+        "name": "OpenLigaDB",
+        "provider": "openliga",
+        "state": "VERIFIED"
+      },
+      {
+        "error": null,
+        "fixtures": 0,
+        "last_success": "2026-12-02T14:33:57.389142Z",
+        "name": "TheSportsDB",
+        "provider": "sportsdb",
+        "state": "VERIFIED"
+      },
+      {
+        "error": null,
+        "fixtures": 0,
+        "last_success": null,
+        "name": "APIfootball.com",
+        "provider": "apifootball",
+        "state": "AUTH_REQUIRED"
+      },
+      {
+        "error": null,
+        "fixtures": 0,
+        "last_success": null,
+        "name": "API-Football (API-Sports)",
+        "provider": "apisports",
+        "state": "AUTH_REQUIRED"
+      },
+      {
+        "error": null,
+        "fixtures": 0,
+        "last_success": null,
+        "name": "Highlightly",
+        "provider": "highlightly",
+        "state": "AUTH_REQUIRED"
+      },
+      {
+        "error": null,
+        "fixtures": 0,
+        "last_success": null,
+        "name": "football-data.org",
+        "provider": "footballdata",
+        "state": "AUTH_REQUIRED"
+      },
+      {
+        "error": null,
+        "fixtures": 0,
+        "last_success": null,
+        "name": "Sportmonks",
+        "provider": "sportmonks",
+        "state": "AUTH_REQUIRED"
+      },
+      {
+        "error": null,
+        "fixtures": 0,
+        "last_success": null,
+        "name": "AllSportsAPI",
+        "provider": "allsports",
+        "state": "AUTH_REQUIRED"
+      },
+      {
+        "error": null,
+        "fixtures": 0,
+        "last_success": null,
+        "name": "The Odds API",
+        "provider": "theodds",
+        "state": "AUTH_REQUIRED"
+      }
+    ],
+    "teams_named": 1113,
+    "today": 56,
+    "tomorrow": 58,
+    "unknown_country_fixtures": 259,
+    "week": 555,
+    "zone": "Europe/Vienna"
+  },
+  "xampp": {
+    "checks": [
+      "current fixtures render",
+      "worldwide search and detail",
+      "provenance expansion",
+      "tomorrow",
+      "week",
+      "month",
+      "live",
+      "sources",
+      "system",
+      "teams",
+      "competitions",
+      "odds",
+      "ai",
+      "today"
+    ],
+    "visible_today": 56,
+    "browser_errors": []
+  },
+  "windows": {
+    "browser": {
+      "checks": [
+        "current fixtures render",
+        "provenance expansion",
+        "tomorrow",
+        "week",
+        "month",
+        "live",
+        "sources",
+        "system",
+        "teams",
+        "competitions",
+        "odds",
+        "ai",
+        "today"
+      ],
+      "visible_today": 4,
+      "browser_errors": []
+    },
+    "acquired_captures": 34,
+    "fixtures": 1648,
+    "url_loopback": true,
+    "exe_bytes": 13647776,
+    "clean_close": true,
+    "setup": "installed and program fingerprint matched",
+    "portable": true
+  },
+  "android": {
+    "emulator": "WAE003 x86_64",
+    "install": "PASS",
+    "start": "PASS",
+    "screens_checked": [
+      "Today",
+      "Tomorrow",
+      "Search",
+      "fixture detail",
+      "odds",
+      "model",
+      "source age",
+      "manual HTTPS refresh"
+    ],
+    "physical_device": "NOT TESTED — no physical device attached",
+    "paired_desktop_tls": "NOT TESTED on a phone"
+  },
+  "python": {
+    "clean_installed_wheel": "PASS",
+    "source_tree_imports": false,
+    "acquired_rows": 39,
+    "today_cli_rows": 14,
+    "fair_odds_check": [
+      2,
+      4,
+      4
+    ],
+    "offline_install": "PASS, --no-index",
+    "offline_cached_month": 1648
+  },
+  "package_crc_checks": "PASS",
+  "private_file_checks": "PASS",
+  "donor_preservation": {
+    "checked_nested_worktrees": 7,
+    "before_after_digest": "622c3377ff2b00d0a5664eacd0d07c55ac28412906c1090e5198cecb2343c913",
+    "match": true
+  },
+  "resolved_during_acceptance": [
+    "Bundled Tcl/Tk discovery",
+    "Current bookmaker code BFD maps to Betfred",
+    "Competition phase replaced by provider league identity",
+    "Android navigation bar visibility"
+  ]
+}

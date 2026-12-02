@@ -1,0 +1,45 @@
+{
+  "release": "v0.1.0-beta.1",
+  "artifacts": [
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.1-android-complete.apk",
+      "bytes": 271262,
+      "sha256": "458ebea20be9038a80077a7c0e681e49fef9dae75866fe3a398d198cdf97f029"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.1-complete-offline-pack.zip",
+      "bytes": 15076490,
+      "sha256": "79c5e924e355b4d7a564a7ceafb09a1d0ac4f8bcc3c8e0304555746c762bf1d7"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.1-python-offline.zip",
+      "bytes": 552290,
+      "sha256": "b9dc254dac2a14270ea34700cbd6fe63a6301f60720bb0b7ee8a86fe039bac44"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.1-windows-x64-portable.zip",
+      "bytes": 13312512,
+      "sha256": "365924d3762b7b083995b4136d9dd7cec36ddc70e36c7fadfe73b031721fe1fa"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.1-windows-x64-setup.exe",
+      "bytes": 24587677,
+      "sha256": "7d586d4a8cf14942e0284bd6b6ee0e1c23995b6c48db1cbf370bcf5d5df72960"
+    },
+    {
+      "name": "dragonhydra_football_live-0.1.0b1-py3-none-any.whl",
+      "bytes": 301733,
+      "sha256": "ce310f4008a5ed5bf329b981c90a539ca6c5908a231012387ca4d2e3da2af6ef"
+    },
+    {
+      "name": "dragonhydra_football_live-0.1.0b1.tar.gz",
+      "bytes": 287925,
+      "sha256": "5b357f7953c4e5c071baa8f89e6418cae09fa0276d497dc352c7734fb5918bd4"
+    }
+  ],
+  "windows_launcher": {
+    "name": "DragonHydraFootballLive.exe",
+    "bytes": 13647776,
+    "sha256": "359272f26f18bde775b81f7c73792c208ae23f8f2a76b2c2f9b46589154cb8e2"
+  }
+}
