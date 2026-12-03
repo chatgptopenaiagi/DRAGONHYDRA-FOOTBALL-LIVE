@@ -1,0 +1,87 @@
+{
+  "release": "v0.1.0-beta.5",
+  "source_commit": "d25605e38e79305c094bcf9371edd49547122d7e",
+  "prerelease": true,
+  "repository": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE",
+  "release_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/tag/v0.1.0-beta.5",
+  "asset_names": [
+    "BUILD-REPORT.json",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.5-android-complete.apk",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.5-complete-offline-pack.zip",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.5-public-web.zip",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.5-python-offline.zip",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-portable.zip",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-setup.exe",
+    "PACKAGE-MANIFEST.json",
+    "RELEASE-MANIFEST.json",
+    "SHA256SUMS.txt",
+    "TEST-REPORT.json",
+    "dragonhydra_football_live-0.1.0b5-py3-none-any.whl",
+    "dragonhydra_football_live-0.1.0b5.tar.gz"
+  ],
+  "hashed_assets": [
+    {
+      "name": "BUILD-REPORT.json",
+      "bytes": 1297,
+      "sha256": "3a41e4e3c5f59c53236f7cff7e7b5abe684a178056299526ee6fa3f0224e1fb6"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-android-complete.apk",
+      "bytes": 5051836,
+      "sha256": "55155e3a314193727127429e136ab52fea1ff612e7cc4ae3455458903544d8bf"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-complete-offline-pack.zip",
+      "bytes": 182245587,
+      "sha256": "d89d8741ed5cb8a8880fde3c847d4457ce3b7106bf8cb0233b7e5c244892a2a6"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-public-web.zip",
+      "bytes": 142628,
+      "sha256": "8e62bf4c2c4265439f3260b6eea4bfa14446c0824dfd1a47644e55922eb4fbba"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-python-offline.zip",
+      "bytes": 590882,
+      "sha256": "33a430a4a16e4253e5e7a3cd647b0a00eebe11455db2bee9280e649f3011fe10"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-portable.zip",
+      "bytes": 174783559,
+      "sha256": "e635c3bfc2bd32d03fee514c558ced7b0b7ace05053c9bc2efa692cebe3bf315"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-setup.exe",
+      "bytes": 185841811,
+      "sha256": "b42f9799a3a0251160b16be8ffed936bc27b78f1679abb7f271605d3c5a867e3"
+    },
+    {
+      "name": "dragonhydra_football_live-0.1.0b5-py3-none-any.whl",
+      "bytes": 341048,
+      "sha256": "51f5d075abc80267c88e18017cc6a8bbba09be49cf48ea4c5651d7e99ecd46cb"
+    },
+    {
+      "name": "dragonhydra_football_live-0.1.0b5.tar.gz",
+      "bytes": 351264,
+      "sha256": "9b167c70812d683af8792b6639a10656f7930f4c23961cd17b5637c123f1acef"
+    },
+    {
+      "name": "PACKAGE-MANIFEST.json",
+      "bytes": 2328,
+      "sha256": "d49016dd36663614ac9293ca972405abb1a3e3f2610d9f06d21f5e5582600c2f"
+    },
+    {
+      "name": "TEST-REPORT.json",
+      "bytes": 10803,
+      "sha256": "f5422e82c8b25c63071b9a92b13c4deef3d520bd1eaf25e992a346aefc35edec"
+    }
+  ],
+  "checksum_scope": "SHA256SUMS.txt covers the other twelve assets. The independent delivery receipt includes the checksum file itself.",
+  "limitations": [
+    "Windows x64 executables are unsigned.",
+    "The Android APK uses the Android development certificate. Physical Android devices were not tested.",
+    "Public fixture and price availability varies by source and competition. Source quotas, blocks and missing credentials are surfaced. Cached quotes keep their observation time.",
+    "Forecast coverage depends on historical match results. Optional Qwen and Codex use the operator’s configuration.",
+    "No public dynamic backend is configured. The independent PHP web edition requires a separate host and scheduled acquisition worker."
+  ]
+}

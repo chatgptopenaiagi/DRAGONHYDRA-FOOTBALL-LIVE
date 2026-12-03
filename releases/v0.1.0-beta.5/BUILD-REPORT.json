@@ -1,0 +1,27 @@
+{
+  "release": "v0.1.0-beta.5",
+  "source_commit": "d25605e38e79305c094bcf9371edd49547122d7e",
+  "frozen_at": "2026-12-03T13:09:27.892718+00:00",
+  "built_at": "2026-12-03T13:14:11.504430+00:00",
+  "platforms": [
+    "Windows x64",
+    "Android",
+    "Python 3.11+",
+    "PHP public reader"
+  ],
+  "python": "3.13.0",
+  "go": "go version go1.27.3 windows/amd64",
+  "electron": "45.6.0",
+  "go_runtime_sha256": "af9008d7e23ada91bc37631e7d5e5c4b090139c97d90583d8a2c1a2ae8b767ac",
+  "android_aar_sha256": "11d978961ac2ad2893bb56b6cff38c7fb06f1210967af8f2bd03898c45b38dcd",
+  "python_version": "0.1.0b5",
+  "private_paths": 0,
+  "credential_findings": 0,
+  "limitations": [
+    "Windows x64 executables are unsigned.",
+    "The Android APK uses the Android development certificate. Physical Android devices were not tested.",
+    "Public fixture and price availability varies by source and competition. Source quotas, blocks and missing credentials are surfaced. Cached quotes keep their observation time.",
+    "Forecast coverage depends on historical match results. Optional Qwen and Codex use the operator’s configuration.",
+    "No public dynamic backend is configured. The independent PHP web edition requires a separate host and scheduled acquisition worker."
+  ]
+}

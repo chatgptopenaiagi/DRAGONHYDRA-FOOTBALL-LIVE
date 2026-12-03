@@ -1,0 +1,55 @@
+{
+  "release": "v0.1.0-beta.5",
+  "source_commit": "d25605e38e79305c094bcf9371edd49547122d7e",
+  "files": [
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-android-complete.apk",
+      "bytes": 5051836,
+      "sha256": "55155e3a314193727127429e136ab52fea1ff612e7cc4ae3455458903544d8bf"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-complete-offline-pack.zip",
+      "bytes": 182245587,
+      "sha256": "d89d8741ed5cb8a8880fde3c847d4457ce3b7106bf8cb0233b7e5c244892a2a6"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-public-web.zip",
+      "bytes": 142628,
+      "sha256": "8e62bf4c2c4265439f3260b6eea4bfa14446c0824dfd1a47644e55922eb4fbba"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-python-offline.zip",
+      "bytes": 590882,
+      "sha256": "33a430a4a16e4253e5e7a3cd647b0a00eebe11455db2bee9280e649f3011fe10"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-portable.zip",
+      "bytes": 174783559,
+      "sha256": "e635c3bfc2bd32d03fee514c558ced7b0b7ace05053c9bc2efa692cebe3bf315"
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-setup.exe",
+      "bytes": 185841811,
+      "sha256": "b42f9799a3a0251160b16be8ffed936bc27b78f1679abb7f271605d3c5a867e3"
+    },
+    {
+      "name": "dragonhydra_football_live-0.1.0b5-py3-none-any.whl",
+      "bytes": 341048,
+      "sha256": "51f5d075abc80267c88e18017cc6a8bbba09be49cf48ea4c5651d7e99ecd46cb"
+    },
+    {
+      "name": "dragonhydra_football_live-0.1.0b5.tar.gz",
+      "bytes": 351264,
+      "sha256": "9b167c70812d683af8792b6639a10656f7930f4c23961cd17b5637c123f1acef"
+    }
+  ],
+  "android_signature": "Android development",
+  "certificate_sha256": "d8c8505ace1420fa6bb6e5022efbc37175a691c3d818d5d714a88ed2ca7c8731",
+  "native_libraries": {
+    "lib/armeabi-v7a/libgojni.so": "034d29a66dfde631db5e4528e09c1df527bf89dce8d070a4a1c3d072c89ee244",
+    "lib/arm64-v8a/libgojni.so": "87161a52b067b7ade3d18b3b86589578277d711550b37a8fe45c0614b200cce2",
+    "lib/x86/libgojni.so": "eaa8c7d9d14aa04cc669bd7117ab702252bc98fe6be310b974834d1b6ab01e42",
+    "lib/x86_64/libgojni.so": "2e674e952f3e69798cf0661785aac39039ffcc17a71a8e6b31b6362d4a1a9221"
+  },
+  "installer_portable_byte_identical": true
+}

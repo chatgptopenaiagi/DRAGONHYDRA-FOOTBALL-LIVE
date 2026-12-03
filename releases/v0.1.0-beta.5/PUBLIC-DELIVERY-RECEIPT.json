@@ -1,0 +1,453 @@
+{
+  "release": "v0.1.0-beta.5",
+  "tag_commit": "d25605e38e79305c094bcf9371edd49547122d7e",
+  "release_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/tag/v0.1.0-beta.5",
+  "publication_timestamp": "2026-12-03T13:39:12Z",
+  "verified_at": "2026-12-03T13:46:10.138483+00:00",
+  "authentication": "none",
+  "total_bytes": 549368230,
+  "asset_count": 13,
+  "anonymous_downloads": 13,
+  "sha256_matches": 13,
+  "assets": [
+    {
+      "name": "BUILD-REPORT.json",
+      "bytes": 1297,
+      "sha256": "3a41e4e3c5f59c53236f7cff7e7b5abe684a178056299526ee6fa3f0224e1fb6",
+      "github_asset_id": 827278289,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/BUILD-REPORT.json",
+      "anonymous_match": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-android-complete.apk",
+      "bytes": 5051836,
+      "sha256": "55155e3a314193727127429e136ab52fea1ff612e7cc4ae3455458903544d8bf",
+      "github_asset_id": 827278640,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-android-complete.apk",
+      "anonymous_match": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-complete-offline-pack.zip",
+      "bytes": 182245587,
+      "sha256": "d89d8741ed5cb8a8880fde3c847d4457ce3b7106bf8cb0233b7e5c244892a2a6",
+      "github_asset_id": 827279491,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-complete-offline-pack.zip",
+      "anonymous_match": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-public-web.zip",
+      "bytes": 142628,
+      "sha256": "8e62bf4c2c4265439f3260b6eea4bfa14446c0824dfd1a47644e55922eb4fbba",
+      "github_asset_id": 827301760,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-public-web.zip",
+      "anonymous_match": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-python-offline.zip",
+      "bytes": 590882,
+      "sha256": "33a430a4a16e4253e5e7a3cd647b0a00eebe11455db2bee9280e649f3011fe10",
+      "github_asset_id": 827302263,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-python-offline.zip",
+      "anonymous_match": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-portable.zip",
+      "bytes": 174783559,
+      "sha256": "e635c3bfc2bd32d03fee514c558ced7b0b7ace05053c9bc2efa692cebe3bf315",
+      "github_asset_id": 827302627,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-portable.zip",
+      "anonymous_match": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-setup.exe",
+      "bytes": 185841811,
+      "sha256": "b42f9799a3a0251160b16be8ffed936bc27b78f1679abb7f271605d3c5a867e3",
+      "github_asset_id": 827328340,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-setup.exe",
+      "anonymous_match": true
+    },
+    {
+      "name": "dragonhydra_football_live-0.1.0b5-py3-none-any.whl",
+      "bytes": 341048,
+      "sha256": "51f5d075abc80267c88e18017cc6a8bbba09be49cf48ea4c5651d7e99ecd46cb",
+      "github_asset_id": 827359295,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/dragonhydra_football_live-0.1.0b5-py3-none-any.whl",
+      "anonymous_match": true
+    },
+    {
+      "name": "dragonhydra_football_live-0.1.0b5.tar.gz",
+      "bytes": 351264,
+      "sha256": "9b167c70812d683af8792b6639a10656f7930f4c23961cd17b5637c123f1acef",
+      "github_asset_id": 827359559,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/dragonhydra_football_live-0.1.0b5.tar.gz",
+      "anonymous_match": true
+    },
+    {
+      "name": "PACKAGE-MANIFEST.json",
+      "bytes": 2328,
+      "sha256": "d49016dd36663614ac9293ca972405abb1a3e3f2610d9f06d21f5e5582600c2f",
+      "github_asset_id": 827359841,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/PACKAGE-MANIFEST.json",
+      "anonymous_match": true
+    },
+    {
+      "name": "RELEASE-MANIFEST.json",
+      "bytes": 3850,
+      "sha256": "37244002d5d3f37868b9995ff5fabd8848e38c0ce9af2b47cefca448a6ed67cf",
+      "github_asset_id": 827360102,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/RELEASE-MANIFEST.json",
+      "anonymous_match": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1337,
+      "sha256": "d5242d3078117ef42dece9b2410f7222bf26bea9ba221738905f48e05a97d63e",
+      "github_asset_id": 827360368,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/SHA256SUMS.txt",
+      "anonymous_match": true
+    },
+    {
+      "name": "TEST-REPORT.json",
+      "bytes": 10803,
+      "sha256": "f5422e82c8b25c63071b9a92b13c4deef3d520bd1eaf25e992a346aefc35edec",
+      "github_asset_id": 827360572,
+      "download_url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/TEST-REPORT.json",
+      "anonymous_match": true
+    }
+  ],
+  "ci": {
+    "conclusion": "success",
+    "head_sha": "d25605e38e79305c094bcf9371edd49547122d7e",
+    "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/actions/runs/47112081167",
+    "jobs": [
+      {
+        "name": "validate (3.11)",
+        "conclusion": "success"
+      },
+      {
+        "name": "validate (3.13)",
+        "conclusion": "success"
+      }
+    ],
+    "tag_run": {
+      "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/actions/runs/47114034675",
+      "conclusion": "success"
+    }
+  },
+  "source_frozen": {
+    "commit": "d25605e38e79305c094bcf9371edd49547122d7e",
+    "frozen_at": "2026-12-03T13:09:27.892718+00:00",
+    "prebuild_local_gates": {
+      "windows": "PASS",
+      "android": "PASS",
+      "wheel-web": "PASS",
+      "safety": "PASS",
+      "packages": "PASS"
+    },
+    "ci": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/actions/runs/47112081167",
+    "unresolved_merge_markers": 0
+  },
+  "public_repository": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE",
+  "prerelease": true,
+  "public_landing_page": {
+    "url": "https://chatgptopenaiagi.github.io/DRAGONHYDRA-FOOTBALL-LIVE/",
+    "static_only": true,
+    "verified_anonymously": true,
+    "release": "v0.1.0-beta.5",
+    "verified_at": "2026-12-03T13:45:13.506586+00:00"
+  },
+  "public_dynamic_web_hosting": "NOT CONFIGURED",
+  "public_web_edition": "DEPLOYMENT PACKAGE READY",
+  "package_verification": {
+    "desktop_files": 81,
+    "electron": "45.6.0",
+    "wheel_record": "PASS",
+    "offline_nested": "PASS",
+    "sdist": "PASS",
+    "installer_portable_byte_identical": true,
+    "go_runtime_sha256": "af9008d7e23ada91bc37631e7d5e5c4b090139c97d90583d8a2c1a2ae8b767ac",
+    "apk_package": "org.dragonhydra.footballlive",
+    "apk_version": "0.1.0-beta.5",
+    "apk_version_code": 5,
+    "signature": "Android development",
+    "certificate_sha256": "d8c8505ace1420fa6bb6e5022efbc37175a691c3d818d5d714a88ed2ca7c8731",
+    "native_libraries": {
+      "lib/armeabi-v7a/libgojni.so": "034d29a66dfde631db5e4528e09c1df527bf89dce8d070a4a1c3d072c89ee244",
+      "lib/arm64-v8a/libgojni.so": "87161a52b067b7ade3d18b3b86589578277d711550b37a8fe45c0614b200cce2",
+      "lib/x86/libgojni.so": "eaa8c7d9d14aa04cc669bd7117ab702252bc98fe6be310b974834d1b6ab01e42",
+      "lib/x86_64/libgojni.so": "2e674e952f3e69798cf0661785aac39039ffcc17a71a8e6b31b6362d4a1a9221"
+    },
+    "aar_sha256": "11d978961ac2ad2893bb56b6cff38c7fb06f1210967af8f2bd03898c45b38dcd",
+    "distinct_scanned": 1980,
+    "findings": [],
+    "private_build_paths": 0,
+    "credential_findings": 0
+  },
+  "acceptance": {
+    "windows": {
+      "portable": {
+        "mode": "EXISTING_XAMPP",
+        "today": 58,
+        "chromium": "156.0.8078.114",
+        "electron": "45.6.0",
+        "codex": "AUTH_REQUIRED",
+        "page_errors": [],
+        "refresh": true,
+        "custom_api": false,
+        "result": "PASS"
+      },
+      "installer": {
+        "mode": "EXISTING_XAMPP",
+        "today": 58,
+        "chromium": "156.0.8078.114",
+        "electron": "45.6.0",
+        "codex": "NOT_QUERIED",
+        "page_errors": [],
+        "refresh": true,
+        "custom_api": false,
+        "result": "PASS"
+      },
+      "offline": {
+        "mode": "LOCAL_CACHE",
+        "today": 58,
+        "chromium": "156.0.8078.114",
+        "electron": "45.6.0",
+        "codex": "NOT_QUERIED",
+        "page_errors": [],
+        "refresh": false,
+        "custom_api": true,
+        "result": "PASS"
+      },
+      "missing": {
+        "fallback": "Standalone Match Centre"
+      }
+    },
+    "android": {
+      "go_binding": "PASS",
+      "sqlite": "READY",
+      "local_cache": true,
+      "authenticated_xampp": true,
+      "cached_search_detail_odds_forecast": true,
+      "browser_slots": 11,
+      "shared_ai_workspace": true,
+      "system_page": "DESKTOP_CONNECTED",
+      "unreachable_peer": "REMOTE_CONFIGURED",
+      "airplane_mode": "LOCAL_OFFLINE"
+    },
+    "wheel": {
+      "version": "0.1.0b5",
+      "isolated_install": true,
+      "offline": true,
+      "today": 58,
+      "month": 1648,
+      "fixture": "Leyton Orient vs Peterboro",
+      "json_cli": true,
+      "probabilities": [
+        0.5483793082699915,
+        0.255276406271659,
+        0.19634428545834953
+      ],
+      "fair_odds": [
+        1.8235553109302505,
+        3.91732246079892,
+        5.0930944980934
+      ],
+      "observed_market_count": 4,
+      "sqlite_integrity": "ok",
+      "foreign_key_violations": 0
+    },
+    "public_web": {
+      "schema": 1,
+      "published_fixtures": 1648,
+      "etag_304": true,
+      "public_post_405": true,
+      "private_worker_outside_document_root": true,
+      "quota_429": true,
+      "browser_search_detail": true,
+      "uncaught_javascript": 0
+    },
+    "browser": {
+      "checks": [
+        "Refresh and Today",
+        "Search, detail and provenance",
+        "tomorrow",
+        "week",
+        "month",
+        "live",
+        "competitions",
+        "teams",
+        "sources",
+        "ai",
+        "Runtime offline and recovery",
+        "system",
+        "odds"
+      ],
+      "visible_today": 58,
+      "counts": {
+        "today": 58,
+        "tomorrow": 62,
+        "week": 543,
+        "month": 1648,
+        "live": 0
+      },
+      "last_acquisition": "2026-12-03T12:34:30.084794Z",
+      "interval": 300,
+      "duration_ms": 1719,
+      "updated": 0,
+      "markets": 0,
+      "browser_errors": [],
+      "console_errors": [],
+      "provider_results": [
+        {
+          "provider": "espn",
+          "state": "BLOCKED",
+          "requests": null,
+          "acquired": null,
+          "fixtures": null,
+          "cached": true,
+          "error": null
+        },
+        {
+          "provider": "uk",
+          "state": "VERIFIED",
+          "requests": 0,
+          "acquired": 0,
+          "fixtures": 0,
+          "cached": 1,
+          "error": null
+        },
+        {
+          "provider": "openliga",
+          "state": "VERIFIED",
+          "requests": 0,
+          "acquired": 0,
+          "fixtures": 0,
+          "cached": 1,
+          "error": null
+        },
+        {
+          "provider": "sportsdb",
+          "state": "VERIFIED",
+          "requests": 0,
+          "acquired": 0,
+          "fixtures": 0,
+          "cached": 1,
+          "error": null
+        },
+        {
+          "provider": "apifootball",
+          "state": "AUTH_REQUIRED",
+          "requests": 0,
+          "acquired": 0,
+          "fixtures": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "apisports",
+          "state": "AUTH_REQUIRED",
+          "requests": 0,
+          "acquired": 0,
+          "fixtures": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "highlightly",
+          "state": "AUTH_REQUIRED",
+          "requests": 0,
+          "acquired": 0,
+          "fixtures": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "footballdata",
+          "state": "AUTH_REQUIRED",
+          "requests": 0,
+          "acquired": 0,
+          "fixtures": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "sportmonks",
+          "state": "AUTH_REQUIRED",
+          "requests": 0,
+          "acquired": 0,
+          "fixtures": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "allsports",
+          "state": "AUTH_REQUIRED",
+          "requests": 0,
+          "acquired": 0,
+          "fixtures": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "theodds",
+          "state": "AUTH_REQUIRED",
+          "requests": 0,
+          "acquired": 0,
+          "fixtures": 0,
+          "cached": 0,
+          "error": null
+        }
+      ]
+    },
+    "refresh_accounting": "VERIFIED",
+    "acquisition_timestamps": "VERIFIED",
+    "fixture_freshness": "VERIFIED",
+    "market_freshness": "VERIFIED",
+    "repository_safety": "PASS",
+    "unresolved_merge_markers": 0
+  },
+  "private_credentials_exposed": 0,
+  "private_build_paths": 0,
+  "local_xampp_exposed_publicly": false,
+  "owner_codex_exposed_publicly": false,
+  "owner_qwen_exposed_publicly": false,
+  "historical_releases": {
+    "v0.1.0-beta.1": {
+      "release_id": 466524514,
+      "asset_count": 13,
+      "tag_and_asset_digests_unchanged": true
+    },
+    "v0.1.0-beta.2": {
+      "release_id": 467357825,
+      "asset_count": 12,
+      "tag_and_asset_digests_unchanged": true
+    },
+    "v0.1.0-beta.3": {
+      "release_id": 467450731,
+      "asset_count": 10,
+      "tag_and_asset_digests_unchanged": true
+    }
+  },
+  "known_limitations": [
+    "Windows x64 executables are unsigned.",
+    "The Android APK uses the Android development certificate. Physical Android devices were not tested.",
+    "Public fixture and price availability varies by source and competition. Source quotas, blocks and missing credentials are surfaced. Cached quotes keep their observation time.",
+    "Forecast coverage depends on historical match results. Optional Qwen and Codex use the operator’s configuration.",
+    "No public dynamic backend is configured. The independent PHP web edition requires a separate host and scheduled acquisition worker."
+  ],
+  "result": "VERIFIED",
+  "isolated_test_services": {
+    "qa_listeners_were_loopback_only": true,
+    "private_http_port": 18649,
+    "private_sql_port": 19492,
+    "qa_services_stopped": true,
+    "read_only_emulator_stopped": true
+  },
+  "public_checksum_index": {
+    "checksum_entries": 12,
+    "public_assets": 13,
+    "all_indexed_files_matched": true,
+    "package_and_release_manifests_verified": true,
+    "report_commits_matched": true
+  }
+}

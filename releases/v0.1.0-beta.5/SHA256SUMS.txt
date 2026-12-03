@@ -1,0 +1,12 @@
+3a41e4e3c5f59c53236f7cff7e7b5abe684a178056299526ee6fa3f0224e1fb6  BUILD-REPORT.json
+55155e3a314193727127429e136ab52fea1ff612e7cc4ae3455458903544d8bf  DRAGONHYDRA-Football-Live-0.1.0-beta.5-android-complete.apk
+d89d8741ed5cb8a8880fde3c847d4457ce3b7106bf8cb0233b7e5c244892a2a6  DRAGONHYDRA-Football-Live-0.1.0-beta.5-complete-offline-pack.zip
+8e62bf4c2c4265439f3260b6eea4bfa14446c0824dfd1a47644e55922eb4fbba  DRAGONHYDRA-Football-Live-0.1.0-beta.5-public-web.zip
+33a430a4a16e4253e5e7a3cd647b0a00eebe11455db2bee9280e649f3011fe10  DRAGONHYDRA-Football-Live-0.1.0-beta.5-python-offline.zip
+e635c3bfc2bd32d03fee514c558ced7b0b7ace05053c9bc2efa692cebe3bf315  DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-portable.zip
+b42f9799a3a0251160b16be8ffed936bc27b78f1679abb7f271605d3c5a867e3  DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-setup.exe
+51f5d075abc80267c88e18017cc6a8bbba09be49cf48ea4c5651d7e99ecd46cb  dragonhydra_football_live-0.1.0b5-py3-none-any.whl
+9b167c70812d683af8792b6639a10656f7930f4c23961cd17b5637c123f1acef  dragonhydra_football_live-0.1.0b5.tar.gz
+d49016dd36663614ac9293ca972405abb1a3e3f2610d9f06d21f5e5582600c2f  PACKAGE-MANIFEST.json
+37244002d5d3f37868b9995ff5fabd8848e38c0ce9af2b47cefca448a6ed67cf  RELEASE-MANIFEST.json
+f5422e82c8b25c63071b9a92b13c4deef3d520bd1eaf25e992a346aefc35edec  TEST-REPORT.json

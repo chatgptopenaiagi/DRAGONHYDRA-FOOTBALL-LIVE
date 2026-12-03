@@ -2,7 +2,7 @@
 
 Global football fixtures and current-match intelligence for **Windows, Android and Python**. Open a match to compare observed bookmaker prices with DragonHydra’s calculated probabilities and fair decimal odds. The portable editions carry dated offline fixtures. Qwen analysis and Codex review are optional and use your own configuration.
 
-[Download the public prerelease](https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/tag/v0.1.0-beta.5) · [Download matrix](public-web/www/release.json) · [Public web deployment guide](public-web/README.md)
+[Download the public prerelease](https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/tag/v0.1.0-beta.5) · [Download matrix](https://chatgptopenaiagi.github.io/DRAGONHYDRA-FOOTBALL-LIVE/#downloads) · [Public delivery receipt](releases/v0.1.0-beta.5/PUBLIC-DELIVERY-RECEIPT.json) · [Public web deployment guide](public-web/README.md)
 
 ![Real Windows Match Centre showing a fixture, forecast and quoted market prices](public-web/www/assets/match-centre.png)
 

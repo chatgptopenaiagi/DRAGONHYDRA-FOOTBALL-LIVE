@@ -1,0 +1,379 @@
+{
+  "release": "v0.1.0-beta.5",
+  "source_commit": "d25605e38e79305c094bcf9371edd49547122d7e",
+  "tested_at": "2026-12-03T13:14:11.499981+00:00",
+  "result": "PASS",
+  "windows": {
+    "portable": {
+      "mode": "EXISTING_XAMPP",
+      "today": 58,
+      "chromium": "156.0.8078.114",
+      "electron": "45.6.0",
+      "codex": "AUTH_REQUIRED",
+      "page_errors": [],
+      "refresh": true,
+      "custom_api": false,
+      "result": "PASS"
+    },
+    "installer": {
+      "mode": "EXISTING_XAMPP",
+      "today": 58,
+      "chromium": "156.0.8078.114",
+      "electron": "45.6.0",
+      "codex": "NOT_QUERIED",
+      "page_errors": [],
+      "refresh": true,
+      "custom_api": false,
+      "result": "PASS"
+    },
+    "offline": {
+      "mode": "LOCAL_CACHE",
+      "today": 58,
+      "chromium": "156.0.8078.114",
+      "electron": "45.6.0",
+      "codex": "NOT_QUERIED",
+      "page_errors": [],
+      "refresh": false,
+      "custom_api": true,
+      "result": "PASS"
+    },
+    "missing": {
+      "fallback": "Standalone Match Centre"
+    }
+  },
+  "relocated_extraction": "offline case launched after moving extraction to another path",
+  "browser": {
+    "checks": [
+      "Refresh and Today",
+      "Search, detail and provenance",
+      "tomorrow",
+      "week",
+      "month",
+      "live",
+      "competitions",
+      "teams",
+      "sources",
+      "ai",
+      "Runtime offline and recovery",
+      "system",
+      "odds"
+    ],
+    "visible_today": 58,
+    "counts": {
+      "today": 58,
+      "tomorrow": 62,
+      "week": 543,
+      "month": 1648,
+      "live": 0
+    },
+    "last_acquisition": "2026-12-03T12:34:30.084794Z",
+    "interval": 300,
+    "duration_ms": 1719,
+    "updated": 0,
+    "markets": 0,
+    "browser_errors": [],
+    "console_errors": [],
+    "provider_results": [
+      {
+        "provider": "espn",
+        "state": "BLOCKED",
+        "requests": null,
+        "acquired": null,
+        "fixtures": null,
+        "cached": true,
+        "error": null
+      },
+      {
+        "provider": "uk",
+        "state": "VERIFIED",
+        "requests": 0,
+        "acquired": 0,
+        "fixtures": 0,
+        "cached": 1,
+        "error": null
+      },
+      {
+        "provider": "openliga",
+        "state": "VERIFIED",
+        "requests": 0,
+        "acquired": 0,
+        "fixtures": 0,
+        "cached": 1,
+        "error": null
+      },
+      {
+        "provider": "sportsdb",
+        "state": "VERIFIED",
+        "requests": 0,
+        "acquired": 0,
+        "fixtures": 0,
+        "cached": 1,
+        "error": null
+      },
+      {
+        "provider": "apifootball",
+        "state": "AUTH_REQUIRED",
+        "requests": 0,
+        "acquired": 0,
+        "fixtures": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "apisports",
+        "state": "AUTH_REQUIRED",
+        "requests": 0,
+        "acquired": 0,
+        "fixtures": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "highlightly",
+        "state": "AUTH_REQUIRED",
+        "requests": 0,
+        "acquired": 0,
+        "fixtures": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "footballdata",
+        "state": "AUTH_REQUIRED",
+        "requests": 0,
+        "acquired": 0,
+        "fixtures": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "sportmonks",
+        "state": "AUTH_REQUIRED",
+        "requests": 0,
+        "acquired": 0,
+        "fixtures": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "allsports",
+        "state": "AUTH_REQUIRED",
+        "requests": 0,
+        "acquired": 0,
+        "fixtures": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "theodds",
+        "state": "AUTH_REQUIRED",
+        "requests": 0,
+        "acquired": 0,
+        "fixtures": 0,
+        "cached": 0,
+        "error": null
+      }
+    ]
+  },
+  "android": {
+    "go_binding": "PASS",
+    "sqlite": "READY",
+    "local_cache": true,
+    "authenticated_xampp": true,
+    "cached_search_detail_odds_forecast": true,
+    "browser_slots": 11,
+    "shared_ai_workspace": true,
+    "system_page": "DESKTOP_CONNECTED",
+    "unreachable_peer": "REMOTE_CONFIGURED",
+    "airplane_mode": "LOCAL_OFFLINE"
+  },
+  "android_physical": "NOT TESTED",
+  "wheel": {
+    "version": "0.1.0b5",
+    "isolated_install": true,
+    "offline": true,
+    "today": 58,
+    "month": 1648,
+    "fixture": "Leyton Orient vs Peterboro",
+    "json_cli": true,
+    "probabilities": [
+      0.5483793082699915,
+      0.255276406271659,
+      0.19634428545834953
+    ],
+    "fair_odds": [
+      1.8235553109302505,
+      3.91732246079892,
+      5.0930944980934
+    ],
+    "observed_market_count": 4,
+    "sqlite_integrity": "ok",
+    "foreign_key_violations": 0
+  },
+  "public_web": {
+    "schema": 1,
+    "published_fixtures": 1648,
+    "etag_304": true,
+    "public_post_405": true,
+    "private_worker_outside_document_root": true,
+    "quota_429": true,
+    "browser_search_detail": true,
+    "uncaught_javascript": 0
+  },
+  "acquisition": {
+    "acquisitions": [
+      {
+        "state": "COMPLETE",
+        "finished_at": "2026-12-03T12:34:26.560804Z",
+        "providers": [
+          {
+            "provider": "uk",
+            "state": "VERIFIED",
+            "fixtures": 39,
+            "requests": 2,
+            "acquired": 1,
+            "cached": 0,
+            "error": null
+          }
+        ],
+        "fixtures_updated": 0,
+        "market_snapshots_updated": 0,
+        "http_requests": 2,
+        "successful_acquisitions": 1,
+        "last_successful_acquisition": "2026-12-03T12:34:25.571092Z"
+      },
+      {
+        "state": "COMPLETE",
+        "finished_at": "2026-12-03T12:34:29.115547Z",
+        "providers": [
+          {
+            "provider": "openliga",
+            "state": "VERIFIED",
+            "fixtures": 298,
+            "requests": 1,
+            "acquired": 1,
+            "cached": 0,
+            "error": null
+          }
+        ],
+        "fixtures_updated": 0,
+        "market_snapshots_updated": 0,
+        "http_requests": 1,
+        "successful_acquisitions": 1,
+        "last_successful_acquisition": "2026-12-03T12:34:28.653850Z"
+      },
+      {
+        "state": "COMPLETE",
+        "finished_at": "2026-12-03T12:34:31.758588Z",
+        "providers": [
+          {
+            "provider": "sportsdb",
+            "state": "VERIFIED",
+            "fixtures": 0,
+            "requests": 1,
+            "acquired": 1,
+            "cached": 0,
+            "error": null
+          }
+        ],
+        "fixtures_updated": 0,
+        "market_snapshots_updated": 0,
+        "http_requests": 1,
+        "successful_acquisitions": 1,
+        "last_successful_acquisition": "2026-12-03T12:34:30.084794Z"
+      }
+    ],
+    "cache_only": {
+      "state": "COMPLETE",
+      "finished_at": "2026-12-03T12:34:32.793680Z",
+      "providers": [
+        {
+          "provider": "uk",
+          "state": "VERIFIED",
+          "fixtures": 0,
+          "requests": 0,
+          "acquired": 0,
+          "cached": 1,
+          "error": null
+        }
+      ],
+      "fixtures_updated": 0,
+      "market_snapshots_updated": 0,
+      "http_requests": 0,
+      "successful_acquisitions": 0,
+      "last_successful_acquisition": "2026-12-03T12:34:30.084794Z"
+    },
+    "last_successful_acquisition": "2026-12-03T12:34:30.084794Z",
+    "last_fixture_update": "2026-12-02T14:33:56.181326Z",
+    "last_market_update": "2026-12-02T15:39:41.624282Z",
+    "counts": {
+      "today": 58,
+      "tomorrow": 62,
+      "week": 543,
+      "month": 1648,
+      "live": 0
+    },
+    "example": {
+      "fixture": "Leyton Orient vs Peterboro",
+      "fixture_observed_at": "2026-12-01T10:38:29Z",
+      "fixture_freshness": "STALE",
+      "book": "Betfred",
+      "market_observed_at": "2026-12-01T10:38:29Z",
+      "market_freshness": "STALE"
+    },
+    "verified_gates": [
+      "DHFL_REFRESH_ACCOUNTING",
+      "DHFL_ACQUISITION_TIMESTAMPS",
+      "DHFL_MARKET_FRESHNESS",
+      "DHFL_FIXTURE_FRESHNESS"
+    ]
+  },
+  "repository_safety": "PASS",
+  "merge_markers": 0,
+  "github_ci": {
+    "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/actions/runs/47112081167",
+    "jobs": [
+      {
+        "name": "validate (3.11)",
+        "conclusion": "success"
+      },
+      {
+        "name": "validate (3.13)",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "public_package_audit": {
+    "desktop_files": 81,
+    "electron": "45.6.0",
+    "wheel_record": "PASS",
+    "offline_nested": "PASS",
+    "sdist": "PASS",
+    "installer_portable_byte_identical": true,
+    "go_runtime_sha256": "af9008d7e23ada91bc37631e7d5e5c4b090139c97d90583d8a2c1a2ae8b767ac",
+    "apk_package": "org.dragonhydra.footballlive",
+    "apk_version": "0.1.0-beta.5",
+    "apk_version_code": 5,
+    "signature": "Android development",
+    "certificate_sha256": "d8c8505ace1420fa6bb6e5022efbc37175a691c3d818d5d714a88ed2ca7c8731",
+    "native_libraries": {
+      "lib/armeabi-v7a/libgojni.so": "034d29a66dfde631db5e4528e09c1df527bf89dce8d070a4a1c3d072c89ee244",
+      "lib/arm64-v8a/libgojni.so": "87161a52b067b7ade3d18b3b86589578277d711550b37a8fe45c0614b200cce2",
+      "lib/x86/libgojni.so": "eaa8c7d9d14aa04cc669bd7117ab702252bc98fe6be310b974834d1b6ab01e42",
+      "lib/x86_64/libgojni.so": "2e674e952f3e69798cf0661785aac39039ffcc17a71a8e6b31b6362d4a1a9221"
+    },
+    "aar_sha256": "11d978961ac2ad2893bb56b6cff38c7fb06f1210967af8f2bd03898c45b38dcd",
+    "distinct_scanned": 1975,
+    "findings": [],
+    "private_build_paths": 0,
+    "credential_findings": 0
+  },
+  "frontend_bootstrap": "Missing, empty and invalid settings, malformed responses, unavailable backend and timeout passed with zero uncaught errors.",
+  "limitations": [
+    "Windows x64 executables are unsigned.",
+    "The Android APK uses the Android development certificate. Physical Android devices were not tested.",
+    "Public fixture and price availability varies by source and competition. Source quotas, blocks and missing credentials are surfaced. Cached quotes keep their observation time.",
+    "Forecast coverage depends on historical match results. Optional Qwen and Codex use the operator’s configuration.",
+    "No public dynamic backend is configured. The independent PHP web edition requires a separate host and scheduled acquisition worker."
+  ]
+}
