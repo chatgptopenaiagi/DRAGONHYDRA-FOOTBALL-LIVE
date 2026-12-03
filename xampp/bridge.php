@@ -44,7 +44,10 @@ try {
         if (!in_array($verb,['sample','diagnose','verify'],true)) rejectRequest(400,'Runtime check unavailable');
         $args=[$runtimeExe,$verb,'--since',(string)(int)($_GET['since'] ?? -1)];
         if (($_GET['offline'] ?? '')==='1' || ($request['offline'] ?? false)===true) $args[]='--offline';
-        $env=getenv(); $env['DHFL_HOME']=$state; $env['DHFL_XAMPP_ROOT']=dirname(__DIR__,2);
+        $env=getenv(); $env['DHFL_HOME']=$state;
+        // An Apache document root may live outside the XAMPP installation.
+        $env['DHFL_XAMPP_ROOT']=getenv('DHFL_XAMPP_ROOT') ?: dirname(__DIR__,2);
+        if ($sqlPort=getenv('DHFL_DB_PORT')) $env['DHFL_DB_PORT']=$sqlPort;
         $env['DHFL_APACHE_PORT']=(string)(int)$_SERVER['SERVER_PORT'];
         $p=proc_open($args,[['file','NUL','r'],['pipe','w'],['file','NUL','a']],$pipes,null,$env,['bypass_shell'=>true]);
         if (!is_resource($p)) rejectRequest(503,'Runtime unavailable');
