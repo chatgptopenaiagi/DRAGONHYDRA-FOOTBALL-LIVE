@@ -1,0 +1,111 @@
+{
+  "repository": "chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE",
+  "tag": "v0.1.0-beta.4",
+  "prerelease": true,
+  "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/tag/v0.1.0-beta.4",
+  "release_id": 467747924,
+  "verified_at": "2026-12-03T14:08:31.446917+01:00",
+  "method": "Unauthenticated HTTPS GET of every uploaded release asset; streamed byte length and SHA-256 compared with local accepted files.",
+  "assets": [
+    {
+      "name": "dhfl-runtime.exe",
+      "bytes": 7447040,
+      "sha256": "afade01eee51502ed619a880c76ce278369ae0b48835fa130a656909d0af8630",
+      "http_status": 200,
+      "matches_local": true
+    },
+    {
+      "name": "dhflruntime.aar",
+      "bytes": 4968581,
+      "sha256": "3161c4d47c3afe3b6d5c91ffb12957620361fe50c13d6a11f8dbf38f6b3d62fa",
+      "http_status": 200,
+      "matches_local": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.4-android-complete.apk",
+      "bytes": 5047740,
+      "sha256": "2523d485f8c67ae0a840f1090fc2de89f8dd7b46fb4a830efb2c0f045a0a2013",
+      "http_status": 200,
+      "matches_local": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.4-complete-offline-pack.zip",
+      "bytes": 182228373,
+      "sha256": "e147da09fea0253322fed02d91d25ef9238cc664c6b7c6503512e216fcc31d9d",
+      "http_status": 200,
+      "matches_local": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.4-python-offline.zip",
+      "bytes": 588265,
+      "sha256": "134d0a2281a0ddbcf5f005c024aa9c31f0d34d593155f517e00597480caedf7f",
+      "http_status": 200,
+      "matches_local": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.4-windows-x64-portable.zip",
+      "bytes": 174780445,
+      "sha256": "a8fec49b9a6b06e34f74b9a5e74e51395bfa3e4b19e1bd2d8b0a6a0e692774ac",
+      "http_status": 200,
+      "matches_local": true
+    },
+    {
+      "name": "DRAGONHYDRA-Football-Live-0.1.0-beta.4-windows-x64-setup.exe",
+      "bytes": 185837696,
+      "sha256": "ed426b53097504aedebed7afee91723ec10f517a68a79ec4731fa585071f734a",
+      "http_status": 200,
+      "matches_local": true
+    },
+    {
+      "name": "dragonhydra_football_live-0.1.0b4-py3-none-any.whl",
+      "bytes": 338206,
+      "sha256": "102bac7541397e0b7bf22467ac2e21684efb68201697210b89fa0b9d2b92599f",
+      "http_status": 200,
+      "matches_local": true
+    },
+    {
+      "name": "dragonhydra_football_live-0.1.0b4.tar.gz",
+      "bytes": 348126,
+      "sha256": "abb5942926c61f5a9c904f980414266ff181d7f30df7940eb24afab9106847ed",
+      "http_status": 200,
+      "matches_local": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 1027,
+      "sha256": "b7a93dfd21833caf0ab4f7eb9eb6b8a659455dc941e2d4af4812547d16547a24",
+      "http_status": 200,
+      "matches_local": true
+    }
+  ],
+  "total_bytes": 561585499,
+  "result": "PASS",
+  "tag_commit": "ed6b920e2e75672681c6a03dce3674ecdfbff491",
+  "implementation_commit": "d26ae502aeb55935fda209de276d6226fbf71118",
+  "published_at": "2026-12-03T13:04:47.0000000Z",
+  "asset_count": 10,
+  "ci": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/actions/runs/47110339582",
+  "nested": {
+    "native": {
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "apk_matches_aar": true,
+      "installer_matches_portable": true,
+      "private_build_paths": 0,
+      "native_sha256": "afade01eee51502ed619a880c76ce278369ae0b48835fa130a656909d0af8630"
+    },
+    "desktop_and_python": {
+      "desktop_files": 81,
+      "electron": "45.6.0",
+      "wheel_record": "PASS",
+      "offline_nested": "PASS",
+      "sdist": "PASS"
+    },
+    "android_signature": "verified development signature",
+    "android_package": "package: name='org.dragonhydra.footballlive' versionCode='4' versionName='0.1.0-beta.4' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'"
+  }
+}
