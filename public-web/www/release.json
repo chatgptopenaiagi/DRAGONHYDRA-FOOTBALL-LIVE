@@ -1,0 +1,57 @@
+{
+  "version": "v0.1.0-beta.3",
+  "downloads": {
+    "Windows": [
+      {
+        "label": "Setup EXE",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.3/DRAGONHYDRA-Football-Live-0.1.0-beta.3-windows-x64-setup.exe"
+      },
+      {
+        "label": "Portable ZIP",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.3/DRAGONHYDRA-Football-Live-0.1.0-beta.3-windows-x64-portable.zip"
+      }
+    ],
+    "Android": [
+      {
+        "label": "Development-signed APK",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.3/DRAGONHYDRA-Football-Live-0.1.0-beta.3-android-complete.apk"
+      }
+    ],
+    "Python": [
+      {
+        "label": "Python wheel",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.3/dragonhydra_football_live-0.1.0b3-py3-none-any.whl"
+      },
+      {
+        "label": "Offline installer",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.3/DRAGONHYDRA-Football-Live-0.1.0-beta.3-python-offline.zip"
+      },
+      {
+        "label": "Source distribution",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.3/dragonhydra_football_live-0.1.0b3.tar.gz"
+      }
+    ],
+    "Offline": [
+      {
+        "label": "Complete offline pack",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.3/DRAGONHYDRA-Football-Live-0.1.0-beta.3-complete-offline-pack.zip"
+      }
+    ],
+    "Verification": [
+      {
+        "label": "SHA-256",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.3/SHA256SUMS.txt"
+      }
+    ],
+    "Source": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE"
+      },
+      {
+        "label": "Source archive",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/archive/refs/tags/v0.1.0-beta.3.zip"
+      }
+    ]
+  }
+}

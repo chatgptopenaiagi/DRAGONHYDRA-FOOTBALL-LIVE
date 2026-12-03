@@ -34,3 +34,5 @@ CREATE TABLE IF NOT EXISTS observation_changes(
 );
 CREATE INDEX IF NOT EXISTS fixture_provider_latest ON revisions(fixture,provider,observed_at DESC,id DESC);
 CREATE INDEX IF NOT EXISTS market_provider_latest ON markets(fixture,provider,book,observed_at DESC,id DESC);
+CREATE TABLE IF NOT EXISTS schema_upgrades(name TEXT PRIMARY KEY);
+CREATE TABLE IF NOT EXISTS portable_projection(id INTEGER PRIMARY KEY CHECK(id=1),payload TEXT NOT NULL);

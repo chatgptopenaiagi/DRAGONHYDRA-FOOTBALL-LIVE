@@ -44,7 +44,7 @@ def record(db,p,x,capture,seen,received):
     db.execute("INSERT OR IGNORE INTO fixtures VALUES(?,?,?,?,?,?)",(fid,comp,*teams,kick,x["season"]))
     db.execute("INSERT OR IGNORE INTO identities VALUES(?,?,?)",(p,pid,fid))
     previous=db.execute("SELECT event_at,status,score,observed_at FROM revisions WHERE fixture=? AND provider=? ORDER BY observed_at DESC,id DESC LIMIT 1",(fid,p)).fetchone()
-    if previous is None or (seen>=previous["observed_at"] and (kick,x["status"],score)!=(previous["event_at"],previous["status"],json.loads(previous["score"]))):
+    if previous is None or (datetime.fromisoformat(seen)>=datetime.fromisoformat(previous["observed_at"]) and (kick,x["status"],score)!=(previous["event_at"],previous["status"],json.loads(previous["score"]))):
         db.execute("INSERT OR IGNORE INTO observation_changes(kind,fixture,provider,capture,source_at,detected_at) VALUES('fixture',?,?,?,?,?)",(fid,p,capture,seen,received))
     db.execute("INSERT OR IGNORE INTO revisions(fixture,capture,provider,pid,event_at,status,score,observed_at,available_at,normalized_at) VALUES(?,?,?,?,?,?,?,?,?,?)",(fid,capture,p,pid,kick,x["status"],json.dumps(score),seen,received,now()))
     # Use the most recent timestamped report. Keep every provider's different kickoff in revisions.
@@ -53,7 +53,7 @@ def record(db,p,x,capture,seen,received):
     for entry,(book,quote,t) in zip(x.get("markets",()),prices):
         prior=db.execute("SELECT prices,observed_at FROM markets WHERE fixture=? AND provider=? AND book=? ORDER BY observed_at DESC,id DESC LIMIT 1",(fid,p,book)).fetchone()
         changed=prior is None or json.loads(prior["prices"])["prices"]!=quote["prices"]
-        if changed and (prior is None or t>=prior["observed_at"]):
+        if changed and (prior is None or datetime.fromisoformat(t)>=datetime.fromisoformat(prior["observed_at"])):
             db.execute("INSERT OR IGNORE INTO observation_changes(kind,fixture,provider,book,capture,source_at,detected_at) VALUES('market',?,?,?,?,?,?)",(fid,p,book,capture,t,received))
         if not changed and not (len(entry)>2 and entry[2]):
             # Re-reading an unchanged price with no independent quote clock cannot rejuvenate it.
@@ -71,7 +71,12 @@ def read_fixtures(db,view="month",fid=None,zone=None):
     if not items:
         seed=BASE/"data/seed.json"
         if not seed.exists() or view=="live" and not fid:return []
-        rows=json.loads(seed.read_text(encoding="utf8"))["fixtures"]
+        cached=db.execute("SELECT payload FROM portable_projection WHERE id=1").fetchone()
+        if cached:
+            rows=json.loads(cached[0])
+        else:
+            rows=json.loads(seed.read_text(encoding="utf8"))["fixtures"]
+            db.execute("INSERT OR IGNORE INTO portable_projection VALUES(1,?)",(json.dumps(rows),))
         return [{**v,"cached":True,"freshness":"STALE"} for v in rows if (v["id"]==fid if fid else args[0]<=v["event_at"]<args[1])]
     # Join the indexed date selection to the evidence tables once per view.
     selector="SELECT f.id FROM fixtures f WHERE "+where

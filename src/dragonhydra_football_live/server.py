@@ -1,8 +1,8 @@
-import json,os,threading
+import json,os,sqlite3,threading
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 from urllib.parse import parse_qs,urlsplit
 from .living import LivingRuntime
-from .common import BASE
+from .common import BASE,database
 from .service import action,snapshot
 
 class LocalServer(ThreadingHTTPServer):
@@ -33,6 +33,13 @@ class Handler(BaseHTTPRequestHandler):
                     try:
                         if runtime.shared():
                             shared=runtime.bridge()
+                            if shared.get("status")=="READY" and shared["fixtures"]:
+                                try:
+                                    payload=json.dumps(shared["fixtures"],separators=(",",":"))
+                                    with database() as db:
+                                        db.execute("INSERT INTO portable_projection VALUES(1,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload WHERE payload!=excluded.payload",(payload,))
+                                except (OSError,sqlite3.Error):
+                                    pass
                             self.server.cached_only=True
                             return self.reply(shared)
                     except (ValueError,OSError,RuntimeError):

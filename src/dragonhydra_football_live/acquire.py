@@ -66,7 +66,7 @@ def refresh(provider=None,day=None):
                             if hk.lower()==("last-modified" if p=="uk" else "date"):
                                 seen=timestamp(email.utils.parsedate_to_datetime(hv));break
                         digest=hashlib.sha256(raw).hexdigest();capture=ident(p,actual_url,received,digest)
-                        if seen>received:seen=received
+                        if datetime.fromisoformat(seen)>datetime.fromisoformat(received):seen=received
                         if not key:
                             folder=home()/"captures";folder.mkdir(exist_ok=True)
                             dest=folder/(digest+".gz")

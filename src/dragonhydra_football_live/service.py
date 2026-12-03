@@ -47,6 +47,13 @@ def snapshot():
         if seed.exists():
             for v in json.loads(seed.read_text(encoding="utf8"))["fixtures"]:
                 v["freshness"]="STALE";v["cached"]=True;fixtures[v["id"]]=v
+    if not acquired and fixtures and all(row.get("cached") for row in fixtures.values()):
+        seed_file=BASE/"data/seed.json"
+        if seed_file.is_file():
+            seed_info=json.loads(seed_file.read_bytes())
+            acquired=seed_info.get("last_successful_acquisition") or seed_info.get("snapshot_at") or seed_info.get("last_refresh")
+            for kind in ("fixture","market"):
+                changes.setdefault(kind,seed_info.get("last_"+kind+"_update"))
     counts = {}
     for view in ("today","tomorrow","week","month"):
         lower, upper = day_bounds(view,cfg["timezone"])

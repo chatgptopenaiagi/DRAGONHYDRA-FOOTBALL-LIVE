@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS public_snapshot (id INTEGER PRIMARY KEY CHECK(id=1), generated TEXT NOT NULL, digest TEXT NOT NULL, body TEXT NOT NULL);

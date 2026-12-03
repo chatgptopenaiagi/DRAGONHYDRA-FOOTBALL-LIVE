@@ -20,6 +20,25 @@ def home():
     base = Path(os.environ.get("LOCALAPPDATA", Path.home()/".local/share"))
     return Path(os.environ.get("DHFL_HOME", base/"DragonHydraFootballLive"))
 
+def migrate_observations(db):
+    if db.execute("SELECT 1 FROM schema_upgrades WHERE name='observation-changes-v1'").fetchone():
+        return
+    with db:
+        db.execute("BEGIN IMMEDIATE")
+        if not db.execute("INSERT OR IGNORE INTO schema_upgrades VALUES ('observation-changes-v1')").rowcount:
+            return
+        db.execute("""INSERT OR IGNORE INTO observation_changes(kind, fixture, provider, capture, source_at, detected_at)
+            SELECT 'fixture',fixture,provider,capture,observed_at,available_at FROM (
+                SELECT r.*,lag(event_at) OVER history AS prev_event,lag(score) OVER history AS prev_score,
+                lag(status) OVER history AS prev_status FROM revisions r
+                WINDOW history AS (PARTITION BY fixture,provider ORDER BY julianday(observed_at),id)
+            ) WHERE event_at IS NOT prev_event OR score IS NOT prev_score OR status IS NOT prev_status""")
+        db.execute("""INSERT OR IGNORE INTO observation_changes(kind, fixture, provider, book, capture, source_at, detected_at)
+            SELECT 'market',m.fixture,m.provider,m.book,m.capture,m.observed_at,c.retrieved_at FROM (
+                SELECT m.*,lag(json_extract(prices,'$.prices')) OVER
+                (PARTITION BY fixture,provider,book ORDER BY julianday(observed_at),id) AS prev_prices FROM markets m
+            ) m JOIN captures c ON c.id=m.capture WHERE json_extract(m.prices,'$.prices') IS NOT prev_prices""")
+
 @contextmanager
 def database():
     home().mkdir(parents=True, exist_ok=True)
@@ -28,6 +47,7 @@ def database():
     try:
         db.execute("PRAGMA journal_mode=WAL")
         db.executescript((BASE/"schema.sql").read_text())
+        migrate_observations(db)
         with db: yield db
     finally: db.close()
 
