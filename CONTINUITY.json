@@ -1,36 +1,43 @@
 {
   "product": "DRAGONHYDRA FOOTBALL LIVE",
   "root": ".",
-  "implementation_branch": "feature/initial-football-live-platform",
-  "release_target": "v0.1.0-beta.1",
-  "build_source_commit": "4f9b1b12d3c69f30e6bf6f2979f67dcba2d17ea4",
-  "checkpoint": "Released and anonymously verified",
-  "coverage": "TEST-REPORT.json",
+  "current_branch": "main",
+  "current_release": "v0.1.0-beta.2",
+  "release_commit": "ff568e88263f55e4e8df8482e0c86b8a3fbfd526",
+  "build_source_commit": "1779e0bf5d1c7b440a51a940a49e791a49f994a0",
+  "checkpoint": "XAMPP integration released and anonymously verified",
+  "release": "releases/v0.1.0-beta.2/RELEASE-MANIFEST.json",
+  "packages": "releases/v0.1.0-beta.2/PACKAGE-MANIFEST.json",
+  "coverage": "releases/v0.1.0-beta.2/TEST-REPORT.json",
+  "delivery": "releases/v0.1.0-beta.2/DELIVERY-RECEIPT.json",
+  "engineering_report": "docs/XAMPP-ACCEPTANCE.md",
   "providers": "PROVIDER-MANIFEST.json",
-  "packages": "PACKAGE-MANIFEST.json",
   "source": "SOURCE-MANIFEST.json",
-  "release": "RELEASE-MANIFEST.json",
+  "previous_release": {
+    "tag": "v0.1.0-beta.1",
+    "delivery": "DELIVERY-RECEIPT.json",
+    "report": "docs/BETA-ACCEPTANCE.md"
+  },
+  "storage": {
+    "evidence": "SQLite",
+    "shared": "MariaDB current projection and web settings",
+    "migration": 1
+  },
   "verified": [
-    "football-only acquisition",
-    "fixture provenance and comparison",
-    "forecast and observed odds",
-    "local Qwen 30B",
-    "Codex handoff",
+    "Apache/PHP production URL",
+    "refresh and first render",
+    "single and dual database outage paths",
+    "current fixture counts, odds and provenance",
     "Windows installer and portable",
     "Android emulator",
-    "clean wheel and offline install",
-    "XAMPP"
+    "standalone and offline Python installation",
+    "Windows CI on Python 3.11 and 3.13",
+    "12 public download hashes"
   ],
   "limitations": [
-    "4B weights unavailable in checked locations",
-    "physical phone and paired TLS path unverified",
-    "seven external accounts need keys",
-    "ambiguous team IDs are quarantined"
+    "ESPN blocked at acceptance",
+    "seven providers require operator credentials",
+    "Android direct source unavailable at acceptance; physical-device and paired TLS paths unverified"
   ],
-  "next_action": "Open Today and choose a fixture. For the next engineering revision review the eight quarantined TEAM_ID_CONFLICT observations against independent provider identity evidence.",
-  "current_branch": "main",
-  "current_release": "v0.1.0-beta.1",
-  "release_commit": "f9511b6d550a3ecd0fe40ae4e69af91277d17786",
-  "delivery": "DELIVERY-RECEIPT.json",
-  "engineering_report": "docs/BETA-ACCEPTANCE.md"
+  "next_action": "Open Today or System. For a provider follow-up, compare Sources after the existing cooldown with the acquisition time in the acceptance report."
 }
