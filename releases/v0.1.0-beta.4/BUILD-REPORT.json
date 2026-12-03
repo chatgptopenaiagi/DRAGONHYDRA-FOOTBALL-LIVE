@@ -1,0 +1,18 @@
+{
+  "version": "v0.1.0-beta.4",
+  "implementation_commit": "d26ae502aeb55935fda209de276d6226fbf71118",
+  "electron": "45.6.0",
+  "chromium": "156.0.8078.114",
+  "go": "go version go1.27.3 windows/amd64",
+  "python": "3.13.0",
+  "android_abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86",
+    "x86_64"
+  ],
+  "windows": "x64",
+  "android_signing": "development",
+  "windows_authenticode": "unsigned",
+  "offline_wheel_install": "PASS"
+}

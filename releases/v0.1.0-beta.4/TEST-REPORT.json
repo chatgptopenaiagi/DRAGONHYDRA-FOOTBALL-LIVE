@@ -1,0 +1,305 @@
+{
+  "implementation_commit": "d26ae502aeb55935fda209de276d6226fbf71118",
+  "status": "PASS",
+  "acceptance": {
+    "windows": {
+      "portable": {
+        "mode": "EXISTING_XAMPP",
+        "today": 58,
+        "chromium": "156.0.8078.114",
+        "electron": "45.6.0",
+        "codex": "AUTH_REQUIRED",
+        "page_errors": [],
+        "refresh": true,
+        "custom_api": false,
+        "result": "PASS"
+      },
+      "installer": {
+        "mode": "EXISTING_XAMPP",
+        "today": 58,
+        "chromium": "156.0.8078.114",
+        "electron": "45.6.0",
+        "codex": "NOT_QUERIED",
+        "page_errors": [],
+        "refresh": true,
+        "custom_api": false,
+        "result": "PASS"
+      },
+      "offline": {
+        "mode": "LOCAL_CACHE",
+        "today": 58,
+        "chromium": "156.0.8078.114",
+        "electron": "45.6.0",
+        "codex": "NOT_QUERIED",
+        "page_errors": [],
+        "refresh": false,
+        "custom_api": true,
+        "result": "PASS"
+      },
+      "missing": {
+        "fallback": "Standalone Match Centre"
+      },
+      "resilience": {
+        "capture": {
+          "source": "WEB03",
+          "title": "OpenLigaDB",
+          "sha256": "db3ab358c976d333d32553452db0ac0841298bc57cdcad88471138a2f73b240c"
+        },
+        "isolated_sessions": true,
+        "renderer_recovered": true,
+        "post_recovery_fixtures": 58
+      }
+    },
+    "android": {
+      "go_binding": "PASS",
+      "sqlite": "READY",
+      "local_cache": true,
+      "authenticated_xampp": true,
+      "browser_slots": 11,
+      "shared_ai_workspace": true,
+      "system_page": "DESKTOP_CONNECTED",
+      "unreachable_peer": "REMOTE_CONFIGURED",
+      "airplane_mode": "LOCAL_OFFLINE"
+    },
+    "python": {
+      "version": "0.1.0b4",
+      "today": 58,
+      "slots": 11,
+      "fair_odds": [
+        2.0,
+        4.0,
+        4.0
+      ]
+    },
+    "xampp": {
+      "checks": [
+        "Refresh and Today",
+        "Search, detail and provenance",
+        "tomorrow",
+        "week",
+        "month",
+        "live",
+        "competitions",
+        "teams",
+        "sources",
+        "ai",
+        "Runtime offline and recovery",
+        "system",
+        "odds"
+      ],
+      "visible_today": 58,
+      "counts": {
+        "today": 58,
+        "tomorrow": 62,
+        "week": 543,
+        "month": 1648,
+        "live": 0
+      },
+      "last_acquisition": "2026-12-03T12:45:13.774200Z",
+      "interval": 300,
+      "duration_ms": 1843,
+      "sources": [
+        {
+          "provider": "espn",
+          "state": "BLOCKED",
+          "cached": true
+        },
+        {
+          "provider": "uk",
+          "state": "VERIFIED",
+          "fixtures": 0,
+          "requests": 0,
+          "cached": 1,
+          "error": null
+        },
+        {
+          "provider": "openliga",
+          "state": "VERIFIED",
+          "fixtures": 0,
+          "requests": 0,
+          "cached": 1,
+          "error": null
+        },
+        {
+          "provider": "sportsdb",
+          "state": "VERIFIED",
+          "fixtures": 0,
+          "requests": 0,
+          "cached": 1,
+          "error": null
+        },
+        {
+          "provider": "apifootball",
+          "state": "AUTH_REQUIRED",
+          "fixtures": 0,
+          "requests": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "apisports",
+          "state": "AUTH_REQUIRED",
+          "fixtures": 0,
+          "requests": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "highlightly",
+          "state": "AUTH_REQUIRED",
+          "fixtures": 0,
+          "requests": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "footballdata",
+          "state": "AUTH_REQUIRED",
+          "fixtures": 0,
+          "requests": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "sportmonks",
+          "state": "AUTH_REQUIRED",
+          "fixtures": 0,
+          "requests": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "allsports",
+          "state": "AUTH_REQUIRED",
+          "fixtures": 0,
+          "requests": 0,
+          "cached": 0,
+          "error": null
+        },
+        {
+          "provider": "theodds",
+          "state": "AUTH_REQUIRED",
+          "fixtures": 0,
+          "requests": 0,
+          "cached": 0,
+          "error": null
+        }
+      ],
+      "updated": 0,
+      "markets": 0,
+      "browser_errors": [],
+      "console_errors": []
+    },
+    "rest": {
+      "fixtures": 200,
+      "teams": 200,
+      "competitions": 200,
+      "odds": 200,
+      "forecasts": 200,
+      "sources": 200,
+      "providers": 200,
+      "runtime": 200,
+      "ai": 200,
+      "agents": 200,
+      "codex": 200,
+      "events": 200
+    },
+    "database_outages": {
+      "mariadb": 1648,
+      "sqlite": 1648,
+      "both": 0
+    },
+    "custom_api": {
+      "source_id": "CUSTOM11",
+      "state": "READY",
+      "observed_at": "2026-12-03T12:27:20.224924+00:00",
+      "observation": {
+        "home": "FC Bayern München",
+        "away": "SC Paderborn 07",
+        "kickoff": "2026-12-04T19:30:00Z"
+      },
+      "content_hash": "f7e5b65711ac6a66ff86da1e76954b17296f34ab404379211d09ca02f0c3a894"
+    },
+    "qwen": {
+      "Explain": {
+        "route": "DETERMINISTIC",
+        "state": "COMPLETE",
+        "reason": null,
+        "model": null,
+        "has_text": false,
+        "evidence": 1
+      },
+      "Ask for evidence": {
+        "route": "DETERMINISTIC",
+        "state": "COMPLETE",
+        "reason": null,
+        "model": null,
+        "has_text": false,
+        "evidence": 1
+      },
+      "Analyze": {
+        "route": "QWEN_QUICK",
+        "state": "BLOCKED",
+        "reason": "QWEN NOT RUNNING",
+        "model": null,
+        "has_text": false,
+        "evidence": 1
+      },
+      "Research need": {
+        "route": "QWEN_DEEP",
+        "state": "COMPLETE",
+        "reason": null,
+        "model": "qwen-30b",
+        "has_text": true,
+        "evidence": 1
+      },
+      "Compare": {
+        "fixture": "d8cc7e90b7f19131102ff9e2",
+        "route": "DETERMINISTIC",
+        "interpretations": 1,
+        "models": [
+          "qwen-30b"
+        ]
+      }
+    },
+    "codex": {
+      "protocol": "local app-server stdio",
+      "model": "deterministic loopback transport fixture",
+      "result": "COMPLETE",
+      "events": [
+        "CONNECTED",
+        "THREAD_STARTED",
+        "TURN_STARTED",
+        "MESSAGE_COMPLETE",
+        "TURN_ENDED"
+      ],
+      "model_requests": 1
+    },
+    "js_tests": 6,
+    "python_tests": 22,
+    "go": "go test ./... passed",
+    "package_integrity": {
+      "desktop_files": 81,
+      "electron": "45.6.0",
+      "wheel_record": "PASS",
+      "offline_nested": "PASS",
+      "sdist": "PASS",
+      "abis": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ],
+      "apk_matches_aar": true,
+      "installer_matches_portable": true,
+      "private_build_paths": 0,
+      "native_sha256": "afade01eee51502ed619a880c76ce278369ae0b48835fa130a656909d0af8630"
+    }
+  },
+  "limitations": [
+    "Qwen Quick (4B) was offline. Qwen Deep (30B) returned a fixture interpretation. Its text transposed draw and away percentages in one acceptance example. The forecast table retained the original labeled probabilities.",
+    "The local Codex app-server reported AUTH_REQUIRED for the isolated desktop profile. The packaged adapter completed a streamed turn against a deterministic loopback test provider. Live account-backed model generation was not exercised.",
+    "Android is development-signed. x86_64 emulator verified, physical device and physical Wi-Fi pairing untested. The Windows installer is unsigned.",
+    "The desktop browser permits each configured HTTPS origin. Websites depending on other hosts or rejecting access can have partial content or be unavailable."
+  ]
+}
