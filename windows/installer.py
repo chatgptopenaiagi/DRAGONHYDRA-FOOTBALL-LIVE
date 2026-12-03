@@ -2,7 +2,7 @@
 import argparse,hashlib,json,os,shutil,subprocess,sys,tempfile,time,zipfile
 from pathlib import Path
 
-OWNER='DRAGONHYDRA-Football-Live';VERSION='0.1.0-beta.3';KEY=r'Software\Microsoft\Windows\CurrentVersion\Uninstall\DRAGONHYDRA-Football-Live';ISOLATED=False;SHORTCUT='DragonHydra Football Live.lnk'
+OWNER='DRAGONHYDRA-Football-Live';VERSION='0.1.0-beta.1-repaired.1';KEY=r'Software\Microsoft\Windows\CurrentVersion\Uninstall\DRAGONHYDRA-Football-Live';ISOLATED=False;SHORTCUT='DragonHydra Football Live.lnk'
 
 def registration_scope(target,isolated=False):
     global KEY,ISOLATED,SHORTCUT
@@ -88,7 +88,7 @@ def install(target):
             with z.open(item) as src,dest.open('wb') as out:shutil.copyfileobj(src,out)
             files.append(relative.as_posix())
     hashes=json.loads((stage/'FILES-SHA256.json').read_text())
-    if not all(digest(contained(stage,p))==h for p,h in hashes.items()):raise ValueError('Extracted installation hash mismatch')
+    if not all(digest(contained(stage,p))==h for p,h in hashes["files"].items()):raise ValueError('Extracted installation hash mismatch')
     if getattr(sys,'frozen',False):shutil.copy2(sys.executable,stage/'Uninstall-DRAGONHYDRA.exe');files.append('Uninstall-DRAGONHYDRA.exe')
     # Preserve unowned extras on upgrade; do not silently drop user files.
     if prior:
@@ -109,6 +109,7 @@ def install(target):
         raise
     files.append('shortcut.ps1')
     marker={'owner':OWNER,'version':VERSION,'files':files,'shortcut':None,'isolated_registration':ISOLATED,'registration_key':KEY,'data_preserved':True,'prior_installation':str(old) if old else None,'payload_sha256':expected,'status':'REGISTRATION_PENDING'}
+    marker.update({k:v for k,v in hashes.items() if k!="files"})
     save(target/'INSTALLATION.json',marker)
     link=shortcut(target);register(target);marker.update(shortcut=link,status='INSTALLED')
     save(target/'INSTALLATION.json',marker)

@@ -61,7 +61,12 @@ def read_fixtures(db,view="month",fid=None,zone=None):
     if not items:
         seed=BASE/"data/seed.json"
         if not seed.exists() or view=="live" and not fid:return []
-        rows=json.loads(seed.read_text(encoding="utf8"))["fixtures"]
+        cached=db.execute("SELECT payload FROM portable_projection WHERE id=1").fetchone()
+        if cached:
+            rows=json.loads(cached[0])
+        else:
+            rows=json.loads(seed.read_text(encoding="utf8"))["fixtures"]
+            db.execute("INSERT OR IGNORE INTO portable_projection VALUES(1,?)",(json.dumps(rows),))
         return [{**v,"cached":True,"freshness":"STALE"} for v in rows if (v["id"]==fid if fid else args[0]<=v["event_at"]<args[1])]
     # Join the indexed date selection to the evidence tables once per view.
     selector="SELECT f.id FROM fixtures f WHERE "+where

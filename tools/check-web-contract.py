@@ -45,6 +45,12 @@ def run(browser, url):
         page.evaluate("() => load()")
         page.wait_for_function("n => S.settings.refresh_interval === n", arg=expected)
         expect(page.locator("#s_refresh_interval")).to_have_value(str(expected))
+    page.unroute("**/bridge.php")
+    page.route("**/bridge.php",lambda route:route.abort("connectionrefused"))
+    page.evaluate("() => load()")
+    expect(page.locator("#message")).to_contain_text("cached")
+    page.unroute("**/bridge.php")
+    page.route("**/bridge.php",lambda route:route.fulfill(json=reply))
     reply={}
     page.evaluate("() => load()")
     expect(page.locator("#message")).to_contain_text("cached")
@@ -62,7 +68,7 @@ def run(browser, url):
     expect(page.locator("#refresh")).to_be_enabled()
     assert not errors, errors
     page.close()
-    print("Initial render, 12 settings contracts, wrong envelope, malformed JSON and refresh timeout passed.")
+    print("Initial render, 12 settings contracts, wrong envelope, malformed JSON, backend unavailable and refresh timeout passed with zero uncaught JavaScript errors.")
 
 
 @contextlib.contextmanager

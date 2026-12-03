@@ -24,6 +24,18 @@ public final class RuntimeAcceptance extends Instrumentation {
         runOnMainSync(()->web.evaluateJavascript(js,res->{value[0]=res;done.countDown();}));
         if(!done.await(12,TimeUnit.SECONDS))throw new Exception("WebView timeout");return value[0];
     }
+    void awaitUI(Activity a,String js,String label) throws Exception{
+        for(int n=0;n<60;n++){if("true".equals(browser(a,js)))return;Thread.sleep(500);}
+        throw new IllegalStateException(label);
+    }
+    void cachedUI(Activity a) throws Exception{
+        awaitUI(a,"!!document.querySelector('.match')","Cached Today render");
+        require(browser(a,"document.querySelector('.match time small').textContent").matches(".*(STALE|CACHED).*"),"Cached freshness");
+        browser(a,"document.querySelector('[data-view=odds]').click()");
+        awaitUI(a,"!!document.querySelector('.match')","Odds list");
+        browser(a,"(()=>{const row=[...document.querySelectorAll('.match')].find(x=>x.textContent.includes('DH ')); if(!row)return false;const name=row.querySelector('.side').textContent;const search=document.querySelector('#search');search.value=name;search.dispatchEvent(new Event('input'));document.querySelector('.match').click();return true;})()");
+        awaitUI(a,"document.querySelector('#search').value.length>0 && document.querySelector('#detail h2').textContent.includes(document.querySelector('#search').value) && ['Probability','Fair odds','Normalized'].every(s=>document.querySelector('#detail').textContent.includes(s))","Cached search, detail, normalized odds and forecast");
+    }
     public void onStart(){
         Bundle result=new Bundle();Activity activity=null;
         SharedPreferences prefs=getTargetContext().getSharedPreferences("football",0);
@@ -36,7 +48,10 @@ public final class RuntimeAcceptance extends Instrumentation {
             require(init.getJSONObject("components").getJSONObject("sqlite").getString("status").equals("READY"),"SQLite integrity");
             if("offline".equals(options.getString("scenario"))){
                 require(init.getString("mode").equals("LOCAL_OFFLINE"),"Disconnected OS network");
-                require(request(activity,new JSONObject()).getJSONArray("fixtures").length()>0,"Offline fixtures");result.putString("network","LOCAL_OFFLINE");
+                require(request(activity,new JSONObject()).getJSONArray("fixtures").length()>0,"Offline fixtures");cachedUI(activity);
+                browser(activity,"document.querySelector('[data-view=system]').click();void window.DHRuntime.check('verify')");
+                awaitUI(activity,"document.querySelector('#living-runtime')?.innerText.includes('LOCAL_OFFLINE')","System offline indicator");
+                result.putString("network","LOCAL_OFFLINE");
             }else{
                 require(init.getString("mode").equals("LOCAL_CACHE"),"Local cache mode");
                 prefs.edit().putString("desktop",options.getString("peer")).putString("pin",options.getString("pin")).putString("token",options.getString("auth")).commit();
@@ -53,6 +68,8 @@ public final class RuntimeAcceptance extends Instrumentation {
                 require(reply.contains("DESKTOP_CONNECTED"),"System displays paired mode");
                 prefs.edit().putString("desktop","https://127.0.0.1:1").commit();request(activity,new JSONObject());
                 require(observe(activity,false).getString("mode").equals("REMOTE_CONFIGURED"),"Unreachable peer");
+                browser(activity,"void window.DHRuntime.check('verify')");
+                awaitUI(activity,"document.querySelector('#living-runtime')?.innerText.includes('REMOTE_CONFIGURED')","System disconnected indicator");
                 require(observe(activity,true).getString("mode").equals("LOCAL_OFFLINE"),"Explicit offline");
                 result.putString("network","LOCAL_CACHE DESKTOP_CONNECTED REMOTE_CONFIGURED LOCAL_OFFLINE");
             }

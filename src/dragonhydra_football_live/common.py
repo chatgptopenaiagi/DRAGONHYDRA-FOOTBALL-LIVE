@@ -12,7 +12,7 @@ from .donor.contracts import fingerprint, now
 from .donor.normalization import timestamp
 
 BASE = Path(__file__).parent
-VERSION = "0.1.0-beta.3"
+VERSION = "0.1.0-beta.1-repaired.1"
 DEFAULTS = dict(timezone=get_localzone_name() or "UTC", refresh_interval=300, theme="light", language="en", cache_mb=64,
                 disabled=[], qwen_endpoint="http://127.0.0.1:8080/v1", quick_model="", deep_model="", codex=False)
 

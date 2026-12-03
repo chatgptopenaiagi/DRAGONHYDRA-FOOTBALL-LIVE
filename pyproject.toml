@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dragonhydra-football-live"
-version = "0.1.0b3"
+version = "0.1.0b1.post1"
 description = "Current association football fixtures, source evidence and DragonHydra fair odds"
 requires-python = ">=3.11"
 dependencies = ["tzlocal>=5.2", "tzdata>=2024.1; platform_system == 'Windows'"]

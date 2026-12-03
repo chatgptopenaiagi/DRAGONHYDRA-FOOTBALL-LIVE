@@ -92,10 +92,10 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("packages",type=Path);parser.add_argument("--browser",required=True)
     parser.add_argument("--out",required=True,type=Path);args=parser.parse_args()
-    packages=args.packages.resolve(); setup=next(packages.glob("*beta.3*setup.exe"))
+    packages=args.packages.resolve(); setup=next(packages.glob("*beta.1-repaired.1*setup.exe"))
     with tempfile.TemporaryDirectory() as directory:
         root=Path(directory);target=root/"installed"; receipt=root/"setup.json"
-        archive=next(packages.glob("*beta.3*portable.zip"))
+        archive=next(packages.glob("*beta.1-repaired.1*portable.zip"))
         with zipfile.ZipFile(archive) as files: files.extractall(root/"portable")
         exe=next((root/"portable").rglob("DragonHydraFootballLive.exe"))
         portable=launch(exe,root/"portable-state",args.browser,args.out/"portable")

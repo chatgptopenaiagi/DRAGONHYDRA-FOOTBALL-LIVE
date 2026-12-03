@@ -52,6 +52,7 @@ def snapshot():
     counts["live"] = sum(f.get("freshness")=="LIVE" and not f.get("cached") for f in fixtures.values())
     build_file = BASE/"data/build.json"
     build_ref = json.loads(build_file.read_text()) if build_file.is_file() else None
+    if isinstance(build_ref,dict):build_ref=build_ref.get("provenance_source_commit")
     commit = build_ref if isinstance(build_ref,str) and re.fullmatch(r"[0-9a-f]{40,64}",build_ref) else None
     return dict(schema_version="1", status="READY", server_time_utc=now(), football=counts,
                 backend=dict(apache="NOT_USED",php="NOT_USED",mariadb="NOT_USED",sqlite="READY"),
