@@ -1,0 +1,247 @@
+{
+  "version": "v0.1.0-beta.3",
+  "observed_at": "2026-12-03T07:38:58.872712+00:00",
+  "implementation_commit": "6ad358fad88724e5b188d5bcccae1cbcfb273b49",
+  "go_tests": [
+    "TestOrderAndManifest",
+    "TestModesAndDeltas",
+    "TestSharedProjectionSurvivesMissingEvidence",
+    "TestAndroidModes",
+    "TestPortConflict",
+    "TestSQLite",
+    "TestRelocationAndConfig"
+  ],
+  "javascript_tests": 2,
+  "python_unit_tests": 17,
+  "settings_contracts": 12,
+  "browser": {
+    "counts": {
+      "today": 58,
+      "tomorrow": 62,
+      "week": 543,
+      "month": 1648,
+      "live": 0
+    },
+    "last_acquisition": "2026-12-03T07:24:40.341258Z",
+    "interval": 300,
+    "checks": [
+      "Refresh and Today",
+      "Search, detail and provenance",
+      "tomorrow",
+      "week",
+      "month",
+      "live",
+      "competitions",
+      "teams",
+      "sources",
+      "ai",
+      "Runtime offline and recovery",
+      "system",
+      "odds"
+    ],
+    "visible_today": 58,
+    "console_errors": [],
+    "browser_errors": []
+  },
+  "windows": {
+    "installer": {
+      "recovery": true,
+      "checks": [
+        "Refresh and Today",
+        "Search, detail and provenance",
+        "tomorrow",
+        "week",
+        "month",
+        "live",
+        "competitions",
+        "teams",
+        "sources",
+        "ai",
+        "Runtime offline and recovery",
+        "system",
+        "odds"
+      ],
+      "browser_errors": [],
+      "console_errors": []
+    },
+    "portable": {
+      "recovery": true,
+      "checks": [
+        "Refresh and Today",
+        "Search, detail and provenance",
+        "tomorrow",
+        "week",
+        "month",
+        "live",
+        "competitions",
+        "teams",
+        "sources",
+        "ai",
+        "Runtime offline and recovery",
+        "system",
+        "odds"
+      ],
+      "browser_errors": [],
+      "console_errors": []
+    }
+  },
+  "windows_offline": {
+    "cached_rows": 1648,
+    "diagnostic": "Portable SQLite cache · DEGRADED"
+  },
+  "windows_clean_close": true,
+  "windows_guardian": {
+    "relocation": true,
+    "healthy": "READY",
+    "port_conflict": "OTHER_PROCESS",
+    "sql_conflict": "OTHER_PROCESS",
+    "missing_php": "PHP_MISSING",
+    "missing_sqlite": "DATABASE_MISSING",
+    "both_unavailable": "FAILED",
+    "offline": "OFFLINE",
+    "stable_delta": {},
+    "repair": "idempotent config",
+    "qwen_4b": "OFFLINE"
+  },
+  "android": {
+    "go_binding": "PASS",
+    "sqlite": "READY",
+    "local_cache": true,
+    "authenticated_xampp": true,
+    "system_page": "DESKTOP_CONNECTED",
+    "unreachable_peer": "REMOTE_CONFIGURED",
+    "airplane_mode": "LOCAL_OFFLINE",
+    "emulator_abi": "x86_64",
+    "cold_start": "PASS",
+    "physical_device": "NOT_TESTED",
+    "connection_transport": "authenticated HTTPS over emulator TCP forwarding"
+  },
+  "storage": {
+    "integrity": "ok",
+    "foreign_key_violations": 0
+  },
+  "store_outage_rows": {
+    "mariadb": 1648,
+    "sqlite": 1648,
+    "both": 0
+  },
+  "backend": [
+    {
+      "component": "apache",
+      "status": "READY",
+      "reason": "EXPECTED_OWNER"
+    },
+    {
+      "component": "bridge",
+      "status": "READY",
+      "reason": "BRIDGE_CONTRACT_V1"
+    },
+    {
+      "component": "codex",
+      "status": "OFFLINE",
+      "reason": "CLI_ABSENT"
+    },
+    {
+      "component": "config",
+      "status": "READY",
+      "reason": "VALID"
+    },
+    {
+      "component": "database",
+      "status": "READY",
+      "reason": "SCHEMA_1"
+    },
+    {
+      "component": "filesystem",
+      "status": "READY",
+      "reason": "APP_DIRECTORY"
+    },
+    {
+      "component": "football",
+      "status": "READY",
+      "reason": "API_READY"
+    },
+    {
+      "component": "mariadb",
+      "status": "READY",
+      "reason": "EXPECTED_OWNER"
+    },
+    {
+      "component": "network",
+      "status": "READY",
+      "reason": "ACTIVE_INTERFACE"
+    },
+    {
+      "component": "php",
+      "status": "READY",
+      "reason": "PDO_READY"
+    },
+    {
+      "component": "qwen_30b",
+      "status": "READY",
+      "reason": "ON_DEMAND"
+    },
+    {
+      "component": "qwen_4b",
+      "status": "OFFLINE",
+      "reason": "MODEL_UNAVAILABLE"
+    },
+    {
+      "component": "sqlite",
+      "status": "READY",
+      "reason": "SQLITE_VERIFIED"
+    },
+    {
+      "component": "xampp",
+      "status": "READY",
+      "reason": "XAMPP_PRESENT"
+    }
+  ],
+  "python_offline": {
+    "version": "0.1.0b3",
+    "month": 1648,
+    "fair_odds": [
+      2.0,
+      4.0,
+      4.0
+    ],
+    "native_optional": true,
+    "today_cli_rows": 58
+  },
+  "archive_integrity": {
+    "packages": 9,
+    "unique_checked_files": 509,
+    "nested_archives": "PASS",
+    "private_credentials": "PASS",
+    "offline_pack_identity": "PASS",
+    "shared_web_assets": "PASS"
+  },
+  "platform_payloads": {
+    "abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "x86",
+      "x86_64"
+    ],
+    "apk_matches_aar": true,
+    "installer_matches_portable": true,
+    "private_build_paths": 0,
+    "native_sha256": "6bb6d782ded9da8e5f9fe5c80fca31d0c03dd9bee7f015f32639e2abbd2b0023"
+  },
+  "ci": {
+    "conclusion": "success",
+    "headSha": "6ad358fad88724e5b188d5bcccae1cbcfb273b49",
+    "jobs": [
+      {
+        "conclusion": "success",
+        "name": "validate (3.11)"
+      },
+      {
+        "conclusion": "success",
+        "name": "validate (3.13)"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/actions/runs/47059337269"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "candidate": "v0.1.0-beta.3",
+  "status": "VERIFIED_LOCAL_CANDIDATE",
+  "published": false,
+  "implementation_commit": "6ad358fad88724e5b188d5bcccae1cbcfb273b49",
+  "branch": "feature/living-runtime",
+  "baseline": "v0.1.0-beta.2",
+  "package_manifest": "PACKAGE-MANIFEST.json",
+  "test_report": "TEST-REPORT.json",
+  "hashes": "SHA256SUMS.txt",
+  "limits": [
+    "Android physical hardware untested. Emulator ran the x86_64 library.",
+    "Operator-delegated Windows services were not installed on the acceptance workstation. Startup of a stopped delegated service was not exercised.",
+    "The connected Android test used authenticated TLS over an emulator TCP forward. Physical Wi-Fi routing was not exercised."
+  ]
+}

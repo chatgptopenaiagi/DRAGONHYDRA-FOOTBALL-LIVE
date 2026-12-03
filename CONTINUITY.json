@@ -1,11 +1,11 @@
 {
   "product": "DRAGONHYDRA FOOTBALL LIVE",
   "root": ".",
-  "current_branch": "main",
+  "current_branch": "feature/living-runtime",
   "current_release": "v0.1.0-beta.2",
   "release_commit": "ff568e88263f55e4e8df8482e0c86b8a3fbfd526",
   "build_source_commit": "1779e0bf5d1c7b440a51a940a49e791a49f994a0",
-  "checkpoint": "XAMPP integration released and anonymously verified",
+  "checkpoint": "Living Runtime beta.3 candidate accepted on Windows, Android emulator, local XAMPP and offline Python",
   "release": "releases/v0.1.0-beta.2/RELEASE-MANIFEST.json",
   "packages": "releases/v0.1.0-beta.2/PACKAGE-MANIFEST.json",
   "coverage": "releases/v0.1.0-beta.2/TEST-REPORT.json",
@@ -37,7 +37,17 @@
   "limitations": [
     "ESPN blocked at acceptance",
     "seven providers require operator credentials",
-    "Android direct source unavailable at acceptance; physical-device and paired TLS paths unverified"
+    "Direct Android provider availability varies. The emulator passed paired TLS and offline SQLite acceptance. Physical device and delegated Windows service startup remain untested."
   ],
-  "next_action": "Open Today or System. For a provider follow-up, compare Sources after the existing cooldown with the acquisition time in the acceptance report."
+  "next_action": "The verified beta.3 packages are staged for the release decision. The existing public tag and its delivery evidence remain linked above.",
+  "candidate": {
+    "version": "v0.1.0-beta.3",
+    "source_commit": "6ad358fad88724e5b188d5bcccae1cbcfb273b49",
+    "published": false,
+    "staging": "dist/v0.1.0-beta.3",
+    "manifest": "releases/v0.1.0-beta.3/RELEASE-MANIFEST.json",
+    "coverage": "releases/v0.1.0-beta.3/TEST-REPORT.json",
+    "packages": "releases/v0.1.0-beta.3/PACKAGE-MANIFEST.json",
+    "ci": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/actions/runs/47059337269"
+  }
 }
