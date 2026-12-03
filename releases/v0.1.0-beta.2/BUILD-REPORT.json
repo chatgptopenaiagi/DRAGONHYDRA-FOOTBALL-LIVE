@@ -1,0 +1,22 @@
+{
+  "tag": "v0.1.0-beta.2",
+  "source_commit": "1779e0bf5d1c7b440a51a940a49e791a49f994a0",
+  "xampp": "8.5.12-0",
+  "apache": "2.4.65",
+  "php": "8.5.12",
+  "mariadb": "10.11.16",
+  "schema_version": 1,
+  "sqlite_user_version": 0,
+  "sqlite_schema_cookie": 25,
+  "windows_exe_bytes": 13654254,
+  "windows_signature": "unsigned",
+  "android_signature": "Android Debug, v2/v3",
+  "python": "0.1.0b2",
+  "checks": [
+    "Seven package archives inspected",
+    "Public-artifact candidates checked for private state and credentials",
+    "Wheel, APK and deployed web assets byte-compared",
+    "Complete pack embedded package hashes compared",
+    "Offline wheel installation verified"
+  ]
+}

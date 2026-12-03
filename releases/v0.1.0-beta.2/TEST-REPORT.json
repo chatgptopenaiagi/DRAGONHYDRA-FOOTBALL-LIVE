@@ -1,0 +1,185 @@
+{
+  "tag": "v0.1.0-beta.2",
+  "source_commit": "1779e0bf5d1c7b440a51a940a49e791a49f994a0",
+  "result": "PASS",
+  "acquisition_utc": "2026-12-03T06:22:54.923553Z",
+  "local_timezone": "Europe/Vienna",
+  "football": {
+    "today": 58,
+    "tomorrow": 62,
+    "week": 543,
+    "month": 1648,
+    "live": 0
+  },
+  "browser": {
+    "checks": [
+      "Refresh and Today",
+      "Search, detail and provenance",
+      "tomorrow",
+      "week",
+      "month",
+      "live",
+      "competitions",
+      "teams",
+      "sources",
+      "ai",
+      "system",
+      "odds"
+    ],
+    "visible_today": 58,
+    "counts": {
+      "today": 58,
+      "tomorrow": 62,
+      "week": 543,
+      "month": 1648,
+      "live": 0
+    },
+    "last_acquisition": "2026-12-03T06:22:54.923553Z",
+    "interval": 300,
+    "duration_ms": 1492,
+    "sources": [
+      {
+        "provider": "espn",
+        "state": "BLOCKED",
+        "cached": true
+      },
+      {
+        "provider": "uk",
+        "state": "VERIFIED",
+        "fixtures": 0,
+        "requests": 0,
+        "cached": 1,
+        "error": null
+      },
+      {
+        "provider": "openliga",
+        "state": "VERIFIED",
+        "fixtures": 0,
+        "requests": 0,
+        "cached": 1,
+        "error": null
+      },
+      {
+        "provider": "sportsdb",
+        "state": "VERIFIED",
+        "fixtures": 0,
+        "requests": 0,
+        "cached": 1,
+        "error": null
+      },
+      {
+        "provider": "apifootball",
+        "state": "AUTH_REQUIRED",
+        "fixtures": 0,
+        "requests": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "apisports",
+        "state": "AUTH_REQUIRED",
+        "fixtures": 0,
+        "requests": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "highlightly",
+        "state": "AUTH_REQUIRED",
+        "fixtures": 0,
+        "requests": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "footballdata",
+        "state": "AUTH_REQUIRED",
+        "fixtures": 0,
+        "requests": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "sportmonks",
+        "state": "AUTH_REQUIRED",
+        "fixtures": 0,
+        "requests": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "allsports",
+        "state": "AUTH_REQUIRED",
+        "fixtures": 0,
+        "requests": 0,
+        "cached": 0,
+        "error": null
+      },
+      {
+        "provider": "theodds",
+        "state": "AUTH_REQUIRED",
+        "fixtures": 0,
+        "requests": 0,
+        "cached": 0,
+        "error": null
+      }
+    ],
+    "updated": 0,
+    "markets": 0,
+    "browser_errors": [],
+    "console_errors": []
+  },
+  "settings_contract": "300 seconds, integer bounds 180–86400; 12 partial/complete browser payloads, initial render, malformed response and refresh timeout",
+  "database_fallback_rows": {
+    "mariadb": 1648,
+    "sqlite": 1648,
+    "both": 0
+  },
+  "database_checks": [
+    "Idempotent migration passed",
+    "SQLite fixture read passed",
+    "Unicode projection read/write passed",
+    "Deterministic projection passed",
+    "Older projection rejected passed",
+    "Failed transaction rollback passed",
+    "Central settings survive evidence sync passed",
+    "SQLite outage uses stale MariaDB projection passed",
+    "MariaDB outage uses SQLite cache passed"
+  ],
+  "settings_http": {
+    "valid": "COMPLETE",
+    "invalid": 422
+  },
+  "sqlite_integrity": "ok",
+  "sqlite_foreign_key_errors": 0,
+  "python_tests": 17,
+  "wheel": {
+    "installed": true,
+    "today": 58,
+    "fair_odds": [
+      2.0,
+      4.0,
+      4.0
+    ],
+    "cli": true
+  },
+  "android": {
+    "signature": "development",
+    "emulator": "WAE003 x86_64",
+    "startup": "cold",
+    "cached_today": 58,
+    "observed_tomorrow": 62,
+    "detail": "forecast and observed market sections",
+    "direct_source": "unavailable",
+    "physical_device": "not tested"
+  },
+  "windows": {
+    "portable": "launch, refresh, detail and clean close",
+    "installer": "install, launch, refresh, detail, close and isolated uninstall",
+    "fallback": {
+      "cached_rows": 1648,
+      "diagnostic": "XAMPP unavailable · Portable SQLite cache"
+    }
+  },
+  "screenshots": "docs/screenshots/xampp-b2"
+}
