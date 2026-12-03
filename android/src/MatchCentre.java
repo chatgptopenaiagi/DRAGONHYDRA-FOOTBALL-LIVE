@@ -55,8 +55,16 @@ public final class MatchCentre extends Activity {
     void loadState() throws Exception{
         if(state!=null)return;File cache=new File(getFilesDir(),"fixtures.json");
         try(FileInputStream s=new FileInputStream(cache)){state=new JSONObject(text(s,16000000));}catch(Exception e){state=new JSONObject(asset("seed.json"));}
-        JSONObject settings=state.getJSONObject("settings");settings.put("timezone",java.util.TimeZone.getDefault().getID());
+        JSONArray fixtures=state.getJSONArray("fixtures");
+        for(int i=0;i<fixtures.length();i++){
+            fixtures.getJSONObject(i).put("cached",true).put("freshness","STALE");
+        }
+        JSONObject settings=state.optJSONObject("settings");
+        if(settings==null){settings=new JSONObject();state.put("settings",settings);}
+        settings.put("timezone",java.util.TimeZone.getDefault().getID());
         if(prefs().contains("settings")){JSONObject custom=new JSONObject(prefs().getString("settings","{}"));for(Iterator<String> k=custom.keys();k.hasNext();){String key=k.next();settings.put(key,custom.get(key));}}
+        int interval=settings.optInt("refresh_interval",300);
+        settings.put("refresh_interval",interval>=180 && interval<=86400?interval:300);
     }
     String network(String url,String body,String token) throws Exception{
         HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(6000);c.setReadTimeout(body==null?12000:180000);

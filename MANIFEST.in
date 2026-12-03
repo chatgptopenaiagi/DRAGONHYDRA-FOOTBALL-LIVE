@@ -1,5 +1,8 @@
 recursive-include src/dragonhydra_football_live/web *
 recursive-include src/dragonhydra_football_live/data *.json
 include src/dragonhydra_football_live/schema.sql
-recursive-include tests *.py
+recursive-include tests *.py *.php
+recursive-include xampp *.php *.sql .htaccess
+include tools/configure-xampp-db.php tools/deploy-xampp.ps1
+include docs/XAMPP-BACKEND.md docs/DATABASE-ARCHITECTURE.md
 

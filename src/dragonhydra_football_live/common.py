@@ -12,7 +12,7 @@ from .donor.contracts import fingerprint, now
 from .donor.normalization import timestamp
 
 BASE = Path(__file__).parent
-VERSION = "0.1.0-beta.1"
+VERSION = "0.1.0-beta.2"
 DEFAULTS = dict(timezone=get_localzone_name() or "UTC", refresh_interval=300, theme="light", language="en", cache_mb=64,
                 disabled=[], qwen_endpoint="http://127.0.0.1:8080/v1", quick_model="", deep_model="", codex=False)
 
@@ -32,7 +32,19 @@ def database():
     finally: db.close()
 
 def settings(db):
-    return {**DEFAULTS, **{r["k"]:json.loads(r["v"]) for r in db.execute("SELECT * FROM settings")}}
+    values = DEFAULTS.copy()
+    for key, raw in db.execute("SELECT k,v FROM settings"):
+        if key in DEFAULTS:
+            try:
+                values[key] = json.loads(raw)
+            except ValueError:
+                pass
+    # Only the isolated PHP worker receives the operational settings overlay.
+    values.update(json.loads(os.environ.get("DHFL_WEB_SETTINGS", "{}")))
+    interval = values["refresh_interval"]
+    if type(interval) is not int or not 180 <= interval <= 86400:
+        values["refresh_interval"] = DEFAULTS["refresh_interval"]
+    return values
 
 def day_bounds(view,zone="UTC",at=None):
     local=(at or datetime.now(UTC)).astimezone(ZoneInfo(zone))

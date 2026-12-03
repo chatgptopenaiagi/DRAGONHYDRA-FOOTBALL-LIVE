@@ -10,16 +10,16 @@ def public(url,accept):
 def sha(file):
     with file.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def main():
-    p=argparse.ArgumentParser();p.add_argument("dest",type=Path);p.add_argument("--receipt",type=Path,required=True);a=p.parse_args()
-    root=Path(__file__).resolve().parents[1];m=json.loads((root/"RELEASE-MANIFEST.json").read_text());tag=m["tag"]
+    p=argparse.ArgumentParser();p.add_argument("dest",type=Path);p.add_argument("--receipt",type=Path,required=True);p.add_argument("--manifest",type=Path);p.add_argument("--packages",type=Path);a=p.parse_args()
+    root=Path(__file__).resolve().parents[1];manifest=a.manifest or root/"RELEASE-MANIFEST.json";m=json.loads(manifest.read_text());tag=m["tag"]
     with public(f"https://api.github.com/repos/{REPO}/releases/tags/{tag}","application/vnd.github+json") as r:release=json.load(r)
     assert release["prerelease"] and not release["draft"]
     assert {v["name"] for v in release["assets"]}==set(m["release_assets"])
     a.dest.mkdir(parents=True,exist_ok=True);checks=[]
     for v in release["assets"]:
         name=v["name"];assert Path(name).name==name
-        local=root/"dist"/name
-        if not local.is_file():local=root/name
+        local=(a.packages or root/"dist")/name
+        if not local.is_file():local=manifest.parent/name
         out=a.dest/name
         for attempt in range(3):
             try:

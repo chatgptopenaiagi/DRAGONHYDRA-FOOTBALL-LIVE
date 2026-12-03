@@ -2,7 +2,7 @@
 import argparse,hashlib,json,os,shutil,subprocess,sys,tempfile,time,zipfile
 from pathlib import Path
 
-OWNER='DRAGONHYDRA-Football-Live';VERSION='0.1.0-beta.1';KEY=r'Software\Microsoft\Windows\CurrentVersion\Uninstall\DRAGONHYDRA-Football-Live';ISOLATED=False;SHORTCUT='DragonHydra Football Live.lnk'
+OWNER='DRAGONHYDRA-Football-Live';VERSION='0.1.0-beta.2';KEY=r'Software\Microsoft\Windows\CurrentVersion\Uninstall\DRAGONHYDRA-Football-Live';ISOLATED=False;SHORTCUT='DragonHydra Football Live.lnk'
 
 def registration_scope(target,isolated=False):
     global KEY,ISOLATED,SHORTCUT

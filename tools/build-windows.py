@@ -1,6 +1,6 @@
 from pathlib import Path
-import hashlib,json,shutil,subprocess,sys,zipfile
-ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/"dist";WORK=ROOT/".work/windows";NAME="DragonHydraFootballLive";prefix="DRAGONHYDRA-Football-Live-0.1.0-beta.1-windows-x64-"
+import hashlib,json,os,shutil,subprocess,sys,zipfile
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get("DHFL_DIST",ROOT/"dist"));WORK=ROOT/".work/windows";NAME="DragonHydraFootballLive";prefix="DRAGONHYDRA-Football-Live-0.1.0-beta.2-windows-x64-"
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def freeze(name,entry,extra):

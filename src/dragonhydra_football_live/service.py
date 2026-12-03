@@ -9,7 +9,7 @@ from . import get_fixture,analyze_fixture,refresh_fixture
 from .providers import SLOTS
 from .donor.contracts import atomic_json
 
-def save_settings(updates):
+def validate_settings(updates):
     for k,v in updates.items():
         if k not in DEFAULTS:raise ValueError("Unknown setting")
         if k=="timezone":ZoneInfo(v)
@@ -21,12 +21,18 @@ def save_settings(updates):
         if k=="disabled" and (not isinstance(v,list) or any(p not in SLOTS for p in v)):raise ValueError("Unknown provider")
         if k=="codex" and type(v)!=bool:raise ValueError("Expected switch")
         if k in ("quick_model","deep_model") and (not isinstance(v,str) or len(v)>150):raise ValueError("Invalid model ID")
+    return updates
+
+
+def save_settings(updates):
+    validate_settings(updates)
     with database() as db:
         for k,v in updates.items():db.execute("INSERT OR REPLACE INTO settings VALUES(?,?)",(k,json.dumps(v)))
         return settings(db)
 
 def snapshot():
     with database() as db:
+        db.execute("BEGIN IMMEDIATE")
         cfg=settings(db);sources=source_status(db)
         fixtures={v["id"]:v for view in ["month","week","live"] for v in read_fixtures(db,view)}
         tasks=[dict(r) for r in db.execute("SELECT id,actor,fixture,state,reason,finished_at FROM tasks ORDER BY created_at DESC LIMIT 12")]
@@ -39,7 +45,17 @@ def snapshot():
         if seed.exists():
             for v in json.loads(seed.read_text(encoding="utf8"))["fixtures"]:
                 v["freshness"]="STALE";v["cached"]=True;fixtures[v["id"]]=v
-    return dict(refreshing=refreshing,version=VERSION,commit=(BASE/"data/build.json").read_text().strip().strip('"') if (BASE/"data/build.json").exists() else "development",generated=now(),last_refresh=max((s["last_success"] for s in sources if s.get("last_success")),default=None),settings=cfg,providers=sources,fixtures=list(fixtures.values()),ai=health(cfg),tasks=tasks,validations=validations,storage_bytes=(home()/"football.sqlite3").stat().st_size)
+    counts = {}
+    for view in ("today","tomorrow","week","month"):
+        lower, upper = day_bounds(view,cfg["timezone"])
+        counts[view] = sum(lower <= f["event_at"] < upper for f in fixtures.values())
+    counts["live"] = sum(f.get("freshness")=="LIVE" and not f.get("cached") for f in fixtures.values())
+    build_file = BASE/"data/build.json"
+    build_ref = json.loads(build_file.read_text()) if build_file.is_file() else None
+    commit = build_ref if isinstance(build_ref,str) and re.fullmatch(r"[0-9a-f]{40,64}",build_ref) else None
+    return dict(schema_version="1", status="READY", server_time_utc=now(), football=counts,
+                backend=dict(apache="NOT_USED",php="NOT_USED",mariadb="NOT_USED",sqlite="READY"),
+                refreshing=refreshing,version=VERSION,commit=commit,generated=now(),last_refresh=max((s["last_success"] for s in sources if s.get("last_success")),default=None),settings=cfg,providers=sources,fixtures=list(fixtures.values()),ai=health(cfg),tasks=tasks,validations=validations,storage_bytes=(home()/"football.sqlite3").stat().st_size)
 def action(data):
     op=data.get("op")
     if op=="settings":return save_settings(data["values"])

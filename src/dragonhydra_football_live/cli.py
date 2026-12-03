@@ -1,7 +1,7 @@
 import argparse,json,sys
 from . import *
 from .common import database,now
-from .service import snapshot,action
+from .service import snapshot,action,validate_settings
 from .server import make_server,desktop
 
 def main(argv=None):
@@ -34,7 +34,11 @@ def main(argv=None):
         if c in ("live","today","tomorrow","week","month"):
             with database() as db:result=read_fixtures(db,c)
         elif c=="bridge":
-            req=json.load(sys.stdin);result=action(req) if req else snapshot()
+            req=json.load(sys.stdin)
+            if req.get("op")=="validate_settings":
+                result=validate_settings(req["values"])
+            else:
+                result=action(req) if req else snapshot()
         elif c=="refresh":result=refresh_fixture(a.fixture) if a.fixture else refresh(a.provider)
         elif c=="snapshot":result=snapshot()
         elif c=="ai":result=analyze_fixture(a.id,a.role)

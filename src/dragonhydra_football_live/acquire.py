@@ -36,6 +36,9 @@ def refresh(provider=None,day=None):
             lease=db.execute("SELECT expires FROM leases WHERE name=?",("acquisition",)).fetchone()
             if lease and lease[0]>time.time():return {"state":"RUNNING","providers":[]}
             db.execute("INSERT OR REPLACE INTO leases VALUES(?,?,?)",("acquisition",owner,time.time()+900))
+        with database() as db:
+            first_revision=db.execute("SELECT coalesce(max(id),0) FROM revisions").fetchone()[0]
+            first_market=db.execute("SELECT coalesce(max(id),0) FROM markets").fetchone()[0]
         outcomes=[]
         for p in ([provider] if provider else providers.SLOTS):
             if p in cfg["disabled"]:continue
@@ -95,7 +98,11 @@ def refresh(provider=None,day=None):
         for path in files:
             total+=path.stat().st_size
             if total>cfg["cache_mb"]*1048576:path.unlink(missing_ok=True)
-        return {"state":"COMPLETE","finished_at":now(),"providers":outcomes}
+        with database() as db:
+            updated=db.execute("SELECT count(DISTINCT fixture) FROM revisions WHERE id>?",(first_revision,)).fetchone()[0]
+            markets=db.execute("SELECT count(*) FROM markets WHERE id>?",(first_market,)).fetchone()[0]
+        return {"state":"COMPLETE","finished_at":now(),"providers":outcomes,
+                "fixtures_updated":updated,"market_snapshots_updated":markets}
     finally:
         try:
             with database() as db:db.execute("DELETE FROM leases WHERE name=? AND owner=?",("acquisition",owner))

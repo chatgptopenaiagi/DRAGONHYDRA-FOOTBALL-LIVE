@@ -1,6 +1,8 @@
 # Windows
 
-Unpack the portable ZIP and open DragonHydraFootballLive.exe. Alternatively install the per-user setup and use the Start menu. The app opens the default browser at its own ephemeral loopback port. Closing the control window shuts down that backend. Data defaults to the user’s DragonHydraFootballLive application-data folder. Set DHFL_HOME to use a different database and capture directory.
+Unpack the portable ZIP and open DragonHydraFootballLive.exe, or install the per-user setup and use the Start menu. The launcher opens Today in the default browser and shows which backend was selected. It checks the local XAMPP Match Centre first. On a machine without the bridge it opens its own loopback backend, where previously acquired SQLite fixtures and the bundled fixture cache are available with freshness labels.
 
-The installer checks the internal payload hash and file manifest, refuses unowned installation directories and preserves user data. No administrator rights, GPU, model or server registration is required. The Windows artifacts use PyInstaller and are unsigned.
+Set `DHFL_HOME` for a portable data location. Set `DHFL_XAMPP_ROOT` or `DHFL_APACHE_PORT` to change shared-backend discovery. Closing the launcher stops its own backend. Shared XAMPP services have their normal independent lifetime. [XAMPP setup and fallback](XAMPP-BACKEND.md)
+
+The installer checks the internal payload hash and file manifest, refuses unowned installation directories and preserves user data. The Windows packages are unsigned. Installing the desktop is per-user. Provisioning a shared MariaDB schema uses separate operator credentials.
 
