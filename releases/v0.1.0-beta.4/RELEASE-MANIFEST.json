@@ -1,0 +1,25 @@
+{
+  "tag": "v0.1.0-beta.4",
+  "implementation_commit": "d26ae502aeb55935fda209de276d6226fbf71118",
+  "branch": "feature/cognitive-browser-shell",
+  "baseline": "v0.1.0-beta.3",
+  "status": "LOCAL_ACCEPTANCE_PASSED",
+  "release_assets": [
+    "dhfl-runtime.exe",
+    "dhflruntime.aar",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.4-android-complete.apk",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.4-complete-offline-pack.zip",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.4-python-offline.zip",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.4-windows-x64-portable.zip",
+    "DRAGONHYDRA-Football-Live-0.1.0-beta.4-windows-x64-setup.exe",
+    "dragonhydra_football_live-0.1.0b4-py3-none-any.whl",
+    "dragonhydra_football_live-0.1.0b4.tar.gz",
+    "SHA256SUMS.txt"
+  ],
+  "limitations": [
+    "Qwen Quick (4B) was offline. Qwen Deep (30B) returned a fixture interpretation. Its text transposed draw and away percentages in one acceptance example. The forecast table retained the original labeled probabilities.",
+    "The local Codex app-server reported AUTH_REQUIRED for the isolated desktop profile. The packaged adapter completed a streamed turn against a deterministic loopback test provider. Live account-backed model generation was not exercised.",
+    "Android is development-signed. x86_64 emulator verified, physical device and physical Wi-Fi pairing untested. The Windows installer is unsigned.",
+    "The desktop browser permits each configured HTTPS origin. Websites depending on other hosts or rejecting access can have partial content or be unavailable."
+  ]
+}

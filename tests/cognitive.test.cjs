@@ -30,3 +30,27 @@ test('offline CLI and bounded interruption',async()=>{
     await r.interrupt();assert.deepEqual(call,{method:'turn/interrupt',params:{threadId:'fixture-thread',turnId:'fixture-turn'}});
   }finally{for(const key of ['DHFL_CODEX_EXE','APPDATA','PATH']){if(previous[key]===undefined)delete process.env[key];else process.env[key]=previous[key];}}
 });
+
+test('review requires a tool-free profile and starts an ephemeral evidence-only turn',async()=>{
+  const r=new Review('.',()=>{});
+  r.connect=async()=>{r.panel.connection='READY';};
+  const methods=[];
+  r.call=async(method,params)=>{
+    methods.push([method,params]);
+    if(method==='mcpServerStatus/list')return {data:[]};
+    if(method==='thread/start')return {thread:{id:'t'}};
+    if(method==='turn/start')return {turn:{id:'1'}};
+    throw Error('Unexpected protocol method');
+  };
+  try{
+    await r.start({id:'fixture',evidence:[{provider:'example'}]});
+    assert.deepEqual(methods.map(v=>v[0]),['mcpServerStatus/list','thread/start','turn/start']);
+    assert.equal(methods[1][1].ephemeral,true);assert.equal(methods[1][1].approvalPolicy,'never');
+    assert.deepEqual(methods[2][1].sandboxPolicy,{type:'readOnly',networkAccess:false});
+    assert.equal(JSON.parse(methods[2][1].input[0].text).id,'fixture');
+    r.receive({method:'turn/completed',params:{threadId:'t',turn:{status:'completed'}}});
+    r.call=async method=>{assert.equal(method,'mcpServerStatus/list');return {data:[{name:'untrusted'}]};};
+    await r.start({id:'fixture'});
+    assert.equal(r.panel.state,'FAILED');
+  }finally{r.stop();}
+});

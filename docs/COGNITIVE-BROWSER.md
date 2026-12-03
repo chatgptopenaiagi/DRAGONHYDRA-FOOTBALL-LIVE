@@ -22,6 +22,10 @@ Select a fixture in **AI workspace**. Explain and Ask for evidence use determini
 
 Connect Codex opens an optional local app-server over stdio. Challenge submits the selected fixture's bounded evidence to an ephemeral read-only thread. Replies stream into the panel. It displays connection, thread, progress, approval status and final text. Interrupt stops the active turn. There is no engineering execution interface in the sports panel. The separate profile is the codex-profile folder under the desktop Chromium user data directory. An operator may configure an account there using the local Codex sign-in flow or supply a supported credential privately to the desktop process. AUTH_REQUIRED means the profile needs authentication. No account is required to browse fixtures.
 
+The acceptance screenshot includes a concrete disagreement. For Leyton Orient and Peterboro, DragonHydra ordered the probabilities as home 54.8%, draw 25.5% and away 19.6%. Qwen transposed the last two labels in its explanation. The displayed forecast keeps its original values. Read the labeled H / D / A figures when using the forecast.
+
+![A Qwen interpretation alongside the source forecast and Codex connection state](screenshots/cognitive-b4/ai-workspace.png)
+
 ## Interfaces and platforms
 
 The versioned PHP resources are listed in [OpenAPI 3.1](../xampp/api/v1/openapi.json). With the default XAMPP deployment the document is served at `/dragonhydra-football-live/api/v1/openapi.json`. The events endpoint sends bounded runtime changes and supports Last-Event-ID. Health includes the browser's version, renderer health, active window count and cognitive subsystem availability. A browser-health report expires if the desktop stops reporting.

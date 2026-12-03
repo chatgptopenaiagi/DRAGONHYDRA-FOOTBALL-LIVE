@@ -59,9 +59,13 @@ def exercise(app,output,kind,offline=False,missing=False):
         probe=subprocess.Popen([chromium,"--remote-debugging-address=127.0.0.1","--remote-debugging-port=0","--user-data-dir="+str(profile)],
                                env=test_env,cwd=chromium.parent,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         port=wait_for(lambda:(profile/"DevToolsActivePort").read_text().splitlines()[0])
+        def landing_target():
+            with urlopen("http://127.0.0.1:"+port+"/json/list",timeout=3) as reply:
+                return next((t for t in json.load(reply) if t["type"]=="page" and t["url"] in (base,landing)),None)
+        wait_for(landing_target,60)
         with sync_playwright() as pw:
             browser=pw.chromium.connect_over_cdp("http://127.0.0.1:"+port)
-            context=browser.contexts[0];page=context.pages[0] if context.pages else context.wait_for_event("page",timeout=60000)
+            page=next(p for c in browser.contexts for p in c.pages if p.url in (base,landing));context=page.context
             errors=[];page.on("pageerror",lambda err:errors.append(str(err)))
             page.wait_for_selector(".match",timeout=90000)
             assert page.url==(base if offline else landing),(page.url,base,landing)
