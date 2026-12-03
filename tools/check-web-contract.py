@@ -15,6 +15,10 @@ def run(browser, url):
     page = browser.new_page()
     page.on("pageerror", lambda error: errors.append(str(error)))
     pending = []
+    page.route("**/bridge.php?view=runtime*", lambda route: route.fulfill(json={
+        "schema_version": 1, "kind": "snapshot", "revision": 1, "health": "DEGRADED",
+        "mode": "LOCAL_CACHE", "platform": "windows", "components": {}
+    }))
     page.route("**/bridge.php", lambda route: pending.append(route))
     page.goto(url, wait_until="domcontentloaded")
     page.locator('#nav [data-view=system]').click()

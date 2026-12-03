@@ -22,13 +22,27 @@ if ($method==='POST') {
     $raw=file_get_contents('php://input',false,null,0,8193);
     $request=json_decode($raw,true);
     if (strlen($raw)>8192 || !is_array($request) ||
-        !in_array($request['op'] ?? null,['refresh','settings','ai','compare','movement','simulate'],true))
+        !in_array($request['op'] ?? null,['refresh','settings','ai','compare','movement','simulate','runtime'],true))
         rejectRequest(400,'Invalid football operation');
 }
 require __DIR__.'/local-config.php';
 set_time_limit(300);
 
 try {
+    if (($_GET['view'] ?? '')==='runtime' || ($request['op'] ?? '')==='runtime') {
+        if (!isset($runtimeExe) || !is_file($runtimeExe)) rejectRequest(503,'Native runtime unavailable');
+        $verb=$method==='GET'?'sample':($request['probe'] ?? '');
+        if (!in_array($verb,['sample','diagnose','verify'],true)) rejectRequest(400,'Runtime check unavailable');
+        $args=[$runtimeExe,$verb,'--since',(string)(int)($_GET['since'] ?? -1)];
+        if (($_GET['offline'] ?? '')==='1' || ($request['offline'] ?? false)===true) $args[]='--offline';
+        $env=getenv(); $env['DHFL_HOME']=$state; $env['DHFL_XAMPP_ROOT']=dirname(__DIR__,2);
+        $env['DHFL_APACHE_PORT']=(string)(int)$_SERVER['SERVER_PORT'];
+        $p=proc_open($args,[['file','NUL','r'],['pipe','w'],['file','NUL','a']],$pipes,null,$env,['bypass_shell'=>true]);
+        if (!is_resource($p)) rejectRequest(503,'Runtime unavailable');
+        $out=stream_get_contents($pipes[1],262144);fclose($pipes[1]);
+        if (proc_close($p)!==0) rejectRequest(503,'Runtime check unavailable');
+        echo encode(unpackJson($out));return;
+    }
     $db=null; $sqlite=null;
     $apache=str_starts_with($_SERVER['SERVER_SOFTWARE'] ?? '','Apache/') ? 'READY' : 'NOT_USED';
     $health=['apache'=>$apache,'php'=>'READY','php_version'=>PHP_VERSION,'mariadb'=>'UNAVAILABLE','sqlite'=>'UNAVAILABLE'];
@@ -50,6 +64,10 @@ try {
         }
     } catch (Throwable $e) {$sqlite=null;}
     if ($method==='GET') {
+        if (($_GET['view'] ?? '')==='offline') {
+            $health['mariadb']='NOT_USED';
+            echo encode(bootstrap(null,$health['sqlite']==='READY',$health));return;
+        }
         echo encode(getView(bootstrap($db,$health['sqlite']==='READY',$health),$_GET['view'] ?? 'bootstrap'));
     } else {
         if ($health['sqlite']!=='READY') rejectRequest(503,'Football evidence unavailable');

@@ -4,5 +4,6 @@ include src/dragonhydra_football_live/schema.sql
 recursive-include tests *.py *.php
 recursive-include xampp *.php *.sql .htaccess
 include tools/configure-xampp-db.php tools/deploy-xampp.ps1
-include docs/XAMPP-BACKEND.md docs/DATABASE-ARCHITECTURE.md
+include docs/XAMPP-BACKEND.md docs/DATABASE-ARCHITECTURE.md docs/LIVING-RUNTIME.md docs/GO-RUNTIME.md docs/PORTABLE-RUNTIME.md docs/ANDROID-RUNTIME.md docs/XAMPP-GUARDIAN.md
+include RUNTIME-MANIFEST.json
 

@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib,json,os,shutil,subprocess,sys,zipfile
-ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get("DHFL_DIST",ROOT/"dist"));WORK=ROOT/".work/windows";NAME="DragonHydraFootballLive";prefix="DRAGONHYDRA-Football-Live-0.1.0-beta.2-windows-x64-"
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get("DHFL_DIST",ROOT/"dist"));WORK=ROOT/".work/windows";NAME="DragonHydraFootballLive";prefix="DRAGONHYDRA-Football-Live-0.1.0-beta.3-windows-x64-"
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def freeze(name,entry,extra):
@@ -12,11 +12,15 @@ def main():
     from tkinter import Tcl
     Tcl().eval("info patchlevel")
     OUT.mkdir(exist_ok=True);WORK.mkdir(parents=True,exist_ok=True)
-    exe=freeze(NAME,ROOT/"windows/launcher.py",["--collect-all","dragonhydra_football_live","--collect-data","tzdata"])
+    exe=freeze(NAME,ROOT/"windows/launcher.py",["--collect-submodules","dragonhydra_football_live","--collect-data","dragonhydra_football_live","--collect-data","tzdata"])
     assets=WORK/"installer_payload";assets.mkdir(exist_ok=True)
+    runtime=WORK/"dhfl-runtime.exe"
+    subprocess.run(["go","build","-buildvcs=false","-trimpath","-ldflags=-s -w","-o",str(runtime),"./cmd/dhfl-runtime"],cwd=ROOT,check=True)
     archive=OUT/(prefix+"portable.zip")
     with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED) as z:
-        z.write(exe,NAME+"/"+exe.name);z.writestr(NAME+"/FILES-SHA256.json",json.dumps({exe.name:sha(exe)}))
+        inputs=[exe,runtime,ROOT/"RUNTIME-MANIFEST.json"]
+        for f in inputs:z.write(f,NAME+"/"+f.name)
+        z.writestr(NAME+"/FILES-SHA256.json",json.dumps({f.name:sha(f) for f in inputs}))
     shutil.copyfile(archive,assets/"portable.zip");(assets/"portable.sha256").write_text(sha(archive))
     setup=freeze("DHFLSetup",ROOT/"windows/installer.py",["--add-data",str(assets)+";installer_payload"])
     shutil.copyfile(setup,OUT/(prefix+"setup.exe"))

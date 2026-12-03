@@ -10,12 +10,16 @@ def main(argv=None):
     for c in ("fixture","odds","ai"):
         q=subs.add_parser(c);q.add_argument("id")
         if c=="ai":q.add_argument("--role",choices=["quick","deep","codex"],default="quick")
+    q=subs.add_parser("runtime");q.add_argument("operation",choices=["diagnose","verify","sample","start","repair"],default="diagnose",nargs="?")
     q=subs.add_parser("refresh");q.add_argument("--provider");q.add_argument("--fixture")
     q=subs.add_parser("serve");q.add_argument("--port",type=int,default=18461)
     q=subs.add_parser("companion");q.add_argument("--bind",required=True);q.add_argument("--port",type=int,default=18462);q.add_argument("--cert",required=True);q.add_argument("--key",required=True)
     q=subs.add_parser("cancel");q.add_argument("id")
     q=subs.add_parser("import-review");q.add_argument("file")
     a=p.parse_args(argv);c=a.cmd
+    if c=="runtime":
+        from .living import LivingRuntime
+        print(json.dumps(LivingRuntime().request(a.operation)));return
     if c=="cancel":
         with database() as db:
             changed=db.execute("UPDATE tasks SET state=?,finished_at=?,reason=? WHERE id=? AND state IN (?,?,?)",("CANCELLED",now(),"OWNER_CANCELLED",a.id,"CREATED","READY","BLOCKED")).rowcount

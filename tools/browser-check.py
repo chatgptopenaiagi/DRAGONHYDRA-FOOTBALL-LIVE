@@ -54,7 +54,16 @@ def verify(browser, url, out):
             if "dragonhydra-football-live/" in url:
                 health=page.evaluate("S.backend")
                 assert all(health[k]=="READY" for k in ("apache","php","mariadb","sqlite")),health
+            expect(page.locator("#living-runtime")).to_contain_text("EXISTING_XAMPP",timeout=35000)
+            expect(page.locator("#living-runtime")).to_contain_text("EXPECTED_OWNER")
             page.screenshot(path=out/"backend.png")
+            page.get_by_role("button",name="Use offline mode").click()
+            expect(page.locator("#living-runtime")).to_contain_text("LOCAL_OFFLINE",timeout=35000)
+            page.wait_for_function("S.status==='DEGRADED'",timeout=35000)
+            page.get_by_role("button",name="Retry connection").click()
+            expect(page.locator("#living-runtime")).to_contain_text("EXISTING_XAMPP",timeout=35000)
+            page.wait_for_function("S.status==='READY'",timeout=35000)
+            checks.append("Runtime offline and recovery")
         checks.append(view)
     assert page.locator("#detail .odds").count()>=2
     expect(page.locator("#detail")).to_contain_text("Normalized")

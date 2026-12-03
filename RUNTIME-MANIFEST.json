@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "contract_version": 1,
+  "backend_contract": "1",
+  "minimum_mariadb_schema": 1,
+  "ports": {
+    "apache": 80,
+    "mariadb": 3306,
+    "qwen": 8080
+  },
+  "modes": {
+    "windows": [
+      "EXISTING_XAMPP",
+      "PORTABLE_BACKEND",
+      "LOCAL_CACHE",
+      "LOCAL_OFFLINE"
+    ],
+    "android": [
+      "LOCAL_OFFLINE",
+      "LOCAL_CACHE",
+      "DESKTOP_CONNECTED",
+      "REMOTE_CONFIGURED"
+    ]
+  },
+  "required": [
+    "filesystem",
+    "config",
+    "football"
+  ],
+  "optional": [
+    "xampp",
+    "apache",
+    "php",
+    "mariadb",
+    "database",
+    "bridge",
+    "sqlite",
+    "network",
+    "qwen_4b",
+    "qwen_30b",
+    "codex"
+  ],
+  "discovery": [
+    "executable directory",
+    "explicit DHFL environment",
+    "private living.json",
+    "adjacent backend",
+    "XAMPP default"
+  ],
+  "ownership": {
+    "sqlite": "evidence and portable cache",
+    "database": "MariaDB operational projection"
+  },
+  "fallback": "Use the local cache with original observation times. If both stores are unavailable report FAILED."
+}

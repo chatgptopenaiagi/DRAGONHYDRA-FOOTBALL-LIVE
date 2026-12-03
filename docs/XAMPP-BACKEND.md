@@ -16,7 +16,7 @@ Use PowerShell 7, an existing XAMPP installation with PHP 8.1 or later, PDO MySQ
 & ./tools/deploy-xampp.ps1 -DocumentRoot "$XamppRoot/htdocs" -Python $RuntimePython -State $FootballState -OperationalConfig "$PrivateDirectory/operational.json"
 ```
 
-The default local HTTP and SQL ports are 80 and 3306. Set `DHFL_XAMPP_ROOT` or `DHFL_APACHE_PORT` when the desktop needs a different installation or HTTP port. The launcher probes the product bootstrap on loopback with an eight-second timeout. It opens the existing XAMPP site when available. If the probe fails it starts an application-owned loopback server and displays a portable-cache diagnostic. `DHFL_HOME` selects that portable store. Its existing evidence or packaged dated seed remains browsable. The desktop owns only its portable server and its own inference processes. Start or stop shared Apache and MariaDB through their existing XAMPP controls. Closing the desktop leaves shared services available to other applications.
+The default local HTTP and SQL ports are 80 and 3306. Set `DHFL_XAMPP_ROOT` or `DHFL_APACHE_PORT` when the desktop needs a different installation or HTTP port. The launcher uses its Go guardian and loopback gateway to reach the existing XAMPP site when available. If the probe fails it starts an application-owned loopback server and displays a portable-cache diagnostic. `DHFL_HOME` selects that portable store. Its existing evidence or packaged dated seed remains browsable. The desktop owns only its portable server and its own inference processes. Start or stop shared Apache and MariaDB through their existing XAMPP controls. Closing the desktop leaves shared services available to other applications.
 
 ## HTTP contract
 

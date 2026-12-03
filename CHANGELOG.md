@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.3
+
+Adds the shared Go Living Runtime, Windows XAMPP guardian, Android Go Mobile binding, portable SQLite cache and a JavaScript controller for diagnosis, offline operation and reconnection. [Runtime guide](docs/LIVING-RUNTIME.md)
+
 ## 0.1.0-beta.2
 
 Stabilizes first render and refresh settings in the Match Centre. Adds a MariaDB operational projection, centrally validated web settings, explicit SQLite outage handling, XAMPP discovery in the Windows launcher and stale-cache labels on Android. [Backend acceptance](docs/XAMPP-ACCEPTANCE.md)

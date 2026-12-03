@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 import time
-from urllib.request import urlopen
+from urllib.request import Request,urlopen
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -43,16 +43,38 @@ def launch(exe,state,browser,output,offline=False):
                 time.sleep(.2)
             record=json.loads(receipt.read_text()); owner=record["pid"]
             url=record["url"]
+            with urlopen(url+"runtime",timeout=30) as resp:native=json.load(resp)
+            assert native["platform"]=="windows" and native["kind"]=="snapshot"
             if offline:
+                assert native["mode"] in ("LOCAL_CACHE","LOCAL_OFFLINE")
                 with urlopen(url+"api",timeout=30) as resp: data=json.load(resp)
                 assert data["status"]=="DEGRADED" and data["football"]["live"]==0
                 assert data["fixtures"] and all(f["cached"] for f in data["fixtures"])
                 result={"cached_rows":len(data["fixtures"]),"diagnostic":record["backend"]}
             else:
+                assert native["mode"]=="EXISTING_XAMPP" and native["components"]["database"]["status"]=="READY"
                 assert record["backend"].startswith("XAMPP · READY")
                 output.mkdir(parents=True,exist_ok=True)
                 cmd=[sys.executable,str(ROOT/"tools/browser-check.py"),url,"--browser",browser,"--out",str(output)]
                 result=json.loads(subprocess.check_output(cmd,text=True,timeout=420))
+                config=state/"living.json"
+                original=config.read_bytes() if config.exists() else None
+                def check_mode(expected):
+                    request=Request(url+"runtime",data=b'{"op":"diagnose"}',headers={"X-DHFL-Action":"1","Content-Type":"application/json"})
+                    with urlopen(request,timeout=35) as response: assert json.load(response)["mode"]==expected
+                try:
+                    with socket.socket() as other:
+                        other.bind(("127.0.0.1",0));other.listen()
+                        config.write_text(json.dumps({"http_port":other.getsockname()[1]}))
+                        check_mode("LOCAL_CACHE")
+                        with urlopen(url+"api",timeout=30) as response: cached=json.load(response)
+                        assert cached["status"]=="DEGRADED" and all(f["cached"] for f in cached["fixtures"])
+                finally:
+                    if original is None:config.unlink(missing_ok=True)
+                    else:config.write_bytes(original)
+                check_mode("EXISTING_XAMPP")
+                with urlopen(url+"api",timeout=30) as response:assert json.load(response)["status"]=="READY"
+                result["gateway_failover_and_recovery"]=True
         finally:
             if owner is not None: close_window(owner)
             try: process.wait(timeout=30)
@@ -70,10 +92,10 @@ def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("packages",type=Path);parser.add_argument("--browser",required=True)
     parser.add_argument("--out",required=True,type=Path);args=parser.parse_args()
-    packages=args.packages.resolve(); setup=next(packages.glob("*beta.2*setup.exe"))
+    packages=args.packages.resolve(); setup=next(packages.glob("*beta.3*setup.exe"))
     with tempfile.TemporaryDirectory() as directory:
         root=Path(directory);target=root/"installed"; receipt=root/"setup.json"
-        archive=next(packages.glob("*beta.2*portable.zip"))
+        archive=next(packages.glob("*beta.3*portable.zip"))
         with zipfile.ZipFile(archive) as files: files.extractall(root/"portable")
         exe=next((root/"portable").rglob("DragonHydraFootballLive.exe"))
         portable=launch(exe,root/"portable-state",args.browser,args.out/"portable")

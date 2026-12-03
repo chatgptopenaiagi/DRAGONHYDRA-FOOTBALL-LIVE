@@ -4,6 +4,10 @@ Browse today’s association football fixtures, live scores, tomorrow’s matche
 
 ![The local Match Centre with observed odds and source evidence](docs/screenshots/xampp-b2/match-centre.png)
 
+## Living Runtime
+
+The System page shows the active backend, SQLite cache, XAMPP services, network and optional AI. Windows can switch to a local cache while the Match Centre is open. Android uses the same Go runtime contract and can pair with a desktop over HTTPS. [Runtime guide](docs/LIVING-RUNTIME.md) · [System page screenshot](docs/screenshots/living-b3/runtime-system.png)
+
 ## Run it
 
 - **Windows** — unpack the portable ZIP and open **DragonHydraFootballLive.exe**, or run the per-user setup. The desktop window opens the match centre and shows XAMPP health or starts its portable SQLite backend.

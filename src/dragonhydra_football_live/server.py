@@ -1,6 +1,7 @@
 import json,os,threading
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs,urlsplit
+from .living import LivingRuntime
 from .common import BASE
 from .service import action,snapshot
 
@@ -19,10 +20,26 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if not self.allowed():return self.reply({"error":"Local host required"},status=403)
         path=urlsplit(self.path).path
+        runtime=getattr(self.server,"runtime",None)
+        query=parse_qs(urlsplit(self.path).query)
+        offline=query.get("offline")==["1"]
+        if path=="/runtime":
+            try:return self.reply((runtime or LivingRuntime()).request(since=int(query.get("since",["-1"])[0]),offline=offline))
+            except (OSError,ValueError,RuntimeError):return self.reply({"error":"Runtime unavailable"},status=503)
         if path=="/api":
             try:
+                fallback=offline
+                if runtime and not offline:
+                    try:
+                        if runtime.shared():
+                            shared=runtime.bridge()
+                            self.server.cached_only=True
+                            return self.reply(shared)
+                    except (ValueError,OSError,RuntimeError):
+                        self.server.cached_only=True
+                    fallback=self.server.cached_only
                 data=snapshot()
-                if getattr(self.server,"cached_only",False):
+                if fallback or getattr(self.server,"cached_only",False):
                     data["status"]="DEGRADED"
                     data["backend"].update(apache="UNAVAILABLE",php="UNAVAILABLE",mariadb="UNKNOWN")
                     data["football"]["live"]=0
@@ -30,16 +47,22 @@ class Handler(BaseHTTPRequestHandler):
                         fixture.update(cached=True,freshness="STALE")
                 return self.reply(data)
             except Exception:return self.reply({"error":"Fixture service unavailable"},status=503)
-        files={"/":("index.html","text/html; charset=utf-8"),"/index.html":("index.html","text/html; charset=utf-8"),"/app.js":("app.js","application/javascript"),"/style.css":("style.css","text/css")}
+        files={"/":("index.html","text/html; charset=utf-8"),"/index.html":("index.html","text/html; charset=utf-8"),"/app.js":("app.js","application/javascript"),"/runtime.js":("runtime.js","application/javascript"),"/favicon.ico":("favicon.ico","image/x-icon"),"/style.css":("style.css","text/css")}
         if path not in files:return self.reply({"error":"Unknown resource"},status=404)
         name,mime=files[path];return self.reply((BASE/"web"/name).read_bytes(),mime)
     def do_POST(self):
         origin=self.headers.get("Origin")
-        if not self.allowed() or self.path!="/api" or self.headers.get("X-DHFL-Action")!="1" or (origin and origin!="http://"+self.headers["Host"]):return self.reply({"error":"Local action required"},status=403)
+        if not self.allowed() or self.path not in ("/api","/runtime") or self.headers.get("X-DHFL-Action")!="1" or (origin and origin!="http://"+self.headers["Host"]):return self.reply({"error":"Local action required"},status=403)
         try:
             size=int(self.headers.get("Content-Length",0))
             if not 0<size<8192:raise ValueError()
             request=json.loads(self.rfile.read(size))
+            runtime=getattr(self.server,"runtime",None)
+            if self.path=="/runtime":
+                verb=request.get("op")
+                if verb not in ("diagnose","verify","start"):raise ValueError("Unknown runtime operation")
+                return self.reply((runtime or LivingRuntime()).request(verb,offline=request.get("offline") is True))
+            if runtime and runtime.shared():return self.reply(runtime.bridge(request))
             receipt=action(request)
             if request.get("op")=="refresh" and receipt.get("state")=="COMPLETE":
                 result=receipt.get("result")
@@ -86,12 +109,26 @@ def desktop():
     import webbrowser
     from .common import home
     from .donor.contracts import atomic_json
-    url,diagnostic=xampp_backend()
-    server=None
-    if url is None:
-        server=make_server();server.cached_only=True
-        threading.Thread(target=server.serve_forever,daemon=True).start()
-        url=f"http://127.0.0.1:{server.server_port}/"
+    from .common import database
+    from pathlib import Path
+    import sys
+    root=Path(sys.executable).resolve().parent
+    if getattr(sys,"frozen",False) and not (root/"INSTALLATION.json").exists():
+        os.environ.setdefault("DHFL_HOME",str(root/"state"))
+    runtime=LivingRuntime()
+    import sqlite3
+    try:
+        with database():pass
+    except (sqlite3.Error,OSError):
+        pass
+    try: state=runtime.start()
+    except (RuntimeError,OSError,ValueError):
+        state={"mode":"LOCAL_CACHE","health":"DEGRADED"}
+    shared=state["mode"] in ("EXISTING_XAMPP","PORTABLE_BACKEND")
+    diagnostic=("XAMPP · "+state["health"]) if shared else "Portable SQLite cache · "+state["health"]
+    server=make_server();server.runtime=runtime;server.cached_only=True
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    url=f"http://127.0.0.1:{server.server_port}/"
     receipt=home()/"desktop.json";atomic_json(receipt,{"pid":os.getpid(),"url":url,"backend":diagnostic})
     app=tk.Tk();app.title("DragonHydra Football Live");app.geometry("425x185")
     panel=ttk.Frame(app,padding=20);panel.pack(fill="both",expand=True)
@@ -102,7 +139,7 @@ def desktop():
         from .agents import stop_owned
         if server:
             server.shutdown(); server.server_close()
-        stop_owned();receipt.unlink(missing_ok=True);app.destroy()
+        runtime.close();stop_owned();receipt.unlink(missing_ok=True);app.destroy()
     ttk.Button(panel,text="Close match centre",command=stop).pack(anchor="w",pady=4)
     app.protocol("WM_DELETE_WINDOW",stop)
     if not os.getenv("DHFL_SUPPRESS_BROWSER"):app.after(150,lambda:webbrowser.open(url))

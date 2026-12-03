@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$DocumentRoot,[Parameter(Mandatory)][string]$Python,[Parameter(Mandatory)][string]$State,[string]$OperationalConfig=(Join-Path $env:ProgramData 'DragonHydraFootballLive/private/operational.json'))
+param([Parameter(Mandatory)][string]$DocumentRoot,[Parameter(Mandatory)][string]$Python,[Parameter(Mandatory)][string]$State,[string]$RuntimeExe,[string]$OperationalConfig=(Join-Path $env:ProgramData 'DragonHydraFootballLive/private/operational.json'))
 $ErrorActionPreference='Stop'
 $project=(Resolve-Path "$PSScriptRoot/..").Path
 $web=Join-Path (Resolve-Path $DocumentRoot) 'dragonhydra-football-live'
@@ -11,6 +11,7 @@ Copy-Item "$project/src/dragonhydra_football_live/web/*" $web
 Copy-Item -LiteralPath "$project/xampp/bridge.php","$project/xampp/operational.php","$project/xampp/backend.php","$project/xampp/.htaccess" -Destination $web -Force
 function PhpString($value) { "'" + $value.Replace('\','/').Replace("'","\'") + "'" }
 $config='<?php $python='+(PhpString (Resolve-Path $Python).Path)+'; $state='+(PhpString ([IO.Path]::GetFullPath($State)))+'; $operationalConfig='+(PhpString ([IO.Path]::GetFullPath($OperationalConfig)))+';'
+if($RuntimeExe){$config+=' $runtimeExe='+(PhpString (Resolve-Path -LiteralPath $RuntimeExe).Path)+';'}
 if((Test-Path "$project/.git") -and (Get-Command git -ErrorAction SilentlyContinue)){
     $revision=git -C $project rev-parse HEAD
     if($revision -match '^[0-9a-f]{40,64}$' -and !(git -C $project status --porcelain)){
