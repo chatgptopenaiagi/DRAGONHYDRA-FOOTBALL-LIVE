@@ -118,7 +118,7 @@ public final class MatchCentre extends Activity {
                 if(op.equals("ai"))return new JSONObject(network(desktop+"/api",req.toString(),prefs().getString("token","")));
                 JSONObject observed=new JSONObject(network(desktop+"/api",null,prefs().getString("token","")));
                 if(!"1".equals(observed.optString("schema_version"))||observed.optJSONArray("fixtures")==null||observed.optJSONObject("settings")==null)throw new IOException("Invalid peer snapshot");
-                state=observed;peerHealth=new JSONObject().put("backend",observed.opt("backend")).put("ai",observed.opt("ai"));pairedReachable=true;pairedAt=android.os.SystemClock.elapsedRealtime();save();return op.isEmpty()?state:new JSONObject().put("state","COMPLETE");
+                state=observed;peerHealth=new JSONObject().put("backend",observed.opt("backend")).put("ai",observed.opt("ai"));pairedReachable=true;pairedAt=android.os.SystemClock.elapsedRealtime();save();return op.isEmpty()?state:new JSONObject().put("state","COMPLETE").put("desktop_snapshot_read",true).put("http_requests",0);
             }catch(Exception e){pairedReachable=false;state.put("status","DEGRADED");if(op.equals("ai"))return new JSONObject().put("error","Desktop AI service unavailable");}
         }
         if(op.isEmpty())return state;
@@ -126,7 +126,9 @@ public final class MatchCentre extends Activity {
         if(!op.equals("refresh"))throw new IOException("Unknown operation");
         String provider=req.optString("provider","espn");if(!provider.equals("espn"))return new JSONObject().put("error","Use desktop acquisition for this source");
         JSONArray disabled=state.getJSONObject("settings").optJSONArray("disabled");if(disabled!=null)for(int i=0;i<disabled.length();i++)if(disabled.getString(i).equals("espn"))return new JSONObject().put("error","ESPN disabled");
-        MobileFeed.update(this,state,req.optString("fixture",""));state.remove("status");save();return new JSONObject().put("state","COMPLETE");
+        JSONObject result=MobileFeed.update(this,state,req.optString("fixture",""));
+        if(result.optInt("successful_acquisitions")>0)state.remove("status");
+        save();return result;
     }
     public final class Bridge{
         @JavascriptInterface public void configure(){runOnUiThread(()->onOptionsItemSelected(null));}

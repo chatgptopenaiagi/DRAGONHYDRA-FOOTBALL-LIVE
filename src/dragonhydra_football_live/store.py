@@ -43,11 +43,21 @@ def record(db,p,x,capture,seen,received):
     fid=matched["id"] if matched else ident(p,pid)
     db.execute("INSERT OR IGNORE INTO fixtures VALUES(?,?,?,?,?,?)",(fid,comp,*teams,kick,x["season"]))
     db.execute("INSERT OR IGNORE INTO identities VALUES(?,?,?)",(p,pid,fid))
+    previous=db.execute("SELECT event_at,status,score,observed_at FROM revisions WHERE fixture=? AND provider=? ORDER BY observed_at DESC,id DESC LIMIT 1",(fid,p)).fetchone()
+    if previous is None or (seen>=previous["observed_at"] and (kick,x["status"],score)!=(previous["event_at"],previous["status"],json.loads(previous["score"]))):
+        db.execute("INSERT OR IGNORE INTO observation_changes(kind,fixture,provider,capture,source_at,detected_at) VALUES('fixture',?,?,?,?,?)",(fid,p,capture,seen,received))
     db.execute("INSERT OR IGNORE INTO revisions(fixture,capture,provider,pid,event_at,status,score,observed_at,available_at,normalized_at) VALUES(?,?,?,?,?,?,?,?,?,?)",(fid,capture,p,pid,kick,x["status"],json.dumps(score),seen,received,now()))
     # Use the most recent timestamped report. Keep every provider's different kickoff in revisions.
     latest=db.execute("SELECT event_at FROM revisions WHERE fixture=? ORDER BY observed_at DESC,provider LIMIT 1",(fid,)).fetchone()
     db.execute("UPDATE fixtures SET event_at=? WHERE id=?",(latest[0],fid))
-    for book,quote,t in prices:
+    for entry,(book,quote,t) in zip(x.get("markets",()),prices):
+        prior=db.execute("SELECT prices,observed_at FROM markets WHERE fixture=? AND provider=? AND book=? ORDER BY observed_at DESC,id DESC LIMIT 1",(fid,p,book)).fetchone()
+        changed=prior is None or json.loads(prior["prices"])["prices"]!=quote["prices"]
+        if changed and (prior is None or t>=prior["observed_at"]):
+            db.execute("INSERT OR IGNORE INTO observation_changes(kind,fixture,provider,book,capture,source_at,detected_at) VALUES('market',?,?,?,?,?,?)",(fid,p,book,capture,t,received))
+        if not changed and not (len(entry)>2 and entry[2]):
+            # Re-reading an unchanged price with no independent quote clock cannot rejuvenate it.
+            continue
         db.execute("INSERT OR IGNORE INTO markets(fixture,book,provider,observed_at,capture,prices) VALUES(?,?,?,?,?,?)",(fid,book,p,t,capture,json.dumps(quote)))
     return fid
 
@@ -70,7 +80,7 @@ def read_fixtures(db,view="month",fid=None,zone=None):
       FROM revisions r JOIN captures c ON c.id=r.capture WHERE r.fixture IN ("""+selector+")) WHERE rn=1 ORDER BY observed_at DESC,provider",args):
         e=dict(rev);e.pop("rn");e["score"]=json.loads(e["score"]);items[e["fixture"]]["evidence"].append(e)
     for q in db.execute("""SELECT * FROM (SELECT m.*,row_number() OVER(PARTITION BY fixture,provider,book ORDER BY observed_at DESC,id DESC) rn FROM markets m WHERE fixture IN ("""+selector+")) WHERE rn=1 ORDER BY observed_at DESC,book",args):
-        items[q["fixture"]]["market"].append(dict(provider=q["provider"],book=q["book"],observed_at=q["observed_at"],**json.loads(q["prices"])))
+        items[q["fixture"]]["market"].append(dict(provider=q["provider"],book=q["book"],observed_at=q["observed_at"],freshness=freshness(q["observed_at"],"MARKET"),**json.loads(q["prices"])))
     result=[]
     for v in items.values():
         ev=v["evidence"]

@@ -34,6 +34,8 @@ def snapshot():
     with database() as db:
         db.execute("BEGIN IMMEDIATE")
         cfg=settings(db);sources=source_status(db)
+        acquired=db.execute("SELECT max(retrieved_at) FROM captures").fetchone()[0]
+        changes=dict(db.execute("SELECT kind,max(detected_at) FROM observation_changes GROUP BY kind"))
         fixtures={v["id"]:v for view in ["month","week","live"] for v in read_fixtures(db,view)}
         tasks=[dict(r) for r in db.execute("SELECT id,actor,fixture,state,reason,finished_at FROM tasks ORDER BY created_at DESC LIMIT 12")]
         refreshing=bool(db.execute("SELECT 1 FROM leases WHERE name=? AND expires>?",("acquisition",datetime.now(UTC).timestamp())).fetchone())
@@ -55,7 +57,7 @@ def snapshot():
     commit = build_ref if isinstance(build_ref,str) and re.fullmatch(r"[0-9a-f]{40,64}",build_ref) else None
     return dict(schema_version="1", status="READY", server_time_utc=now(), football=counts,
                 backend=dict(apache="NOT_USED",php="NOT_USED",mariadb="NOT_USED",sqlite="READY"),
-                refreshing=refreshing,version=VERSION,commit=commit,generated=now(),last_refresh=max((s["last_success"] for s in sources if s.get("last_success")),default=None),settings=cfg,providers=sources,fixtures=list(fixtures.values()),ai=health(cfg),tasks=tasks,validations=validations,storage_bytes=(home()/"football.sqlite3").stat().st_size)
+                refreshing=refreshing,version=VERSION,commit=commit,generated=now(),last_refresh=acquired,last_successful_acquisition=acquired,last_fixture_update=changes.get("fixture"),last_market_update=changes.get("market"),settings=cfg,providers=sources,fixtures=list(fixtures.values()),ai=health(cfg),tasks=tasks,validations=validations,storage_bytes=(home()/"football.sqlite3").stat().st_size)
 def action(data):
     op=data.get("op")
     if op=="settings":return save_settings(data["values"])

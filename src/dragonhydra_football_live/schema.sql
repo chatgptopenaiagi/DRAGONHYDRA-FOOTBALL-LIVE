@@ -25,3 +25,12 @@ CREATE TABLE IF NOT EXISTS cooldowns(provider TEXT PRIMARY KEY,until_utc REAL);
 CREATE TABLE IF NOT EXISTS task_events(seq INTEGER PRIMARY KEY,task TEXT,state TEXT,at TEXT);
 CREATE TRIGGER IF NOT EXISTS task_create AFTER INSERT ON tasks BEGIN INSERT INTO task_events(task,state,at) VALUES(NEW.id,NEW.state,strftime('%Y-%m-%dT%H:%M:%fZ','now')); END;
 CREATE TRIGGER IF NOT EXISTS task_transition AFTER UPDATE OF state ON tasks WHEN OLD.state!=NEW.state BEGIN INSERT INTO task_events(task,state,at) VALUES(NEW.id,NEW.state,strftime('%Y-%m-%dT%H:%M:%fZ','now')); END;
+
+CREATE TABLE IF NOT EXISTS observation_changes(
+    seq INTEGER PRIMARY KEY, kind TEXT NOT NULL, fixture TEXT NOT NULL,
+    provider TEXT NOT NULL, book TEXT NOT NULL DEFAULT '', capture TEXT NOT NULL,
+    source_at TEXT NOT NULL, detected_at TEXT NOT NULL,
+    UNIQUE(kind,fixture,provider,book,capture)
+);
+CREATE INDEX IF NOT EXISTS fixture_provider_latest ON revisions(fixture,provider,observed_at DESC,id DESC);
+CREATE INDEX IF NOT EXISTS market_provider_latest ON markets(fixture,provider,book,observed_at DESC,id DESC);

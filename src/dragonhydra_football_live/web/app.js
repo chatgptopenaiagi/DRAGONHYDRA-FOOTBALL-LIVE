@@ -47,7 +47,7 @@ function detail(f){
  const m=f.model||{},quotes=f.market||[],q=quotes[0],stamp=fresh(f);
  $("detail").innerHTML='<article class="panel"><div class="feature"><div class="micro">'+esc(f.competition)+'</div><h2>'+esc(f.home)+' <small>vs</small> '+esc(f.away)+'</h2><small>'+esc(fmt(f.event_at,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}))+' · '+esc(zone())+'<br>'+esc(new Date(f.event_at).toLocaleString())+' device local · '+esc(f.event_at)+' UTC</small></div><div class="body"><div class="statline"><strong>'+esc(f.status==="LIVE"&&stamp==="STALE"?"Last reported live":f.status)+' '+esc(f.score?.join(" – ")||"")+'</strong><span class="tag">'+esc(stamp)+'</span></div><small>Source observed '+esc(ago(f.observed_at))+'</small><h3>DragonHydra forecast</h3>'+
  (m.probabilities?'<div class="bar">'+m.probabilities.map(v=>'<i style="width:'+100*v+'%"></i>').join("")+'</div>'+table(row("Probability",m.probabilities,pc)+row("Fair odds",m.fair,num))+'<small>Pre-match · '+esc(Object.keys(m.engines).join(" + "))+'<br>Model agreement '+esc(m.agreement.toLowerCase())+' · '+esc(m.uncertainty.join(" / "))+'</small>':'<p class="muted">'+esc(m.reason||"Insufficient model inputs")+'</p>')+
- '<h3>Observed market odds</h3>'+(q?'<b>'+esc(q.book)+'</b> <small>· '+esc(ago(q.observed_at))+'</small>'+table(row("Decimal",q.prices,num)+row("Normalized",q.normalized,pc)+(q.delta?row("Model − market",q.delta,pc):""))+'<small>Overround '+pc(q.overround)+'</small><details><summary>'+quotes.length+' observed markets</summary>'+quotes.map(o=>'<p>'+esc(o.book)+' · '+esc(o.provider)+'<br>'+o.prices.map(num).join(' / ')+' · '+esc(fmt(o.observed_at))+'</p>').join("")+'</details>':'<p class="muted">Odds source unavailable for this fixture.</p>')+
+ '<h3>Observed market odds</h3>'+(q?'<b>'+esc(q.book)+'</b> <small>· '+esc((f.cached||degraded?"CACHED":fresh({observed_at:q.observed_at}))+" · "+ago(q.observed_at))+'</small>'+table(row("Decimal",q.prices,num)+row("Normalized",q.normalized,pc)+(q.delta?row("Model − market",q.delta,pc):""))+'<small>Overround '+pc(q.overround)+'</small><details><summary>'+quotes.length+' observed markets</summary>'+quotes.map(o=>'<p>'+esc(o.book)+' · '+esc(o.provider)+'<br>'+o.prices.map(num).join(' / ')+' · '+esc(fmt(o.observed_at))+'</p>').join("")+'</details>':'<p class="muted">Odds source unavailable for this fixture.</p>')+
  '<details><summary>Source evidence ('+f.evidence.length+')</summary>'+evidence(f)+'</details>'+(f.conflicts.length?'<p>Sources disagree on '+esc(f.conflicts.join(", "))+'</p>':'')+
  '<h3>Fixture analysis</h3><small>'+esc(S.ai.status)+'</small><div class="chiprow">'+["quick","deep","codex"].map((k,i)=>'<button class="smallbtn" data-ai="'+k+'">'+["Quick Qwen","Deep Qwen","Codex review"][i]+'</button>').join("")+'<button class="smallbtn" id="refreshmatch">Refresh match</button><button class="smallbtn" data-inspect="movement">Price changes</button><button class="smallbtn" data-inspect="simulate">Simulate</button><button class="smallbtn" data-inspect="compare">Compare AI</button></div><div id="answer">'+esc(lastAI)+'</div></div></article>';
 }
@@ -56,7 +56,7 @@ function render(){
  $("filters").hidden=!fixtures;$("layout").hidden=!fixtures;$("page").hidden=fixtures;
  $("health").textContent=S.providers.filter(x=>x.state==="VERIFIED").length+" sources verified";
  $("date").textContent=fmt(Date.now(),{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- const src=S.last_refresh||S.snapshot_at;$("meta").textContent="Last acquisition "+fmt(src)+" · "+zone()+" · "+S.ai.status+(degraded?" · Backend degraded · Cached fixtures":"");
+ const src=S.last_successful_acquisition||S.last_refresh||S.snapshot_at;$("meta").textContent="Last acquisition "+fmt(src)+" · Fixture changes "+fmt(S.last_fixture_update)+" · Market changes "+fmt(S.last_market_update)+" · "+zone()+" · "+S.ai.status+(degraded?" · Backend degraded · Cached fixtures":"");
  if(!fixtures){page();return}
  const source=selectedRows(true);opts("country",source.map(s=>s.country),"All countries");opts("league",source.filter(f=>!$("country").value||f.country===$("country").value).map(s=>s.competition),"All competitions");
  const rows=selectedRows();if(!rows.some(f=>f.id===selected)){selected=(rows.find(f=>f.model?.probabilities&&f.market.length)||rows[0])?.id;lastAI=""}
@@ -86,6 +86,8 @@ async function load(){
  if(!started){started=true;if(!degraded&&!S.refreshing&&(!S.last_refresh||age(S.last_refresh)>interval/1000||S.fixtures.every(f=>f.cached))){timer=setTimeout(()=>act({op:"refresh"}),1000);return}}
  timer=setTimeout(()=>{if(degraded||S.refreshing||document.hidden||busy)load();else act({op:"refresh"})},Math.max(1000,nextRefreshAt-Date.now()))}
 function refreshMessage(receipt){
+ if(receipt.desktop_snapshot_read)return "Refresh complete · Read desktop snapshot · No provider requests";
+ if(receipt.reused)return "Refresh complete · Previous acquisition receipt · No new requests";
  const result=receipt.result || receipt;
  const outcomes=Array.isArray(result)?result:[result];
  const sources=outcomes.flatMap(x=>x.providers||[]);
@@ -94,7 +96,7 @@ function refreshMessage(receipt){
  const state=outcomes.some(x=>x.state==="RUNNING")?"running":String(receipt.state||"unknown").toLowerCase();
  let text="Refresh "+state;
  if(receipt.reused) text+=" · Previous acquisition receipt";
- if(sources.length) text+=" · Sources queried "+attempts.length+" · Successful "+attempts.filter(s=>s.state==="VERIFIED").length+" · Fixtures updated "+outcomes.reduce((n,x)=>n+(x.fixtures_updated||0),0)+" · Market snapshots "+outcomes.reduce((n,x)=>n+(x.market_snapshots_updated||0),0)+" · Source failures "+failed.length;
+ if(sources.length) text+=" · HTTP requests "+attempts.reduce((n,s)=>n+s.requests,0)+" · Sources queried "+attempts.length+" · Successful "+attempts.filter(s=>s.state==="VERIFIED").length+" · Fixtures updated "+outcomes.reduce((n,x)=>n+(x.fixtures_updated||0),0)+" · Market snapshots "+outcomes.reduce((n,x)=>n+(x.market_snapshots_updated||0),0)+" · Source failures "+failed.length;
  if(receipt.duration_ms!=null) text+=" · "+(receipt.duration_ms/1000).toFixed(1)+" s";
  return text;
 }

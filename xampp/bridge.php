@@ -92,7 +92,7 @@ try {
             if ($request['op']==='refresh') {
                 locked($db,fn()=>rebuild($db));
                 $finished=$result['result']['finished_at'] ?? null;
-                if ($finished) $result['reused']=(float)(new DateTimeImmutable($finished))->format('U.u') < $begin;
+                if ($finished && !isset($result['reused'])) $result['reused']=(float)(new DateTimeImmutable($finished))->format('U.u') < $begin;
                 $result['duration_ms']=(int)round(1000*(microtime(true)-$begin));
             }
         }

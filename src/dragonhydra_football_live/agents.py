@@ -78,7 +78,9 @@ def task(actor,fixture,context,work):
         db.execute("BEGIN IMMEDIATE")
         old=db.execute("SELECT * FROM tasks WHERE id=?",(id,)).fetchone()
         if old and old["state"] in ("READY","RUNNING","COMPLETE") and not(old["state"]=="RUNNING" and age(old["started_at"])>900):
-            return {"task":id,"state":old["state"],"result":json.loads(old["payload"]) if old["payload"] else None}
+            prior={"task":id,"state":old["state"],"result":json.loads(old["payload"]) if old["payload"] else None}
+            if actor=="SOURCE_AGENT":prior["reused"]=True
+            return prior
         db.execute("INSERT OR REPLACE INTO tasks VALUES(?,?,?,?,?,?,?,?,?,?,?)",(id,actor,fixture,t,None,None,key,None,"CREATED",None,None))
         db.execute("UPDATE tasks SET state='READY' WHERE id=?",(id,))
         db.execute("UPDATE tasks SET state='RUNNING',started_at=? WHERE id=?",(now(),id))

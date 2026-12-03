@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 
 final class MobileFeed {
     static String digest(String s) throws Exception{StringBuilder b=new StringBuilder();for(byte x:MessageDigest.getInstance("SHA-256").digest(s.getBytes(StandardCharsets.UTF_8)))b.append(String.format(Locale.ROOT,"%02x",x));return b.toString();}
-    static void update(MatchCentre app,JSONObject state,String target) throws Exception{
+    static JSONObject update(MatchCentre app,JSONObject state,String target) throws Exception{
         JSONArray old=state.getJSONArray("fixtures");Map<String,JSONObject> rows=new LinkedHashMap<>(),external=new HashMap<>();
         LocalDate today=LocalDate.now(ZoneOffset.UTC),requested=null;
         for(int i=0;i<old.length();i++){JSONObject f=old.getJSONObject(i);if(f.getString("event_at").substring(0,10).compareTo(today.minusDays(35).toString())<0)continue;rows.put(f.getString("id"),f);
@@ -17,11 +17,17 @@ final class MobileFeed {
         JSONObject mappings=new JSONObject(app.asset("mobile-mapping.json")),models=new JSONObject(app.asset("models.json"));
         LocalDate start=requested==null?today:requested,end=requested==null?today.withDayOfMonth(today.lengthOfMonth()):requested;
         if(requested==null&&end.isBefore(today.plusDays(6)))end=today.plusDays(6);
-        int accepted=0,queries=0;String stamp=Instant.now().toString();
+        int accepted=0,queries=0,fetched=0,hits=0,changedMarkets=0;
+        Set<String> changedFixtures=new HashSet<>();
+        String stamp="",outcome="VERIFIED";
         for(LocalDate d=start;!d.isAfter(end);d=d.plusDays(1)){
-            String key="pull_"+d.toString();long last=app.prefs().getLong(key,0);if(System.currentTimeMillis()-last<(d.equals(today)?180000:21600000))continue;
+            String key="pull_"+d.toString();long last=app.prefs().getLong(key,0);if(System.currentTimeMillis()-last<(d.equals(today)?180000:21600000)){hits++;continue;}
             if(queries>0)Thread.sleep(1050);String url="https://site.api.espn.com/apis/site/v2/sports/soccer/all/scoreboard?dates="+d.toString().replace("-","")+"&limit=180";
-            String raw=app.network(url,null,"");JSONArray events=new JSONObject(raw).getJSONArray("events");String hash=digest(raw);queries++;
+            queries++;
+            JSONArray events;String hash;
+            try{String raw=app.network(url,null,"");events=new JSONObject(raw).getJSONArray("events");hash=digest(raw);}
+            catch(Exception err){outcome="UNAVAILABLE";break;}
+            stamp=Instant.now().toString();fetched++;
             for(int j=0;j<events.length();j++){
                 JSONObject e=events.getJSONObject(j);if(!e.optString("uid").startsWith("s:600~"))continue;
                 JSONObject c=e.getJSONArray("competitions").getJSONObject(0),h=null,a=null;JSONArray teams=c.getJSONArray("competitors");
@@ -36,6 +42,10 @@ final class MobileFeed {
                 JSONObject type=c.getJSONObject("status").getJSONObject("type");String st=type.optString("state"),status=st.equals("in")?"LIVE":st.equals("post")?"FINAL":"SCHEDULED";
                 if(type.optString("name").matches(".*(POSTPONED|CANCELED|DELAYED|ABANDONED|SUSPENDED).*"))status=type.optString("description").toUpperCase(Locale.ROOT);
                 Object score=JSONObject.NULL;if((status.equals("FINAL")||status.equals("LIVE"))&&h.optString("score").matches("\\d{1,2}")&&a.optString("score").matches("\\d{1,2}"))score=new JSONArray().put(h.getInt("score")).put(a.getInt("score"));
+                if(!f.has("status") || !status.equals(f.optString("status")) || !dt.equals(f.optString("event_at"))
+                        || !String.valueOf(score).equals(String.valueOf(f.opt("score")))){
+                    changedFixtures.add(f.getString("id"));state.put("last_fixture_update",stamp);
+                }
                 JSONObject ev=new JSONObject().put("provider","espn").put("pid",pid).put("event_at",dt).put("retrieved_at",stamp).put("observed_at",stamp).put("available_at",stamp).put("normalized_at",stamp).put("hash",hash).put("url",url).put("parser","android/1").put("score",score).put("status",status);
                 JSONArray refs=new JSONArray().put(ev),prior=f.optJSONArray("evidence");if(prior!=null)for(int z=0;z<prior.length();z++)if(!prior.getJSONObject(z).optString("provider").equals("espn"))refs.put(prior.get(z));
                 f.put("score",score).put("status",status).put("observed_at",stamp).put("event_at",dt).put("freshness","FRESH").put("cached",false).put("evidence",refs);
@@ -48,13 +58,34 @@ final class MobileFeed {
                 JSONArray odds=c.optJSONArray("odds");if(odds!=null&&odds.length()>0){try{JSONObject o=odds.getJSONObject(0),ml=o.getJSONObject("moneyline");JSONArray prices=new JSONArray(),norm=new JSONArray();double total=0;
                     for(String side:new String[]{"home","draw","away"}){int us=ml.getJSONObject(side).getJSONObject("close").getInt("odds");if(Math.abs(us)<100)throw new JSONException("price");double dec=1+(us>0?us/100.0:100.0/-us);prices.put(dec);total+=1/dec;}
                     for(int k=0;k<3;k++)norm.put(1/prices.getDouble(k)/total);
-                    JSONArray kept=new JSONArray().put(new JSONObject().put("book",o.getJSONObject("provider").getString("name")).put("provider","espn").put("prices",prices).put("normalized",norm).put("overround",total-1).put("observed_at",stamp));JSONArray previous=f.getJSONArray("market");for(int k=0;k<previous.length();k++)if(!previous.getJSONObject(k).optString("provider").equals("espn"))kept.put(previous.get(k));f.put("market",kept);
+                    String bookmaker=o.getJSONObject("provider").getString("name");
+                    JSONArray priorQuotes=f.getJSONArray("market");String quoteAt=stamp;boolean same=false;
+                    for(int k=0;k<priorQuotes.length();k++){
+                        JSONObject q=priorQuotes.getJSONObject(k);
+                        if("espn".equals(q.optString("provider"))&&bookmaker.equals(q.optString("book"))
+                            && prices.toString().equals(q.optString("prices"))){same=true;quoteAt=q.optString("observed_at",stamp);break;}
+                    }
+                    if(!same){changedMarkets++;state.put("last_market_update",stamp);}
+                    JSONArray kept=new JSONArray().put(new JSONObject().put("book",bookmaker).put("provider","espn").put("prices",prices).put("normalized",norm).put("overround",total-1).put("observed_at",quoteAt));JSONArray previous=f.getJSONArray("market");for(int k=0;k<previous.length();k++)if(!previous.getJSONObject(k).optString("provider").equals("espn"))kept.put(previous.get(k));f.put("market",kept);
                 }catch(JSONException ignored){}}
                 accepted++;
             }
-            state.put("fixtures",new JSONArray(rows.values())).put("last_refresh",stamp);app.save();app.prefs().edit().putLong(key,System.currentTimeMillis()).apply();
+            state.put("fixtures",new JSONArray(rows.values())).put("last_refresh",stamp).put("last_successful_acquisition",stamp);app.save();app.prefs().edit().putLong(key,System.currentTimeMillis()).apply();
         }
-        if(queries>0){JSONArray providers=state.getJSONArray("providers");for(int i=0;i<providers.length();i++){JSONObject p=providers.getJSONObject(i);if(p.getString("provider").equals("espn"))p.put("state","VERIFIED").put("fixtures",accepted).put("last_success",stamp);}}
+        if(queries>0){
+            JSONArray providers=state.getJSONArray("providers");
+            for(int i=0;i<providers.length();i++){
+                JSONObject p=providers.getJSONObject(i);if(!"espn".equals(p.optString("provider")))continue;
+                p.put("state",outcome).put("fixtures",accepted);
+                if(fetched>0)p.put("last_success",stamp);
+            }
+        }
+        JSONObject provider=new JSONObject().put("provider","espn").put("requests",queries).put("acquired",fetched)
+                .put("fixtures",accepted).put("cached",hits).put("state",outcome);
+        return new JSONObject().put("state","COMPLETE").put("providers",new JSONArray().put(provider))
+                .put("http_requests",queries).put("successful_acquisitions",fetched)
+                .put("fixtures_updated",changedFixtures.size()).put("market_snapshots_updated",changedMarkets)
+                .put("last_successful_acquisition",state.opt("last_successful_acquisition"));
     }
 }
 
