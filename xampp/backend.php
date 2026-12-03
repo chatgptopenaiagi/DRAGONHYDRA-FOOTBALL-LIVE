@@ -2,7 +2,7 @@
 declare(strict_types=1);
 require_once __DIR__.'/operational.php';
 
-function engine(array $request,array $settings): array {
+function engine(array $request,array $settings,bool $preserveObjects=false): array {
     global $python,$state;
     $env=getenv(); $env['DHFL_HOME']=$state; $env['DHFL_WEB_SETTINGS']=encode((object)$settings);
     $process=proc_open([$python,'-I','-m','dragonhydra_football_live.cli','bridge'],
@@ -11,6 +11,11 @@ function engine(array $request,array $settings): array {
     fwrite($io[0],encode((object)$request)); fclose($io[0]);
     $output=stream_get_contents($io[1]); fclose($io[1]);
     if (proc_close($process)!==0) throw new RuntimeException('Engine operation failed');
+    if ($preserveObjects) {
+        $object=json_decode($output,false,512,JSON_THROW_ON_ERROR);
+        if (!is_object($object) || isset($object->error)) throw new RuntimeException('Invalid engine response');
+        return (array)$object;
+    }
     $response=unpackJson($output);
     if (!is_array($response) || isset($response['error'])) throw new RuntimeException('Invalid engine response');
     return $response;

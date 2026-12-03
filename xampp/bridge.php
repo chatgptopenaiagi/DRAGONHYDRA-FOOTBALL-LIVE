@@ -14,6 +14,8 @@ if (!in_array($_SERVER['REMOTE_ADDR'] ?? '',['127.0.0.1','::1'],true) ||
     !in_array($host,['localhost','127.0.0.1','[::1]'],true)) rejectRequest(403,'Local access required');
 $method = $_SERVER['REQUEST_METHOD'];
 if (!in_array($method,['GET','POST'],true)) rejectRequest(405,'Method unavailable');
+$v1=defined('DHFL_V1_RESOURCE')?DHFL_V1_RESOURCE:null;
+if ($v1) require __DIR__.'/v1.php';
 $request = [];
 if ($method==='POST') {
     $origin=$_SERVER['HTTP_ORIGIN'] ?? '';
@@ -21,14 +23,21 @@ if ($method==='POST') {
         rejectRequest(403,'Local action required');
     $raw=file_get_contents('php://input',false,null,0,8193);
     $request=json_decode($raw,true);
+    if ($v1) {
+        if (!in_array($v1,['workspace','research','browser-health'],true) || !is_array($request)) rejectRequest(400,'Invalid API operation');
+        $request=(array)json_decode($raw,false,512,JSON_THROW_ON_ERROR);
+        $request['op']=$v1;
+    }
     if (strlen($raw)>8192 || !is_array($request) ||
-        !in_array($request['op'] ?? null,['refresh','settings','ai','compare','movement','simulate','runtime'],true))
+        !in_array($request['op'] ?? null,['refresh','settings','ai','compare','movement','simulate','runtime',...($v1?['workspace','research','browser-health']:[])],true))
         rejectRequest(400,'Invalid football operation');
 }
 require __DIR__.'/local-config.php';
 set_time_limit(300);
 
 try {
+    if ($method==='POST' && $v1) {echo encode(engine($request,[],true));return;}
+    if (in_array($v1,['runtime','events'],true)) $_GET['view']='runtime';
     if (($_GET['view'] ?? '')==='runtime' || ($request['op'] ?? '')==='runtime') {
         if (!isset($runtimeExe) || !is_file($runtimeExe)) rejectRequest(503,'Native runtime unavailable');
         $verb=$method==='GET'?'sample':($request['probe'] ?? '');
@@ -41,7 +50,15 @@ try {
         if (!is_resource($p)) rejectRequest(503,'Runtime unavailable');
         $out=stream_get_contents($pipes[1],262144);fclose($pipes[1]);
         if (proc_close($p)!==0) rejectRequest(503,'Runtime check unavailable');
-        echo encode(unpackJson($out));return;
+        $value=unpackJson($out);
+        if ($v1==='events') {
+            header('Content-Type: text/event-stream');
+            echo "retry: 15000\n";
+            $rev=(string)($value['revision']??0);
+            if ($rev!==($_SERVER['HTTP_LAST_EVENT_ID']??'')) echo 'id: '.$rev."\nevent: RUNTIME_CHANGED\ndata: ".encode(['revision'=>$rev,'health'=>$value['health']??'UNKNOWN'])."\n";
+            echo "\n";return;
+        }
+        echo encode($value);return;
     }
     $db=null; $sqlite=null;
     $apache=str_starts_with($_SERVER['SERVER_SOFTWARE'] ?? '','Apache/') ? 'READY' : 'NOT_USED';
@@ -63,6 +80,7 @@ try {
             $health['sqlite']='READY';
         }
     } catch (Throwable $e) {$sqlite=null;}
+    if ($method==='GET' && $v1) {echo encode(v1get($v1,$db,$health['sqlite']==='READY',$health));return;}
     if ($method==='GET') {
         if (($_GET['view'] ?? '')==='offline') {
             $health['mariadb']='NOT_USED';

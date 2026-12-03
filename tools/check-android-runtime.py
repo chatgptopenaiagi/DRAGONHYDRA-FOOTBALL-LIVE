@@ -58,7 +58,7 @@ def main():
                 device("shell","cmd","connectivity","airplane-mode","enable" if flight=="1" else "disable")
                 device("shell","svc","wifi","enable" if wifi in ("1","2") else "disable")
             print(json.dumps(dict(go_binding="PASS",sqlite="READY",local_cache=True,authenticated_xampp=True,
-                    system_page="DESKTOP_CONNECTED",unreachable_peer="REMOTE_CONFIGURED",airplane_mode="LOCAL_OFFLINE")))
+                    browser_slots=11,shared_ai_workspace=True,system_page="DESKTOP_CONNECTED",unreachable_peer="REMOTE_CONFIGURED",airplane_mode="LOCAL_OFFLINE")))
         finally:
             if reverse:device("reverse","--remove","tcp:"+reverse)
             proc.terminate();proc.wait(15)

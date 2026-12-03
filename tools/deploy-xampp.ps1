@@ -9,6 +9,9 @@ if(!(Test-Path -LiteralPath $dataFile -PathType Leaf)){throw 'Initialize or rest
 [IO.File]::WriteAllText("$web/.dhfl-owner",'DHFL')
 Copy-Item "$project/src/dragonhydra_football_live/web/*" $web
 Copy-Item -LiteralPath "$project/xampp/bridge.php","$project/xampp/operational.php","$project/xampp/backend.php","$project/xampp/.htaccess" -Destination $web -Force
+Copy-Item -LiteralPath "$project/xampp/v1.php" -Destination $web -Force
+[void][IO.Directory]::CreateDirectory("$web/api/v1")
+Copy-Item -LiteralPath "$project/xampp/api/v1/index.php","$project/xampp/api/v1/.htaccess","$project/xampp/api/v1/openapi.json" -Destination "$web/api/v1" -Force
 function PhpString($value) { "'" + $value.Replace('\','/').Replace("'","\'") + "'" }
 $config='<?php $python='+(PhpString (Resolve-Path $Python).Path)+'; $state='+(PhpString ([IO.Path]::GetFullPath($State)))+'; $operationalConfig='+(PhpString ([IO.Path]::GetFullPath($OperationalConfig)))+';'
 if($RuntimeExe){$config+=' $runtimeExe='+(PhpString (Resolve-Path -LiteralPath $RuntimeExe).Path)+';'}

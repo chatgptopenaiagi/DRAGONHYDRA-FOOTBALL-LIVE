@@ -1,6 +1,6 @@
 Require local
 Options -Indexes
-<FilesMatch "^(local-config|operational|backend)\.php$">
+<FilesMatch "^(local-config|operational|backend|v1)\.php$">
 Require all denied
 </FilesMatch>
 

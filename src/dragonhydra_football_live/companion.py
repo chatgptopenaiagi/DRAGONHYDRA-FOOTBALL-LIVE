@@ -10,10 +10,13 @@ def serve(bind,port,cert,key):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self,*args):pass
         def process(self,post):
-            if self.path not in (("/api",) if post else ("/api","/health")) or not hmac.compare_digest(self.headers.get("Authorization",""),"Bearer "+secret):
+            if self.path not in (("/api",) if post else ("/api","/health","/sources")) or not hmac.compare_digest(self.headers.get("Authorization",""),"Bearer "+secret):
                 self.send_error(403);return
             try:
-                if post:
+                if self.path=="/sources":
+                    from .browser_sources import workspace
+                    result=workspace({})
+                elif post:
                     size=int(self.headers.get("Content-Length","0"))
                     if not 0<size<=2048:raise ValueError()
                     data=json.loads(self.rfile.read(size))

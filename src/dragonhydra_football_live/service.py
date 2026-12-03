@@ -58,6 +58,15 @@ def snapshot():
                 refreshing=refreshing,version=VERSION,commit=commit,generated=now(),last_refresh=max((s["last_success"] for s in sources if s.get("last_success")),default=None),settings=cfg,providers=sources,fixtures=list(fixtures.values()),ai=health(cfg),tasks=tasks,validations=validations,storage_bytes=(home()/"football.sqlite3").stat().st_size)
 def action(data):
     op=data.get("op")
+    if op=="workspace":
+        from .browser_sources import workspace
+        return workspace(data)
+    if op=="research":
+        from .cognitive import research
+        return research(data)
+    if op=="browser-health":
+        from .cognitive import browser_health
+        return browser_health(data.get("value"))
     if op=="settings":return save_settings(data["values"])
     if op=="compare":
         from .reviews import compare

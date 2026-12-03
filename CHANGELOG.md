@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta.4
+
+Adds the bundled Electron desktop shell, eleven football research workspaces, the versioned PHP API and a fixture review panel for deterministic, Qwen and optional Codex analysis. [Workspace guide](docs/COGNITIVE-BROWSER.md)
+
 ## 0.1.0-beta.3
 
 Adds the shared Go Living Runtime, Windows XAMPP guardian, Android Go Mobile binding, portable SQLite cache and a JavaScript controller for diagnosis, offline operation and reconnection. [Runtime guide](docs/LIVING-RUNTIME.md)

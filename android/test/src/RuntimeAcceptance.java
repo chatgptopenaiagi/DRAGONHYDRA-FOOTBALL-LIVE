@@ -38,7 +38,8 @@ public final class RuntimeAcceptance extends Instrumentation {
                 require(init.getString("mode").equals("LOCAL_OFFLINE"),"Disconnected OS network");
                 require(request(activity,new JSONObject()).getJSONArray("fixtures").length()>0,"Offline fixtures");result.putString("network","LOCAL_OFFLINE");
             }else{
-                require(init.getString("mode").equals("LOCAL_CACHE"),"Local cache mode");
+                for(int n=0;n<30 && !init.getString("mode").equals("LOCAL_CACHE");n++){Thread.sleep(1000);init=observe(activity,false);}
+                require(init.getString("mode").equals("LOCAL_CACHE"),"Local cache mode: "+init.getString("mode"));
                 prefs.edit().putString("desktop",options.getString("peer")).putString("pin",options.getString("pin")).putString("token",options.getString("auth")).commit();
                 JSONObject snap=request(activity,new JSONObject());
                 require(snap.optString("connection_origin").equals("XAMPP") && snap.getJSONArray("fixtures").length()>0,"TLS XAMPP fixture read");
@@ -56,6 +57,15 @@ public final class RuntimeAcceptance extends Instrumentation {
                 require(observe(activity,true).getString("mode").equals("LOCAL_OFFLINE"),"Explicit offline");
                 result.putString("network","LOCAL_CACHE DESKTOP_CONNECTED REMOTE_CONFIGURED LOCAL_OFFLINE");
             }
+            String workspace="";
+            for(int n=0;n<30;n++){workspace=browser(activity,"typeof window.DHWorkspace");if(workspace.contains("object"))break;Thread.sleep(300);}
+            require(workspace.contains("object"),"Shared workspace JS loaded");
+            browser(activity,"document.querySelector('[data-view=browser]').click()");
+            for(int n=0;n<40;n++){workspace=browser(activity,"document.querySelectorAll('#page button[aria-pressed]').length");if(workspace.equals("11"))break;Thread.sleep(300);}
+            require(workspace.equals("11"),"All eleven source slots");
+            browser(activity,"document.querySelector('[data-view=workspace]').click()");
+            for(int n=0;n<40;n++){workspace=browser(activity,"document.querySelector('#page').innerText");if(workspace.contains("Forecast and interpretation"))break;Thread.sleep(300);}
+            require(workspace.contains("Forecast and interpretation"),"Fixture AI workspace");
             result.putString("runtime","PASS");finish(Activity.RESULT_OK,result);
         }catch(Throwable e){result.putString("runtime","FAIL "+e.getClass().getSimpleName()+" "+e.getMessage());finish(Activity.RESULT_CANCELED,result);}
         finally{prefs.edit().putString("desktop",peer).putString("pin",pin).putString("token",key).commit();if(activity!=null){Activity a=activity;runOnMainSync(a::finish);}}

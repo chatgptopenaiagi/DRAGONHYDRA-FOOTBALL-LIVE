@@ -21,6 +21,13 @@ func (a AndroidAdapter) Observe() living.Observation {
 	for id := range living.Graph {
 		f[id] = living.F(living.NotRequired, "DESKTOP_ONLY")
 	}
+	if browserVersion != "" {
+		for k, v := range map[string]string{"browser_engine": "Chromium WebView", "browser_version": browserVersion, "renderer_health": "READY", "source_tabs": "0"} {
+			fact := living.F(living.Ready, "ANDROID_WEBVIEW")
+			fact.Details = v
+			f[k] = fact
+		}
+	}
 	f["filesystem"] = living.F(living.Ready, "APP_PRIVATE")
 	f["config"] = living.F(living.Ready, "ANDROID_PREFERENCES")
 	f["network"] = living.F(a.network, "ANDROID_CONNECTIVITY")
@@ -74,6 +81,17 @@ func (a AndroidAdapter) Observe() living.Observation {
 
 var state living.Snapshot
 var lock sync.Mutex
+var browserVersion string
+
+// SetBrowserVersion records the Android OS WebView provider version.
+func SetBrowserVersion(version string) {
+	lock.Lock()
+	defer lock.Unlock()
+	if len(version) <= 48 {
+		browserVersion = version
+	}
+}
+
 var last living.Delta
 
 func GetRuntimeState() string {

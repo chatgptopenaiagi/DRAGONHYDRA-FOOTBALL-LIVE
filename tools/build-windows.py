@@ -1,6 +1,6 @@
 from pathlib import Path
 import hashlib,json,os,shutil,subprocess,sys,zipfile
-ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get("DHFL_DIST",ROOT/"dist"));WORK=ROOT/".work/windows";NAME="DragonHydraFootballLive";prefix="DRAGONHYDRA-Football-Live-0.1.0-beta.3-windows-x64-"
+ROOT=Path(__file__).resolve().parents[1];OUT=Path(os.environ.get("DHFL_DIST",ROOT/"dist"));WORK=ROOT/".work/b4/windows";NAME="DragonHydraFootballLive";prefix="DRAGONHYDRA-Football-Live-0.1.0-beta.4-windows-x64-"
 def sha(p):
     with p.open("rb") as f:return hashlib.file_digest(f,"sha256").hexdigest()
 def freeze(name,entry,extra):
@@ -11,7 +11,7 @@ def main():
     configure()
     from tkinter import Tcl
     Tcl().eval("info patchlevel")
-    OUT.mkdir(exist_ok=True);WORK.mkdir(parents=True,exist_ok=True)
+    OUT.mkdir(parents=True,exist_ok=True);WORK.mkdir(parents=True,exist_ok=True)
     exe=freeze(NAME,ROOT/"windows/launcher.py",["--collect-submodules","dragonhydra_football_live","--collect-data","dragonhydra_football_live","--collect-data","tzdata"])
     assets=WORK/"installer_payload";assets.mkdir(exist_ok=True)
     runtime=WORK/"dhfl-runtime.exe"
@@ -19,8 +19,15 @@ def main():
     archive=OUT/(prefix+"portable.zip")
     with zipfile.ZipFile(archive,"w",zipfile.ZIP_DEFLATED) as z:
         inputs=[exe,runtime,ROOT/"RUNTIME-MANIFEST.json"]
-        for f in inputs:z.write(f,NAME+"/"+f.name)
-        z.writestr(NAME+"/FILES-SHA256.json",json.dumps({f.name:sha(f) for f in inputs}))
+        entries={f.name:f for f in inputs}
+        electron=ROOT/"desktop/node_modules/electron/dist"
+        if not (electron/"electron.exe").is_file():raise RuntimeError("Install the locked Electron distribution first")
+        for f in electron.rglob("*"):
+            if f.is_file():entries["browser/"+f.relative_to(electron).as_posix()]=f
+        for f in [ROOT/"desktop/package.json",*sorted((ROOT/"desktop").glob("*.cjs"))]:
+            entries["browser/resources/app/"+f.name]=f
+        for name,f in entries.items():z.write(f,NAME+"/"+name)
+        z.writestr(NAME+"/FILES-SHA256.json",json.dumps({name:sha(f) for name,f in entries.items()}))
     shutil.copyfile(archive,assets/"portable.zip");(assets/"portable.sha256").write_text(sha(archive))
     setup=freeze("DHFLSetup",ROOT/"windows/installer.py",["--add-data",str(assets)+";installer_payload"])
     shutil.copyfile(setup,OUT/(prefix+"setup.exe"))

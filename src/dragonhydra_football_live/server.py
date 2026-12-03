@@ -23,6 +23,9 @@ class Handler(BaseHTTPRequestHandler):
         runtime=getattr(self.server,"runtime",None)
         query=parse_qs(urlsplit(self.path).query)
         offline=query.get("offline")==["1"]
+        if path.startswith("/api/v1/"):
+            from .api_v1 import handle
+            return handle(self)
         if path=="/runtime":
             try:return self.reply((runtime or LivingRuntime()).request(since=int(query.get("since",["-1"])[0]),offline=offline))
             except (OSError,ValueError,RuntimeError):return self.reply({"error":"Runtime unavailable"},status=503)
@@ -47,16 +50,19 @@ class Handler(BaseHTTPRequestHandler):
                         fixture.update(cached=True,freshness="STALE")
                 return self.reply(data)
             except Exception:return self.reply({"error":"Fixture service unavailable"},status=503)
-        files={"/":("index.html","text/html; charset=utf-8"),"/index.html":("index.html","text/html; charset=utf-8"),"/app.js":("app.js","application/javascript"),"/runtime.js":("runtime.js","application/javascript"),"/favicon.ico":("favicon.ico","image/x-icon"),"/style.css":("style.css","text/css")}
+        files={"/":("index.html","text/html; charset=utf-8"),"/index.html":("index.html","text/html; charset=utf-8"),"/app.js":("app.js","application/javascript"),"/workspace.js":("workspace.js","application/javascript"),"/runtime.js":("runtime.js","application/javascript"),"/favicon.ico":("favicon.ico","image/x-icon"),"/style.css":("style.css","text/css")}
         if path not in files:return self.reply({"error":"Unknown resource"},status=404)
         name,mime=files[path];return self.reply((BASE/"web"/name).read_bytes(),mime)
     def do_POST(self):
         origin=self.headers.get("Origin")
-        if not self.allowed() or self.path not in ("/api","/runtime") or self.headers.get("X-DHFL-Action")!="1" or (origin and origin!="http://"+self.headers["Host"]):return self.reply({"error":"Local action required"},status=403)
+        if not self.allowed() or (self.path not in ("/api","/runtime") and not self.path.startswith("/api/v1/")) or self.headers.get("X-DHFL-Action")!="1" or (origin and origin!="http://"+self.headers["Host"]):return self.reply({"error":"Local action required"},status=403)
         try:
             size=int(self.headers.get("Content-Length",0))
             if not 0<size<8192:raise ValueError()
             request=json.loads(self.rfile.read(size))
+            if self.path.startswith("/api/v1/"):
+                from .api_v1 import handle
+                return handle(self,request)
             runtime=getattr(self.server,"runtime",None)
             if self.path=="/runtime":
                 verb=request.get("op")
@@ -102,6 +108,7 @@ def xampp_backend():
 
 
 def desktop():
+    from .agents import stop_owned
     from .donor.tk_runtime import configure
     configure()
     import tkinter as tk
@@ -130,6 +137,23 @@ def desktop():
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url=f"http://127.0.0.1:{server.server_port}/"
     receipt=home()/"desktop.json";atomic_json(receipt,{"pid":os.getpid(),"url":url,"backend":diagnostic})
+    shell=root/"browser"/"electron.exe"
+    if shell.is_file():
+        import subprocess
+        env=dict(os.environ,DHFL_GATEWAY=url,DHFL_LANDING=f"http://localhost:{runtime.port}/dragonhydra-football-live/")
+        for name in ("ELECTRON_RUN_AS_NODE","ELECTRON_NO_SANDBOX","NODE_OPTIONS","NODE_PATH","ELECTRON_DISABLE_SECURITY_WARNINGS"):env.pop(name,None)
+        try:
+            proc=subprocess.Popen([shell,"--user-data-dir="+str(home()/"chromium")],cwd=shell.parent,env=env)
+            if proc.wait()==0:return
+        except OSError:pass
+        finally:
+            runtime.close();server.shutdown();server.server_close();stop_owned();receipt.unlink(missing_ok=True)
+        # A broken Chromium distribution can still use the portable Match Centre.
+        server=make_server();server.runtime=runtime;server.cached_only=True
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        url=f"http://127.0.0.1:{server.server_port}/"
+        atomic_json(receipt,{"pid":os.getpid(),"url":url,"backend":diagnostic+" · Chromium startup failed"})
+    diagnostic+=" · Embedded browser unavailable"
     app=tk.Tk();app.title("DragonHydra Football Live");app.geometry("425x185")
     panel=ttk.Frame(app,padding=20);panel.pack(fill="both",expand=True)
     ttk.Label(panel,text="DragonHydra Football Live",font=("Segoe UI",19,"bold")).pack(anchor="w")
