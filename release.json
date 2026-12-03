@@ -1,0 +1,79 @@
+{
+  "version": "v0.1.0-beta.5",
+  "downloads": {
+    "Windows": [
+      {
+        "label": "Setup EXE",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-setup.exe"
+      },
+      {
+        "label": "Portable ZIP",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-windows-x64-portable.zip"
+      }
+    ],
+    "Android": [
+      {
+        "label": "Development-signed APK",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-android-complete.apk"
+      }
+    ],
+    "Python": [
+      {
+        "label": "Python wheel",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/dragonhydra_football_live-0.1.0b5-py3-none-any.whl"
+      },
+      {
+        "label": "Offline installer",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-python-offline.zip"
+      },
+      {
+        "label": "Source distribution",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/dragonhydra_football_live-0.1.0b5.tar.gz"
+      }
+    ],
+    "Offline": [
+      {
+        "label": "Complete offline pack",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-complete-offline-pack.zip"
+      }
+    ],
+    "Hosting": [
+      {
+        "label": "Public web bundle",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/DRAGONHYDRA-Football-Live-0.1.0-beta.5-public-web.zip"
+      }
+    ],
+    "Verification": [
+      {
+        "label": "SHA-256",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/SHA256SUMS.txt"
+      },
+      {
+        "label": "Package manifest",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/PACKAGE-MANIFEST.json"
+      },
+      {
+        "label": "Test report",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/TEST-REPORT.json"
+      },
+      {
+        "label": "Build report",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/BUILD-REPORT.json"
+      },
+      {
+        "label": "Release manifest",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/releases/download/v0.1.0-beta.5/RELEASE-MANIFEST.json"
+      }
+    ],
+    "Source": [
+      {
+        "label": "Repository",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE"
+      },
+      {
+        "label": "Source archive",
+        "url": "https://github.com/chatgptopenaiagi/DRAGONHYDRA-FOOTBALL-LIVE/archive/refs/tags/v0.1.0-beta.5.zip"
+      }
+    ]
+  }
+}
