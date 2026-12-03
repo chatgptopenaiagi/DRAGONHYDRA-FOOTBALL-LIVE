@@ -92,7 +92,7 @@ def task(actor,fixture,context,work):
         db.execute("UPDATE tasks SET state=?,finished_at=?,output_hash=?,reason=?,payload=? WHERE id=?",(state,None if state=="READY" else now(),fingerprint(result),reason,json.dumps(result),id))
     log("agents",actor=actor,state=state,task=id)
     return {"task":id,"state":state,"result":result}
-def analyze(fid,role="quick"):
+def analyze(fid,role="quick",intent=None):
     from . import get_fixture
     if role not in ("quick","deep","codex"):raise ValueError("Unknown actor")
     f=get_fixture(fid)
@@ -100,6 +100,9 @@ def analyze(fid,role="quick"):
     refs=[{"provider":e["provider"],"id":e["pid"]} for e in f["evidence"]]
     snap={k:f[k] for k in ("id","home","away","competition","event_at","status","score","conflicts","model")}
     snap.update(market=[{k:m[k] for k in ("provider","book","prices")} for m in f["market"]],refs=refs,freshness=f["freshness"])
+    if intent:
+        from .browser_sources import fixture_sources
+        snap.update(intent=intent,browser=[{k:v for k,v in row.items() if k!="observed_at"} for row in fixture_sources(f)])
     def work(t,key):
         with database() as db:
             last=db.execute("SELECT context FROM analyses WHERE fixture=? AND actor=? ORDER BY created_at DESC LIMIT 1",(fid,role)).fetchone()

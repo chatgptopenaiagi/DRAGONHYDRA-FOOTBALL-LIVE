@@ -1,0 +1,4 @@
+Options -Indexes
+Require local
+RewriteEngine On
+RewriteRule ^([a-z-]+)/?$ index.php/$1 [END]

@@ -76,7 +76,7 @@ type Delta struct {
 	Events       []string             `json:"events"`
 }
 
-var Graph = map[string][]string{"filesystem": {}, "config": {"filesystem"}, "sqlite": {"filesystem"}, "xampp": {"config"}, "apache": {"xampp"}, "mariadb": {"xampp"}, "database": {"mariadb"}, "php": {"xampp"}, "bridge": {"apache", "php"}, "football": {"config"}, "network": {}, "qwen_4b": {"config"}, "qwen_30b": {"config"}, "codex": {"config"}}
+var Graph = map[string][]string{"filesystem": {}, "config": {"filesystem"}, "sqlite": {"filesystem"}, "xampp": {"config"}, "apache": {"xampp"}, "mariadb": {"xampp"}, "database": {"mariadb"}, "php": {"xampp"}, "bridge": {"apache", "php"}, "football": {"config"}, "network": {}, "qwen_4b": {"config"}, "qwen_30b": {"config"}, "codex": {"config"}, "browser_engine": {"config"}, "browser_version": {"browser_engine"}, "renderer_health": {"browser_engine"}, "source_tabs": {"browser_engine"}, "codex_state": {"codex"}, "qwen_state": {"config"}, "api_state": {"config"}}
 
 func Order(graph map[string][]string) ([]string, error) {
 	var order []string

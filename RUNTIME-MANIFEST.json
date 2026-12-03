@@ -38,7 +38,14 @@
     "network",
     "qwen_4b",
     "qwen_30b",
-    "codex"
+    "codex",
+    "browser_engine",
+    "browser_version",
+    "renderer_health",
+    "source_tabs",
+    "codex_state",
+    "qwen_state",
+    "api_state"
   ],
   "discovery": [
     "executable directory",

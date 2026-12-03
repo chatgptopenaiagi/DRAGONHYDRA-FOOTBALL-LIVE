@@ -1,0 +1,10 @@
+{
+  "name": "dhfl-cognitive-browser",
+  "productName": "DragonHydra Football Live",
+  "version": "0.1.0-beta.5",
+  "private": true,
+  "main": "main.cjs",
+  "devDependencies": {
+    "electron": "45.6.0"
+  }
+}

@@ -46,6 +46,7 @@ public final class MatchCentre extends Activity {
     }
     @Override public void onCreate(Bundle saved){
         super.onCreate(saved);store=new RuntimeStorage(this);setTitle("Football Live");view=new WebView(this);
+        android.content.pm.PackageInfo web=WebView.getCurrentWebViewPackage();if(web!=null)mobile.Mobile.setBrowserVersion(web.versionName);
         FrameLayout frame=new FrameLayout(this);frame.setBackgroundColor(0xff113e36);frame.addView(view);setContentView(frame);
         frame.setOnApplyWindowInsetsListener((v,insets)->{v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets.consumeSystemWindowInsets();});frame.requestApplyInsets();
         WebSettings w=view.getSettings();w.setJavaScriptEnabled(true);w.setAllowFileAccess(false);w.setAllowContentAccess(false);w.setDomStorageEnabled(false);w.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
@@ -54,7 +55,7 @@ public final class MatchCentre extends Activity {
             public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest q){return !HOST.equals(q.getUrl().getHost());}
             public WebResourceResponse shouldInterceptRequest(WebView v,WebResourceRequest q){
                 String path=q.getUrl().getPath();String file=path==null?"":path.replaceFirst("^/","");
-                if(HOST.equals(q.getUrl().getHost())&&Arrays.asList("index.html","app.js","runtime.js","style.css","favicon.ico").contains(file)){
+                if(HOST.equals(q.getUrl().getHost())&&Arrays.asList("index.html","app.js","workspace.js","runtime.js","style.css","favicon.ico").contains(file)){
                     try{return new WebResourceResponse(file.endsWith(".js")?"application/javascript":file.endsWith(".css")?"text/css":file.endsWith(".ico")?"image/x-icon":"text/html","utf-8",getAssets().open(file));}catch(IOException ignored){}
                 }
                 return new WebResourceResponse("text/plain","utf-8",new ByteArrayInputStream(new byte[0]));
@@ -85,10 +86,7 @@ public final class MatchCentre extends Activity {
         if(state==null){try(FileInputStream s=new FileInputStream(cache)){state=new JSONObject(text(s,16000000));}catch(Exception e){state=new JSONObject(asset("seed.json"));}
             try{store.write(state);}catch(Exception ignored){}}
 
-        JSONArray fixtures=state.getJSONArray("fixtures");
-        for(int i=0;i<fixtures.length();i++){
-            fixtures.getJSONObject(i).put("cached",true).put("freshness","STALE");
-        }
+        markCached(state);
         JSONObject settings=state.optJSONObject("settings");
         if(settings==null){settings=new JSONObject();state.put("settings",settings);}
         settings.put("timezone",java.util.TimeZone.getDefault().getID());
@@ -96,10 +94,16 @@ public final class MatchCentre extends Activity {
         int interval=settings.optInt("refresh_interval",300);
         settings.put("refresh_interval",interval>=180 && interval<=86400?interval:300);
     }
+    void markCached(JSONObject snapshot) throws Exception{
+        JSONArray fixtures=snapshot.getJSONArray("fixtures");
+        for(int i=0;i<fixtures.length();i++)fixtures.getJSONObject(i).put("cached",true).put("freshness","STALE");
+        if(snapshot.optJSONObject("football")!=null)snapshot.getJSONObject("football").put("live",0);
+        snapshot.put("status","DEGRADED");
+    }
     String network(String url,String body,String token) throws Exception{
         HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();c.setInstanceFollowRedirects(false);c.setConnectTimeout(6000);c.setReadTimeout(body==null?12000:180000);
         String peer=prefs().getString("desktop",""),pin=prefs().getString("pin","");
-        if(!peer.isEmpty()&&(url.equals(peer+"/api")||url.equals(peer+"/health"))&&!pin.isEmpty())RuntimeNetwork.pin((javax.net.ssl.HttpsURLConnection)c,pin);
+        if(!peer.isEmpty()&&(url.equals(peer+"/api")||url.equals(peer+"/health")||url.equals(peer+"/sources"))&&!pin.isEmpty())RuntimeNetwork.pin((javax.net.ssl.HttpsURLConnection)c,pin);
         c.setRequestProperty("User-Agent","DragonHydraFootballLive-Android/0.1");if(!token.isEmpty())c.setRequestProperty("Authorization","Bearer "+token);
         if(body!=null){c.setDoOutput(true);c.setRequestProperty("Content-Type","application/json");try(OutputStream s=c.getOutputStream()){s.write(body.getBytes("UTF-8"));}}
         try{if(c.getResponseCode()!=200)throw new IOException("Source unavailable");try(InputStream s=c.getInputStream()){return text(s,16000000);}}finally{c.disconnect();}
@@ -107,9 +111,37 @@ public final class MatchCentre extends Activity {
     void save() throws Exception{store.write(state);}
     JSONObject perform(JSONObject req) throws Exception{
         loadState();String op=req.optString("op",""),desktop=prefs().getString("desktop","");
+        if(op.equals("browser-health")){
+            android.content.pm.PackageInfo info=WebView.getCurrentWebViewPackage();
+            return new JSONObject().put("browser_engine","Chromium WebView").put("browser_version",info==null?"UNKNOWN":info.versionName)
+                 .put("electron_version","Desktop only").put("renderer_health","READY").put("source_tabs",0).put("api_state",pairedReachable?"READY":"OFFLINE").put("codex_state","Desktop only").put("qwen_state",pairedReachable?"Desktop":"OFFLINE");
+        }
+        if(op.equals("workspace")){
+            String last=prefs().getString("source_snapshot","");
+            if(!forcedOffline&&!desktop.isEmpty()&&"READY".equals(RuntimeNetwork.state(this))){
+                try{String raw=network(desktop+"/sources",null,prefs().getString("token",""));JSONObject result=new JSONObject(raw);
+                    if(result.getJSONArray("sources").length()==11 && raw.length()<96000){prefs().edit().putString("source_snapshot",raw).apply();return result;}}
+                catch(Exception unavailable){}
+            }
+            JSONObject result=new JSONObject(last.isEmpty()?asset("browser-sources.json"):last);
+            JSONArray rows=result.getJSONArray("sources");for(int i=0;i<rows.length();i++){JSONObject s=rows.getJSONObject(i);if(!s.isNull("last_success"))s.put("freshness","STALE").put("state","STALE");}
+            return result;
+        }
+        if(op.equals("research")){
+            String intent=req.optString("intent"),id=req.optString("fixture");JSONArray rows=state.getJSONArray("fixtures");
+            for(int i=0;i<rows.length();i++){
+                JSONObject f=rows.getJSONObject(i);if(!id.equals(f.optString("id")))continue;
+                JSONObject out=new JSONObject().put("route","DETERMINISTIC").put("context",f);
+                if(intent.equals("Analyze")||intent.equals("Research need")){
+                    boolean deep=intent.equals("Research need");out.put("route",deep?"QWEN_DEEP":"QWEN_QUICK");
+                    if(!desktop.isEmpty()&&!forcedOffline)out.put("analysis",perform(new JSONObject().put("op","ai").put("role",deep?"deep":"quick").put("fixture",id)));
+                    else out.put("analysis",new JSONObject().put("reason","Desktop Qwen unavailable"));
+                }return out;
+            }throw new IOException("Unknown fixture");
+        }
         if(op.equals("runtime")){forcedOffline=req.optBoolean("offline",false);return runtime(req.optLong("since",-1),req.optString("probe").equals("verify"));}
         if(op.equals("offline_snapshot") || forcedOffline && op.isEmpty()){
-            JSONObject cached=new JSONObject(state.toString());cached.put("status","DEGRADED");return cached;
+            JSONObject cached=new JSONObject(state.toString());markCached(cached);return cached;
         }
         if(forcedOffline && (op.equals("refresh")||op.equals("ai")))return new JSONObject().put("error","Offline mode");
         if(op.equals("settings")){JSONObject values=req.getJSONObject("values");prefs().edit().putString("settings",values.toString()).apply();state.put("settings",values);return new JSONObject().put("state","COMPLETE");}
@@ -119,7 +151,7 @@ public final class MatchCentre extends Activity {
                 JSONObject observed=new JSONObject(network(desktop+"/api",null,prefs().getString("token","")));
                 if(!"1".equals(observed.optString("schema_version"))||observed.optJSONArray("fixtures")==null||observed.optJSONObject("settings")==null)throw new IOException("Invalid peer snapshot");
                 state=observed;peerHealth=new JSONObject().put("backend",observed.opt("backend")).put("ai",observed.opt("ai"));pairedReachable=true;pairedAt=android.os.SystemClock.elapsedRealtime();save();return op.isEmpty()?state:new JSONObject().put("state","COMPLETE").put("desktop_snapshot_read",true).put("http_requests",0);
-            }catch(Exception e){pairedReachable=false;state.put("status","DEGRADED");if(op.equals("ai"))return new JSONObject().put("error","Desktop AI service unavailable");}
+            }catch(Exception e){pairedReachable=false;markCached(state);if(op.equals("ai"))return new JSONObject().put("error","Desktop AI service unavailable");}
         }
         if(op.isEmpty())return state;
         if(op.equals("ai"))return new JSONObject().put("error","Configure a desktop connection for AI analysis");

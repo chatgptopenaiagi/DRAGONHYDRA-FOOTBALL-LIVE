@@ -1,0 +1,809 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "DHFL local football API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "./"
+    }
+  ],
+  "paths": {
+    "/fixtures": {
+      "get": {
+        "operationId": "get_fixtures",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "resource",
+                    "data"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": 1
+                    },
+                    "resource": {
+                      "const": "fixtures"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "home",
+                          "away"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/teams": {
+      "get": {
+        "operationId": "get_teams",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "resource",
+                    "data"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": 1
+                    },
+                    "resource": {
+                      "const": "teams"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        }
+      }
+    },
+    "/competitions": {
+      "get": {
+        "operationId": "get_competitions",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "resource",
+                    "data"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": 1
+                    },
+                    "resource": {
+                      "const": "competitions"
+                    },
+                    "data": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        }
+      }
+    },
+    "/odds": {
+      "get": {
+        "operationId": "get_odds",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "resource",
+                    "data"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": 1
+                    },
+                    "resource": {
+                      "const": "odds"
+                    },
+                    "data": {
+                      "type": [
+                        "object",
+                        "array"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/forecasts": {
+      "get": {
+        "operationId": "get_forecasts",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "resource",
+                    "data"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": 1
+                    },
+                    "resource": {
+                      "const": "forecasts"
+                    },
+                    "data": {
+                      "type": [
+                        "object",
+                        "array"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        },
+        "parameters": [
+          {
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/sources": {
+      "get": {
+        "operationId": "get_sources",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceList"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        }
+      }
+    },
+    "/providers": {
+      "get": {
+        "operationId": "get_providers",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "resource",
+                    "data"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": 1
+                    },
+                    "resource": {
+                      "const": "providers"
+                    },
+                    "data": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        }
+      }
+    },
+    "/runtime": {
+      "get": {
+        "operationId": "get_runtime",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        }
+      }
+    },
+    "/ai": {
+      "get": {
+        "operationId": "get_ai",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "resource",
+                    "data"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": 1
+                    },
+                    "resource": {
+                      "const": "ai"
+                    },
+                    "data": {
+                      "type": "object"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        }
+      }
+    },
+    "/agents": {
+      "get": {
+        "operationId": "get_agents",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "resource",
+                    "data"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": 1
+                    },
+                    "resource": {
+                      "const": "agents"
+                    },
+                    "data": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        }
+      }
+    },
+    "/codex": {
+      "get": {
+        "operationId": "get_codex",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "resource",
+                    "data"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "const": 1
+                    },
+                    "resource": {
+                      "const": "codex"
+                    },
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "state": {
+                          "type": "string"
+                        },
+                        "control": {
+                          "const": "desktop"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        }
+      }
+    },
+    "/events": {
+      "get": {
+        "operationId": "get_events",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "Last-Event-ID",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Last runtime revision seen by this client."
+          }
+        ]
+      }
+    },
+    "/browser-health": {
+      "get": {
+        "operationId": "get_browser_health",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        }
+      },
+      "post": {
+        "operationId": "post_browser_health",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-DHFL-Action",
+            "required": true,
+            "schema": {
+              "const": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BrowserHealth"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/workspace": {
+      "post": {
+        "operationId": "post_workspace",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/Slot"
+                    },
+                    {
+                      "$ref": "#/components/schemas/SourceList"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-DHFL-Action",
+            "required": true,
+            "schema": {
+              "const": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Workspace"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/research": {
+      "post": {
+        "operationId": "post_research",
+        "responses": {
+          "200": {
+            "description": "Current observation or operation result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Invalid request or unavailable local service"
+          }
+        },
+        "parameters": [
+          {
+            "in": "header",
+            "name": "X-DHFL-Action",
+            "required": true,
+            "schema": {
+              "const": "1"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Review"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Workspace": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "enum": [
+              "list",
+              "configure",
+              "observe",
+              "refresh"
+            ]
+          },
+          "source_id": {
+            "type": "string",
+            "pattern": "^(WEB0[1-9]|WEB10|CUSTOM11)$"
+          },
+          "config": {
+            "type": "object"
+          },
+          "generation": {
+            "type": "integer"
+          },
+          "observation": {
+            "type": "object"
+          }
+        }
+      },
+      "Review": {
+        "type": "object",
+        "required": [
+          "fixture",
+          "intent"
+        ],
+        "properties": {
+          "fixture": {
+            "type": "string"
+          },
+          "intent": {
+            "enum": [
+              "Analyze",
+              "Explain",
+              "Challenge",
+              "Compare",
+              "Ask for evidence",
+              "Research need"
+            ]
+          }
+        }
+      },
+      "BrowserHealth": {
+        "type": "object",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "object"
+          }
+        }
+      },
+      "Slot": {
+        "type": "object",
+        "required": [
+          "source_id",
+          "name",
+          "url",
+          "mode",
+          "state",
+          "freshness",
+          "observation",
+          "content_hash",
+          "generation"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string",
+            "pattern": "^(WEB0[1-9]|WEB10|CUSTOM11)$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          },
+          "mode": {
+            "enum": [
+              "WEB",
+              "API"
+            ]
+          },
+          "state": {
+            "enum": [
+              "READY",
+              "AUTH_REQUIRED",
+              "BLOCKED",
+              "UNAVAILABLE",
+              "STALE",
+              "NOT_TESTED"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "freshness": {
+            "type": "string"
+          },
+          "observed_at": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_success": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_failure": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latency": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "generation": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "parser": {
+            "type": "string"
+          },
+          "content_hash": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "headers": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "query": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "mapping": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "observation": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "delta": {
+            "type": "object"
+          }
+        }
+      },
+      "SourceList": {
+        "type": "object",
+        "required": [
+          "schema_version",
+          "sources"
+        ],
+        "properties": {
+          "schema_version": {
+            "const": 1
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 11,
+            "maxItems": 11,
+            "items": {
+              "$ref": "#/components/schemas/Slot"
+            }
+          }
+        }
+      }
+    }
+  }
+}

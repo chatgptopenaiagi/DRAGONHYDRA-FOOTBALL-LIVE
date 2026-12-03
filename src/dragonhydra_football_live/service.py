@@ -49,8 +49,10 @@ def snapshot():
                 v["freshness"]="STALE";v["cached"]=True;fixtures[v["id"]]=v
     if not acquired and fixtures and all(row.get("cached") for row in fixtures.values()):
         seed_file=BASE/"data/seed.json"
-        if seed_file.is_file():
-            seed_info=json.loads(seed_file.read_bytes())
+        with database() as db:
+            saved=db.execute("SELECT payload FROM portable_clocks WHERE id=1").fetchone()
+        if saved or seed_file.is_file():
+            seed_info=json.loads(saved[0] if saved else seed_file.read_bytes())
             acquired=seed_info.get("last_successful_acquisition") or seed_info.get("snapshot_at") or seed_info.get("last_refresh")
             for kind in ("fixture","market"):
                 changes.setdefault(kind,seed_info.get("last_"+kind+"_update"))
@@ -67,6 +69,15 @@ def snapshot():
                 refreshing=refreshing,version=VERSION,commit=commit,generated=now(),last_refresh=acquired,last_successful_acquisition=acquired,last_fixture_update=changes.get("fixture"),last_market_update=changes.get("market"),settings=cfg,providers=sources,fixtures=list(fixtures.values()),ai=health(cfg),tasks=tasks,validations=validations,storage_bytes=(home()/"football.sqlite3").stat().st_size)
 def action(data):
     op=data.get("op")
+    if op=="workspace":
+        from .browser_sources import workspace
+        return workspace(data)
+    if op=="research":
+        from .cognitive import research
+        return research(data)
+    if op=="browser-health":
+        from .cognitive import browser_health
+        return browser_health(data.get("value"))
     if op=="settings":return save_settings(data["values"])
     if op=="compare":
         from .reviews import compare

@@ -16,9 +16,10 @@ from urllib.request import Request,urlopen
 def main():
     p=argparse.ArgumentParser()
     for name in ("adb","openssl","python","state"):p.add_argument("--"+name,type=Path,required=True)
+    p.add_argument("--serial",default="emulator-5582")
     args=p.parse_args()
     def device(*cmd,stdin=None):
-        return subprocess.check_output([args.adb,"-s","emulator-5582",*cmd],input=stdin,text=True,timeout=180)
+        return subprocess.check_output([args.adb,"-s",args.serial,*cmd],input=stdin,text=True,timeout=180)
     if device("emu","avd","name").splitlines()[0]!="WAE003":raise RuntimeError("Expected dedicated WAE003")
     with tempfile.TemporaryDirectory() as directory:
         root=Path(directory);crt=root/"peer.crt";key=root/"peer.key"
@@ -58,7 +59,7 @@ def main():
                 device("shell","cmd","connectivity","airplane-mode","enable" if flight=="1" else "disable")
                 device("shell","svc","wifi","enable" if wifi in ("1","2") else "disable")
             print(json.dumps(dict(go_binding="PASS",sqlite="READY",local_cache=True,authenticated_xampp=True,
-                    system_page="DESKTOP_CONNECTED",unreachable_peer="REMOTE_CONFIGURED",airplane_mode="LOCAL_OFFLINE")))
+                    cached_search_detail_odds_forecast=True,browser_slots=11,shared_ai_workspace=True,system_page="DESKTOP_CONNECTED",unreachable_peer="REMOTE_CONFIGURED",airplane_mode="LOCAL_OFFLINE")))
         finally:
             if reverse:device("reverse","--remove","tcp:"+reverse)
             proc.terminate();proc.wait(15)

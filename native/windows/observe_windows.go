@@ -226,5 +226,6 @@ func (a WindowsAdapter) Observe() living.Observation {
 	if _, e := exec.LookPath("codex"); e == nil || valid && status.AI.Codex {
 		f["codex"] = living.F(living.Ready, "CLI_AVAILABLE")
 	}
+	browserFacts(p.State, f)
 	return living.Observation{Platform: "windows", Installation: p.Installation, Forced: a.Forced, Facts: f}
 }

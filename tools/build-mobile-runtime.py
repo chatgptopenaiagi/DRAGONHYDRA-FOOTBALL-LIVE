@@ -22,7 +22,7 @@ def build(gomobile, output):
     for source in sources:
         digest.update(source.relative_to(ROOT).as_posix().encode() + b"\0")
         digest.update(hashlib.sha256(source.read_bytes()).digest())
-    version = "v0.1.0-beta.3.src." + digest.hexdigest()[:16]
+    version = "v0.1.0-beta.5.src." + digest.hexdigest()[:16]
     # gomobile translates a main module into an absolute replace directive. Supply
     # a versioned dependency from a private file proxy so the build info is portable.
     with tempfile.TemporaryDirectory(prefix="dhfl-mobile-") as directory:
